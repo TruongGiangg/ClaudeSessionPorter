@@ -1,0 +1,13 @@
+bin/
+obj/
+.vs/
+*.user
+*.suo
+TestResults/
+*.cspkg.zip
+# Never commit real chat data or secrets
+.env
+*.secret.*
+.claude/settings.local.json
+installer/session-porter-cache/
+installer/*-SetupFiles/

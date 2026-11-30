@@ -1,0 +1,17 @@
+{"timestamp":"2026-11-28T08:00:00.000Z","type":"session_meta","payload":{"id":"22222222-abcd-7abc-8abc-000000000002","timestamp":"2026-11-28T08:00:00.000Z","cwd":"E:\\Fixture\\markdown-demo","originator":"codex_cli_rs","cli_version":"0.171.0-alpha.13.2","source":"cli","model_provider":"openai"}}
+{"timestamp":"2026-11-28T08:00:00.100Z","type":"turn_context","payload":{"turn_id":"test-turn-1","cwd":"E:\\Fixture\\markdown-demo","model":"fixture-codex-model"}}
+{"timestamp":"2026-11-28T08:00:00.200Z","type":"event_msg","payload":{"type":"task_started","turn_id":"test-turn-1"}}
+{"timestamp":"2026-11-28T08:00:01.000Z","type":"event_msg","payload":{"type":"user_message","message":"Câu hỏi Codex lặp hợp lệ — 日本語 🚀","images":[],"local_images":[],"text_elements":[]}}
+{"timestamp":"2026-11-28T08:00:01.010Z","type":"response_item","payload":{"type":"message","role":"user","content":[{"type":"input_text","text":"Câu hỏi Codex lặp hợp lệ — 日本語 🚀"}]}}
+{"timestamp":"2026-11-28T08:00:02.000Z","type":"response_item","payload":{"type":"reasoning","summary":[{"type":"summary_text","text":"CODEX_REASONING_SENTINEL"}]}}
+{"timestamp":"2026-11-28T08:00:03.000Z","type":"response_item","payload":{"type":"function_call","name":"shell_command","arguments":"{\"command\":\"echo fixture\"}","call_id":"call_fixture_1"}}
+{"timestamp":"2026-11-28T08:00:03.100Z","type":"response_item","payload":{"type":"function_call_output","call_id":"call_fixture_1","output":"TOOL_OUTPUT_BEGIN @@LONG_OUTPUT@@ TOOL_OUTPUT_END"}}
+{"timestamp":"2026-11-28T08:00:04.000Z","type":"event_msg","payload":{"type":"agent_message","message":"Trả lời Codex cặp thứ nhất","phase":"final_answer"}}
+{"timestamp":"2026-11-28T08:00:04.010Z","type":"response_item","payload":{"type":"message","role":"assistant","phase":"final_answer","content":[{"type":"output_text","text":"Trả lời Codex cặp thứ nhất"}]}}
+{"timestamp":"2026-11-28T08:00:04.100Z","type":"event_msg","payload":{"type":"task_complete","turn_id":"test-turn-1","last_agent_message":"Trả lời Codex cặp thứ nhất"}}
+{"timestamp":"2026-11-28T08:00:05.000Z","type":"turn_context","payload":{"turn_id":"test-turn-2","cwd":"E:\\Fixture\\markdown-demo","model":"fixture-codex-model"}}
+{"timestamp":"2026-11-28T08:00:05.100Z","type":"event_msg","payload":{"type":"task_started","turn_id":"test-turn-2"}}
+{"timestamp":"2026-11-28T08:00:06.000Z","type":"event_msg","payload":{"type":"user_message","message":"Câu hỏi Codex lặp hợp lệ — 日本語 🚀","images":[],"local_images":[],"text_elements":[]}}
+{"timestamp":"2026-11-28T08:00:06.010Z","type":"response_item","payload":{"type":"message","role":"user","content":[{"type":"input_text","text":"Câu hỏi Codex lặp hợp lệ — 日本語 🚀"}]}}
+{"timestamp":"2026-11-28T08:00:07.000Z","type":"event_msg","payload":{"type":"agent_message","message":"Trả lời Codex chỉ có event","phase":"final_answer"}}
+{"timestamp":"2026-11-28T08:00:07.100Z","type":"event_msg","payload":{"type":"task_complete","turn_id":"test-turn-2","last_agent_message":"Trả lời Codex chỉ có event"}}

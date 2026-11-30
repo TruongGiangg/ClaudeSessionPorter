@@ -1,0 +1,105 @@
+using ClaudeSessionPorter.App.Services;
+using ClaudeSessionPorter.Core.Shared.Contracts;
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+
+namespace ClaudeSessionPorter.App.ViewModels;
+
+/// <summary>Merge actions grouped the way the UI shows them (copied and skipped conflicts share "Rẽ nhánh").</summary>
+public enum PlanGroup
+{
+    Added,
+    Extended,
+    Unchanged,
+    Kept,
+    Conflict,
+}
+
+/// <summary>One dry-run row.</summary>
+public sealed class PlanRowViewModel(PlannedSessionAction action)
+{
+    public PlannedSessionAction Action { get; } = action;
+
+    public string Title => Action.Title;
+
+    public string ShortId => Format.ShortId(Action.SessionId) + "…";
+
+    public PlanGroup Group => Action.Action switch
+    {
+        MergeAction.Added => PlanGroup.Added,
+        MergeAction.Extended => PlanGroup.Extended,
+        MergeAction.Unchanged => PlanGroup.Unchanged,
+        MergeAction.KeptLocalNewer => PlanGroup.Kept,
+        _ => PlanGroup.Conflict,
+    };
+
+    public string ActionText => ImportLabels.For(Group);
+
+    /// <summary>Pill style tag.</summary>
+    public string ActionTag => Group switch
+    {
+        PlanGroup.Added => "added",
+        PlanGroup.Extended => "extended",
+        PlanGroup.Unchanged => "unchanged",
+        PlanGroup.Kept => "kept",
+        _ => "conflict",
+    };
+
+    public string? ConflictOutcome => Action.Action switch
+    {
+        MergeAction.ConflictSkipped => "→ bỏ qua",
+        MergeAction.ConflictCopied => "→ session mới",
+        _ => null,
+    };
+
+    public string LinesText => $"{(Action.LocalLines is { } l ? Format.Number(l) : "—")} → {Format.Number(Action.PackageLines)}";
+
+    public string Note => Action.Note ?? "";
+
+    public bool IsMuted => Group == PlanGroup.Unchanged;
+}
+
+/// <summary>KPI tile that filters the plan grid.</summary>
+public sealed partial class PlanFilterViewModel(PlanGroup group, int count, Action<PlanGroup> toggle) : ObservableObject
+{
+    public PlanGroup Group { get; } = group;
+
+    public string Label => ImportLabels.For(Group);
+
+    public string Value => Format.Number(count);
+
+    [ObservableProperty]
+    private bool _isSelected;
+
+    [RelayCommand]
+    private void Toggle() => toggle(Group);
+}
+
+/// <summary>Extra "old → new" path mapping row.</summary>
+public sealed partial class MappingRowViewModel(Action<MappingRowViewModel> remove) : ObservableObject
+{
+    [ObservableProperty]
+    private string _source = "";
+
+    [ObservableProperty]
+    private string _target = "";
+
+    [RelayCommand]
+    private void Remove() => remove(this);
+}
+
+/// <summary>Import step indicator state.</summary>
+public sealed record StepState(string Number, string Label, string Tag);
+
+/// <summary>Vietnamese labels of the merge groups.</summary>
+public static class ImportLabels
+{
+    public static string For(PlanGroup g) => g switch
+    {
+        PlanGroup.Added => "Thêm mới",
+        PlanGroup.Extended => "Nối tiếp",
+        PlanGroup.Unchanged => "Không đổi",
+        PlanGroup.Kept => "Giữ bản máy này",
+        _ => "Rẽ nhánh",
+    };
+}

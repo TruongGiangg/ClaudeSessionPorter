@@ -1,0 +1,92 @@
+<UserControl x:Class="ClaudeSessionPorter.App.Views.ImportStep3View"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:ClaudeSessionPorter.App.ViewModels"
+             mc:Ignorable="d" d:DataContext="{d:DesignInstance vm:ImportViewModel}">
+  <StackPanel>
+    <ContentControl Style="{StaticResource Alert}" Tag="ok">
+      <DockPanel>
+        <Path Style="{StaticResource AlertIcon}" Data="{StaticResource IconCheckCircle}"/>
+        <StackPanel>
+          <TextBlock Style="{StaticResource Text.EmptyTitle}" Text="{Binding ResultTitle}"/>
+          <TextBlock Style="{StaticResource Text.EmptyBody}" FontSize="{StaticResource FontSize11}" Text="{Binding ResultSummary}" Margin="{StaticResource SmallTopGap}"/>
+        </StackPanel>
+      </DockPanel>
+    </ContentControl>
+
+    <Grid Margin="{StaticResource CardGap}">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition/>
+        <ColumnDefinition Width="{StaticResource ColumnSpacer}"/>
+        <ColumnDefinition/>
+      </Grid.ColumnDefinitions>
+
+      <Border Style="{StaticResource Card}">
+        <DockPanel>
+          <Border DockPanel.Dock="Top" Style="{StaticResource CardHeader}">
+            <TextBlock Style="{StaticResource Text.CardHeader}" Text="Kiểm tra sau import"/>
+          </Border>
+          <Border Style="{StaticResource CardBody}">
+            <Grid>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="{StaticResource ColumnSpacer}"/>
+                <ColumnDefinition/>
+              </Grid.ColumnDefinitions>
+              <Grid.RowDefinitions>
+                <RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/>
+              </Grid.RowDefinitions>
+              <TextBlock Style="{StaticResource Text.Secondary}" Text="Đường dẫn cũ còn sót" VerticalAlignment="Center"/>
+              <ContentControl Grid.Column="2" Style="{StaticResource Pill}" Tag="{Binding VerifyRemainingTag}" Content="{Binding VerifyRemaining}"/>
+              <TextBlock Grid.Row="1" Style="{StaticResource Text.Secondary}" Text="Session cũ còn nguyên" VerticalAlignment="Center" Margin="{StaticResource SmallTopGap}"/>
+              <ContentControl Grid.Row="1" Grid.Column="2" Style="{StaticResource Pill}" Tag="{Binding VerifyIntactTag}" Content="{Binding VerifyIntact}" Margin="{StaticResource SmallTopGap}"/>
+              <TextBlock Grid.Row="2" Style="{StaticResource Text.Secondary}" Text="Mục sidebar mới" Margin="{StaticResource SmallTopGap}"
+                         Visibility="{Binding ShowClaudeOptions, Converter={StaticResource BoolToVisibility}}"/>
+              <TextBlock Grid.Row="2" Grid.Column="2" Style="{StaticResource Text.Body}" Text="{Binding VerifyDesktop}" Margin="{StaticResource SmallTopGap}"
+                         Visibility="{Binding ShowClaudeOptions, Converter={StaticResource BoolToVisibility}}"/>
+              <TextBlock Grid.Row="3" Style="{StaticResource Text.Secondary}" Text="Dòng lỗi giữ nguyên" Margin="{StaticResource SmallTopGap}"/>
+              <TextBlock Grid.Row="3" Grid.Column="2" Style="{StaticResource Text.Body}" Text="{Binding VerifyMalformed}" Margin="{StaticResource SmallTopGap}"/>
+            </Grid>
+          </Border>
+        </DockPanel>
+      </Border>
+
+      <Border Grid.Column="2" Style="{StaticResource Card}">
+        <DockPanel>
+          <Border DockPanel.Dock="Top" Style="{StaticResource CardHeader}">
+            <TextBlock Style="{StaticResource Text.CardHeader}" Text="Backup trước khi ghi"/>
+          </Border>
+          <Border Style="{StaticResource CardBody}">
+            <StackPanel>
+              <TextBox Style="{StaticResource MonoTextBox}" IsReadOnly="True" Text="{Binding BackupText, Mode=OneWay}" Margin="{StaticResource FieldGap}"/>
+              <DockPanel>
+                <Button DockPanel.Dock="Right" Style="{StaticResource FlatButton}" Content="Mở thư mục backup" Command="{Binding OpenBackupCommand}"/>
+                <TextBlock Style="{StaticResource Text.Secondary}" VerticalAlignment="Center" Text="{Binding BackupSize}"/>
+              </DockPanel>
+            </StackPanel>
+          </Border>
+        </DockPanel>
+      </Border>
+    </Grid>
+
+    <Border Style="{StaticResource Card}">
+      <DockPanel>
+        <Border DockPanel.Dock="Top" Style="{StaticResource CardHeader}">
+          <TextBlock Style="{StaticResource Text.CardHeader}" Text="Bước tiếp theo"/>
+        </Border>
+        <Border Style="{StaticResource CardBody}">
+          <StackPanel>
+            <TextBlock Style="{StaticResource Text.Body}" TextWrapping="Wrap" Text="{Binding NextStepDesktop}"/>
+            <TextBlock Style="{StaticResource Text.Body}" TextWrapping="Wrap" Margin="{StaticResource SmallTopGap}">
+              <Run Text="2. Hoặc ở terminal:"/> <Run Text="{Binding NextStepTerminal, Mode=OneWay}" FontFamily="{StaticResource MonoFont}"/>
+            </TextBlock>
+            <TextBlock Style="{StaticResource Text.Body}" TextWrapping="Wrap" Margin="{StaticResource SmallTopGap}"
+                       Text="{Binding NextStepMissing}"/>
+          </StackPanel>
+        </Border>
+      </DockPanel>
+    </Border>
+  </StackPanel>
+</UserControl>

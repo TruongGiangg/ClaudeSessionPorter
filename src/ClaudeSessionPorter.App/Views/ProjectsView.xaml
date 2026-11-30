@@ -1,0 +1,200 @@
+<UserControl x:Class="ClaudeSessionPorter.App.Views.ProjectsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:ClaudeSessionPorter.App.ViewModels"
+             xmlns:views="clr-namespace:ClaudeSessionPorter.App.Views"
+             mc:Ignorable="d" d:DataContext="{d:DesignInstance vm:ProjectsViewModel}">
+  <UserControl.Resources>
+    <views:BindingProxy x:Key="Proxy" Data="{Binding}"/>
+  </UserControl.Resources>
+  <DockPanel>
+    <!-- Footer band: one accent action bottom-right -->
+    <Border DockPanel.Dock="Bottom" Style="{StaticResource FooterBand}">
+      <DockPanel>
+        <Button DockPanel.Dock="Right" Style="{StaticResource AccentButton}" Content="{Binding ExportText}" Command="{Binding ExportCommand}"/>
+        <Button DockPanel.Dock="Right" Style="{StaticResource FlatButton}" Content="Xuất Markdown…" Command="{Binding ExportMarkdownCommand}"
+                Margin="{StaticResource InlineGap}"
+                ToolTip="Chọn một dòng trong bảng, rồi xuất hội thoại ra file .md để dán sang agent kia"/>
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+          <Path Style="{StaticResource Icon}" Data="{StaticResource IconWarning}" Stroke="{StaticResource WarningBrush}" Margin="{StaticResource SmallIconGap}"/>
+          <TextBlock Style="{StaticResource Text.Secondary}" VerticalAlignment="Center"
+                     Text="Package chứa toàn bộ nội dung chat (có thể có secret bạn đã dán). Không gửi lên dịch vụ công khai."/>
+        </StackPanel>
+      </DockPanel>
+    </Border>
+
+    <Grid Margin="{StaticResource PagePadding}">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="{StaticResource ProjectListColumn}"/>
+        <ColumnDefinition Width="{StaticResource ColumnSpacer}"/>
+        <ColumnDefinition Width="*"/>
+      </Grid.ColumnDefinitions>
+
+      <!-- Left: agent switch, search, project list -->
+      <DockPanel Grid.Column="0">
+        <Border DockPanel.Dock="Top" BorderBrush="{StaticResource BorderBrush}" BorderThickness="{StaticResource OneBorder}"
+                CornerRadius="{StaticResource RadiusMedium}" Margin="{StaticResource FieldGap}" ClipToBounds="True">
+          <UniformGrid Columns="2">
+            <RadioButton Style="{StaticResource Segment}" GroupName="Agent" Content="Claude Code" IsChecked="{Binding IsClaude}"/>
+            <RadioButton Style="{StaticResource Segment}" GroupName="Agent" Content="Codex" IsChecked="{Binding IsCodex}"
+                         BorderBrush="{StaticResource BorderBrush}"/>
+          </UniformGrid>
+        </Border>
+        <Grid DockPanel.Dock="Top" Margin="{StaticResource FieldGap}">
+          <TextBox Style="{StaticResource SearchBox}" Padding="{StaticResource SearchPadding}"
+                   Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" ToolTip="Tìm theo tên hoặc đường dẫn"/>
+          <Path Style="{StaticResource Icon}" Data="{StaticResource IconSearch}" Width="13" Height="13" IsHitTestVisible="False"
+                HorizontalAlignment="Left" Margin="{StaticResource SearchIconMargin}" Stroke="{StaticResource TextTertiaryBrush}"/>
+        </Grid>
+        <TextBlock DockPanel.Dock="Bottom" Style="{StaticResource Text.Hint}" Text="{Binding ListFooter}" Margin="{StaticResource TopGap}"/>
+        <Border Style="{StaticResource GridFrame}">
+          <ListBox ItemsSource="{Binding ProjectsView}" SelectedItem="{Binding SelectedProject}" BorderThickness="0"
+                   ItemContainerStyle="{StaticResource ProjectListItem}" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                   Background="Transparent">
+            <ListBox.ItemTemplate>
+              <DataTemplate DataType="{x:Type vm:ProjectItemViewModel}">
+                <StackPanel>
+                  <TextBlock Style="{StaticResource Text.Strong}" Text="{Binding Name}"/>
+                  <TextBlock Style="{StaticResource Text.MonoHint}" Text="{Binding Path}" Margin="{StaticResource SmallTopGap}"/>
+                  <TextBlock Style="{StaticResource Text.Secondary}" Text="{Binding Meta}" Margin="{StaticResource SmallTopGap}"/>
+                </StackPanel>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+        </Border>
+      </DockPanel>
+
+      <!-- Right: detail -->
+      <DockPanel Grid.Column="2">
+        <ContentControl DockPanel.Dock="Top" Style="{StaticResource Alert}" Tag="error"
+                        Visibility="{Binding HasError, Converter={StaticResource BoolToVisibility}}">
+          <DockPanel>
+            <Path Style="{StaticResource AlertIcon}" Data="{StaticResource IconError}"/>
+            <TextBlock Style="{StaticResource Text.Body}" TextWrapping="Wrap" Text="{Binding ErrorMessage}"/>
+          </DockPanel>
+        </ContentControl>
+
+        <!-- Markdown export done -->
+        <ContentControl DockPanel.Dock="Top" Style="{StaticResource Alert}" Tag="ok"
+                        Visibility="{Binding HasNotice, Converter={StaticResource BoolToVisibility}}">
+          <DockPanel>
+            <Path Style="{StaticResource AlertIcon}" Data="{StaticResource IconCheckCircle}"/>
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Top">
+              <Button Style="{StaticResource FlatButton}" Content="Mở thư mục" Command="{Binding OpenNoticeCommand}" Margin="{StaticResource InlineGap}"/>
+              <Button Style="{StaticResource IconButton}" Command="{Binding DismissNoticeCommand}" ToolTip="Ẩn">
+                <Path Style="{StaticResource Icon}" Data="{StaticResource IconClose}"/>
+              </Button>
+            </StackPanel>
+            <TextBlock Style="{StaticResource Text.EmptyBody}" Foreground="{StaticResource TextPrimaryBrush}" Text="{Binding NoticeMessage}"/>
+          </DockPanel>
+        </ContentControl>
+
+        <!-- Loading -->
+        <StackPanel DockPanel.Dock="Top" Visibility="{Binding IsLoading, Converter={StaticResource BoolToVisibility}}">
+          <TextBlock Style="{StaticResource Text.Secondary}" Text="Đang đọc dữ liệu trên máy…" Margin="{StaticResource FieldGap}"/>
+          <Border Style="{StaticResource SkeletonBar}" Width="260" HorizontalAlignment="Left"/>
+          <Border Style="{StaticResource SkeletonBar}"/>
+          <Border Style="{StaticResource SkeletonBar}"/>
+          <Border Style="{StaticResource SkeletonBar}" Width="420" HorizontalAlignment="Left"/>
+        </StackPanel>
+
+        <!-- Empty -->
+        <StackPanel DockPanel.Dock="Top" HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="420" Margin="{StaticResource PagePadding}"
+                    Visibility="{Binding IsEmpty, Converter={StaticResource BoolToVisibility}}">
+          <Border Style="{StaticResource EmptyIconTile}">
+            <Path Style="{StaticResource Icon}" Data="{StaticResource IconFolder}" Width="26" Height="26" Stroke="{StaticResource TextTertiaryBrush}"/>
+          </Border>
+          <TextBlock Style="{StaticResource Text.EmptyTitle}" HorizontalAlignment="Center" Text="Không có project để hiển thị"/>
+          <TextBlock Style="{StaticResource Text.EmptyBody}" TextWrapping="Wrap" TextAlignment="Center"
+                     Margin="{StaticResource TopGap}" Text="{Binding EmptyMessage}"/>
+        </StackPanel>
+
+        <!-- Content -->
+        <DockPanel Visibility="{Binding ShowContent, Converter={StaticResource BoolToVisibility}}">
+          <DockPanel DockPanel.Dock="Top" Margin="{StaticResource CardGap}">
+            <ContentControl DockPanel.Dock="Right" Style="{StaticResource Pill}" Tag="neutral" Content="{Binding SelectionBucket}" VerticalAlignment="Top"/>
+            <StackPanel>
+              <TextBlock Style="{StaticResource Text.Title}" Text="{Binding SelectedProject.Name}"/>
+              <TextBlock Style="{StaticResource Text.Mono}" Text="{Binding SelectedProject.Path}"/>
+            </StackPanel>
+          </DockPanel>
+
+          <ItemsControl DockPanel.Dock="Top" ItemsSource="{Binding Kpis}" Margin="{StaticResource SectionGap}">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <UniformGrid Rows="1"/>
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate DataType="{x:Type vm:KpiItem}">
+                <Border Style="{StaticResource KpiTile}" Margin="{StaticResource InlineGap}">
+                  <StackPanel>
+                    <TextBlock Style="{StaticResource Text.Secondary}" Text="{Binding Label}"/>
+                    <TextBlock Style="{StaticResource Text.Kpi}" Text="{Binding Value}"/>
+                  </StackPanel>
+                </Border>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+
+          <DockPanel DockPanel.Dock="Top" Margin="{StaticResource LabelGap}">
+            <TextBlock DockPanel.Dock="Right" Style="{StaticResource Text.Hint}" Text="Tích chọn để Export · bấm vào một dòng rồi “Xuất Markdown…” để lấy ngữ cảnh chat"/>
+            <TextBlock Style="{StaticResource Text.SectionLabel}" Text="{Binding Unit}"/>
+          </DockPanel>
+
+          <Border Style="{StaticResource GridFrame}">
+            <DataGrid Style="{StaticResource ModernDataGrid}" ItemsSource="{Binding Sessions}" IsReadOnly="False"
+                      SelectedItem="{Binding SelectedSession, Mode=TwoWay}">
+              <DataGrid.Columns>
+                <DataGridTemplateColumn Width="44">
+                  <DataGridTemplateColumn.Header>
+                    <CheckBox IsThreeState="False" ToolTip="Chọn / bỏ chọn tất cả"
+                              IsChecked="{Binding DataContext.AllChecked, RelativeSource={RelativeSource AncestorType=DataGrid}}"/>
+                  </DataGridTemplateColumn.Header>
+                  <DataGridTemplateColumn.CellTemplate>
+                    <DataTemplate DataType="{x:Type vm:SessionRowViewModel}">
+                      <CheckBox IsChecked="{Binding IsChecked, UpdateSourceTrigger=PropertyChanged}"/>
+                    </DataTemplate>
+                  </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTemplateColumn Header="Tiêu đề" Width="*" IsReadOnly="True">
+                  <DataGridTemplateColumn.CellTemplate>
+                    <DataTemplate DataType="{x:Type vm:SessionRowViewModel}">
+                      <TextBlock Style="{StaticResource Text.Body}" Text="{Binding Title}" ToolTip="{Binding Title}"/>
+                    </DataTemplate>
+                  </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTextColumn Header="Cập nhật" Binding="{Binding Updated, Mode=OneWay}" Width="110" IsReadOnly="True"/>
+                <DataGridTemplateColumn Header="Dòng" Width="80" IsReadOnly="True">
+                  <DataGridTemplateColumn.CellTemplate>
+                    <DataTemplate DataType="{x:Type vm:SessionRowViewModel}">
+                      <TextBlock Style="{StaticResource Text.Body}" Text="{Binding Lines}" HorizontalAlignment="Right" Typography.NumeralAlignment="Tabular"/>
+                    </DataTemplate>
+                  </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTemplateColumn Width="90" IsReadOnly="True"
+                                        Header="{Binding Data.ChildColumnHeader, Source={StaticResource Proxy}}">
+                  <DataGridTemplateColumn.CellTemplate>
+                    <DataTemplate DataType="{x:Type vm:SessionRowViewModel}">
+                      <TextBlock Style="{StaticResource Text.Body}" Text="{Binding Children}" HorizontalAlignment="Right" Typography.NumeralAlignment="Tabular"/>
+                    </DataTemplate>
+                  </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTemplateColumn Width="110" IsReadOnly="True"
+                                        Header="{Binding Data.LastColumnHeader, Source={StaticResource Proxy}}">
+                  <DataGridTemplateColumn.CellTemplate>
+                    <DataTemplate DataType="{x:Type vm:SessionRowViewModel}">
+                      <ContentControl Style="{StaticResource Pill}" Tag="{Binding LastColumnTag}" Content="{Binding LastColumnText}"/>
+                    </DataTemplate>
+                  </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+              </DataGrid.Columns>
+            </DataGrid>
+          </Border>
+        </DockPanel>
+      </DockPanel>
+    </Grid>
+  </DockPanel>
+</UserControl>

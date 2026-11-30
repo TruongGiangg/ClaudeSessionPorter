@@ -1,0 +1,172 @@
+<UserControl x:Class="ClaudeSessionPorter.App.Views.ImportStep1View"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:ClaudeSessionPorter.App.ViewModels"
+             mc:Ignorable="d" d:DataContext="{d:DesignInstance vm:ImportViewModel}">
+  <StackPanel>
+    <Grid Margin="{StaticResource CardGap}">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition/>
+        <ColumnDefinition Width="{StaticResource ColumnSpacer}"/>
+        <ColumnDefinition/>
+      </Grid.ColumnDefinitions>
+
+      <!-- Package card -->
+      <Border Style="{StaticResource Card}">
+        <DockPanel>
+          <Border DockPanel.Dock="Top" Style="{StaticResource CardHeader}">
+            <DockPanel>
+              <TextBlock DockPanel.Dock="Right" Style="{StaticResource Text.Secondary}" Text="{Binding PackageAside}"/>
+              <TextBlock Style="{StaticResource Text.CardHeader}" Text="Package"/>
+            </DockPanel>
+          </Border>
+          <Border Style="{StaticResource CardBody}">
+            <StackPanel>
+              <DockPanel Margin="{StaticResource FieldGap}">
+                <Button DockPanel.Dock="Right" Style="{StaticResource FlatButton}" Content="Chọn file…" Command="{Binding ChoosePackageCommand}" Margin="{StaticResource LeftGap}"/>
+                <TextBox Style="{StaticResource MonoTextBox}" IsReadOnly="True" Text="{Binding PackagePath, Mode=OneWay}"/>
+              </DockPanel>
+              <TextBlock Style="{StaticResource Text.Hint}" TextWrapping="Wrap" Text="Chọn file .cspkg.zip được export từ máy khác."
+                         Visibility="{Binding HasPackage, Converter={StaticResource InverseBoolToVisibility}}"/>
+              <Grid Visibility="{Binding HasPackage, Converter={StaticResource BoolToVisibility}}">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="{StaticResource KvLabelColumn}"/>
+                  <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                  <RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/>
+                </Grid.RowDefinitions>
+                <TextBlock Style="{StaticResource Text.Secondary}" Text="Agent"/>
+                <TextBlock Grid.Column="1" Style="{StaticResource Text.EmptyTitle}" Text="{Binding AgentText}"/>
+                <TextBlock Grid.Row="1" Style="{StaticResource Text.Secondary}" Text="Máy nguồn" Margin="{StaticResource SmallTopGap}"/>
+                <TextBlock Grid.Row="1" Grid.Column="1" Style="{StaticResource Text.Mono}" Text="{Binding Manifest.SourceMachine}" Margin="{StaticResource SmallTopGap}"/>
+                <TextBlock Grid.Row="2" Style="{StaticResource Text.Secondary}" Text="Project nguồn" Margin="{StaticResource SmallTopGap}"/>
+                <TextBlock Grid.Row="2" Grid.Column="1" Style="{StaticResource Text.Mono}" Text="{Binding Manifest.SourceProjectPath}" Margin="{StaticResource SmallTopGap}"/>
+                <TextBlock Grid.Row="3" Style="{StaticResource Text.Secondary}" Text="Xuất lúc" Margin="{StaticResource SmallTopGap}"/>
+                <TextBlock Grid.Row="3" Grid.Column="1" Style="{StaticResource Text.Body}" Text="{Binding ExportedAtText}" Margin="{StaticResource SmallTopGap}"/>
+                <TextBlock Grid.Row="4" Style="{StaticResource Text.Secondary}" Text="Số lượng" Margin="{StaticResource SmallTopGap}"/>
+                <TextBlock Grid.Row="4" Grid.Column="1" Style="{StaticResource Text.Body}" Text="{Binding SessionCountText}" Margin="{StaticResource SmallTopGap}"/>
+                <TextBlock Grid.Row="5" Style="{StaticResource Text.Secondary}" Text="Version" Margin="{StaticResource SmallTopGap}"/>
+                <StackPanel Grid.Row="5" Grid.Column="1" Margin="{StaticResource SmallTopGap}">
+                  <ContentControl Style="{StaticResource Pill}" Tag="added" Content="{Binding VersionsText}"
+                                  Visibility="{Binding VersionsTested, Converter={StaticResource BoolToVisibility}}"/>
+                  <ContentControl Style="{StaticResource Pill}" Tag="conflict" Content="{Binding VersionsText}"
+                                  Visibility="{Binding VersionsTested, Converter={StaticResource InverseBoolToVisibility}}"/>
+                  <CheckBox Style="{StaticResource ToggleSwitch}" Margin="{StaticResource SmallTopGap}" IsChecked="{Binding AllowUnknownVersion}"
+                            Content="Cho phép phiên bản chưa được kiểm thử"
+                            Visibility="{Binding ShowAllowUnknownVersion, Converter={StaticResource BoolToVisibility}}"/>
+                </StackPanel>
+              </Grid>
+            </StackPanel>
+          </Border>
+        </DockPanel>
+      </Border>
+
+      <!-- Target card -->
+      <Border Grid.Column="2" Style="{StaticResource Card}">
+        <DockPanel>
+          <Border DockPanel.Dock="Top" Style="{StaticResource CardHeader}">
+            <TextBlock Style="{StaticResource Text.CardHeader}" Text="Đích trên máy này"/>
+          </Border>
+          <Border Style="{StaticResource CardBody}">
+            <StackPanel>
+              <TextBlock Style="{StaticResource Text.FieldLabel}" Text="{Binding TargetLabel}"/>
+              <ComboBox ItemsSource="{Binding Targets}" SelectedItem="{Binding SelectedTarget}">
+                <ComboBox.ItemTemplate>
+                  <DataTemplate>
+                    <TextBlock>
+                      <Run Text="{Binding DisplayName, Mode=OneWay}"/> · <Run Text="{Binding SessionCount, Mode=OneWay}"/> session · <Run Text="{Binding LastActivity, Mode=OneWay, Converter={StaticResource RelativeTime}}"/>
+                    </TextBlock>
+                  </DataTemplate>
+                </ComboBox.ItemTemplate>
+              </ComboBox>
+              <TextBlock Style="{StaticResource Text.Hint}" TextWrapping="Wrap" Margin="{StaticResource SmallTopGap}"
+                         Text="Đổi tài khoản trên cùng máy: chọn bucket của tài khoản kia, giữ nguyên đường dẫn."
+                         Visibility="{Binding ShowClaudeOptions, Converter={StaticResource BoolToVisibility}}"/>
+
+              <TextBlock Style="{StaticResource Text.FieldLabel}" Margin="{StaticResource TopGap}" Text="Khi một session đã làm tiếp ở cả hai máy (rẽ nhánh)"/>
+              <UniformGrid Columns="2" Margin="{StaticResource FieldGap}">
+                <RadioButton Style="{StaticResource ChoiceCard}" GroupName="Conflict" Margin="{StaticResource InlineGap}"
+                             IsChecked="{Binding IsCopyMode, Converter={StaticResource InverseBool}}">
+                  <StackPanel>
+                    <TextBlock Style="{StaticResource Text.ChoiceTitle}" Text="Giữ bản máy này"/>
+                    <TextBlock Style="{StaticResource Text.Secondary}" TextWrapping="Wrap" Text="Bỏ qua bản trong package"/>
+                  </StackPanel>
+                </RadioButton>
+                <RadioButton Style="{StaticResource ChoiceCard}" GroupName="Conflict" IsChecked="{Binding IsCopyMode}">
+                  <StackPanel>
+                    <TextBlock Style="{StaticResource Text.ChoiceTitle}" Text="Thêm thành session mới"/>
+                    <TextBlock Style="{StaticResource Text.Secondary}" TextWrapping="Wrap" Text="ID mới, tiêu đề “(imported …)”"/>
+                  </StackPanel>
+                </RadioButton>
+              </UniformGrid>
+              <CheckBox Style="{StaticResource ToggleSwitch}" IsChecked="{Binding CreateDesktopEntries}"
+                        Visibility="{Binding ShowClaudeOptions, Converter={StaticResource BoolToVisibility}}">
+                <StackPanel Orientation="Horizontal">
+                  <TextBlock Style="{StaticResource Text.Body}" Text="Tạo mục sidebar cho session chỉ có ở CLI" Margin="{StaticResource InlineGap}"/>
+                  <ContentControl Style="{StaticResource Pill}" Tag="conflict" Content="thử nghiệm"/>
+                </StackPanel>
+              </CheckBox>
+            </StackPanel>
+          </Border>
+        </DockPanel>
+      </Border>
+    </Grid>
+
+    <!-- Path mapping card -->
+    <Border Style="{StaticResource Card}">
+      <DockPanel>
+        <Border DockPanel.Dock="Top" Style="{StaticResource CardHeader}">
+          <DockPanel>
+            <TextBlock DockPanel.Dock="Right" Style="{StaticResource Text.Secondary}" Text="Chỉ đổi trường metadata (cwd, gitAnchors…), không đổi nội dung chat"/>
+            <TextBlock Style="{StaticResource Text.CardHeader}" Text="Map đường dẫn"/>
+          </DockPanel>
+        </Border>
+        <Border Style="{StaticResource CardBody}">
+          <StackPanel>
+            <Grid Margin="{StaticResource LabelGap}">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition/><ColumnDefinition Width="{StaticResource MapArrowColumn}"/><ColumnDefinition/><ColumnDefinition Width="{StaticResource IconButtonColumn}"/>
+              </Grid.ColumnDefinitions>
+              <TextBlock Style="{StaticResource Text.Secondary}" Text="Đường dẫn ở máy nguồn"/>
+              <TextBlock Grid.Column="2" Style="{StaticResource Text.Secondary}" Text="Đường dẫn ở máy này"/>
+            </Grid>
+            <Grid Margin="{StaticResource LabelGap}">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition/><ColumnDefinition Width="{StaticResource MapArrowColumn}"/><ColumnDefinition/><ColumnDefinition Width="{StaticResource IconButtonColumn}"/>
+              </Grid.ColumnDefinitions>
+              <TextBox Style="{StaticResource MonoTextBox}" IsReadOnly="True" Text="{Binding Manifest.SourceProjectPath, Mode=OneWay}"/>
+              <TextBlock Grid.Column="1" Style="{StaticResource Text.Hint}" Text="→" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+              <TextBox Grid.Column="2" Style="{StaticResource MonoTextBox}" Text="{Binding TargetProjectPath, UpdateSourceTrigger=PropertyChanged}"/>
+              <Button Grid.Column="3" Style="{StaticResource IconButton}" HorizontalAlignment="Right" Command="{Binding BrowseTargetCommand}" ToolTip="Chọn folder">
+                <Path Style="{StaticResource Icon}" Data="{StaticResource IconFolder}"/>
+              </Button>
+            </Grid>
+            <TextBlock Style="{StaticResource Text.Secondary}" TextWrapping="Wrap" Text="{Binding TargetStatus}" Margin="{StaticResource FieldGap}"/>
+
+            <ItemsControl ItemsSource="{Binding ExtraMappings}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate DataType="{x:Type vm:MappingRowViewModel}">
+                  <Grid Margin="{StaticResource LabelGap}">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition/><ColumnDefinition Width="{StaticResource MapArrowColumn}"/><ColumnDefinition/><ColumnDefinition Width="{StaticResource IconButtonColumn}"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBox Style="{StaticResource MonoTextBox}" Text="{Binding Source, UpdateSourceTrigger=PropertyChanged}" ToolTip="Đường dẫn ở máy nguồn"/>
+                    <TextBlock Grid.Column="1" Style="{StaticResource Text.Hint}" Text="→" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    <TextBox Grid.Column="2" Style="{StaticResource MonoTextBox}" Text="{Binding Target, UpdateSourceTrigger=PropertyChanged}" ToolTip="Đường dẫn ở máy này"/>
+                    <Button Grid.Column="3" Style="{StaticResource IconButton}" HorizontalAlignment="Right" Command="{Binding RemoveCommand}" ToolTip="Bỏ map này">
+                      <Path Style="{StaticResource Icon}" Data="{StaticResource IconClose}"/>
+                    </Button>
+                  </Grid>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <Button Style="{StaticResource LinkButton}" HorizontalAlignment="Left" Content="+ Thêm map (submodule, worktree ở ổ khác…)" Command="{Binding AddMappingCommand}"/>
+          </StackPanel>
+        </Border>
+      </DockPanel>
+    </Border>
+  </StackPanel>
+</UserControl>

@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<!--
+  ClaudeSessionPorter — WPF main window mockup (PREVIEW ONLY, not the WPF source of truth).
+  Tokens follow docs/DESIGN.md (VCI default palette). One self-contained file, no external requests.
+  Browser-leaning pieces are tagged with "⚠ WPF:" comments for later XAML triage.
+-->
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Session Porter Mockup</title>
+<style>
+  /* ============ THEME TOKENS (docs/DESIGN.md §1) — single theme: VciDesignSystem (green) ============ */
+  :root{
+    --accent:#1AA64B; --accent-light:#E7F6EC; --accent-mid:#34B45E; --accent-dark:#15803D;
+    --border:#E3E8E4; --border-hover:#CBD5D0;
+    --text-primary:#14201A; --text-secondary:#5B6B61; --text-tertiary:#9CA3AF;
+    --panel-bg:#FFFFFF; --panel-grad:linear-gradient(#FFFFFF,#F7FCF9);
+    --surface:#F5FAF6; --surface-grad:linear-gradient(#F5FAF6,#ECF4EE);
+    --success:#16A34A; --warning:#E5A700; --error:#E2231A;
+    --on-accent:#FFFFFF; --glow:transparent;
+  }
+
+  /* ============ Base + type scale 10·11·12·13·15 ============ */
+  *{box-sizing:border-box;}
+  body{margin:0;background:#3a3a3a;font-family:"Segoe UI",system-ui,sans-serif;font-size:12px;color:var(--text-primary);}
+  .t15{font-size:15px;font-weight:600;} .t13{font-size:13px;} .t12{font-size:12px;} .t11{font-size:11px;} .t10{font-size:10px;}
+  .sb{font-weight:600;} .md{font-weight:500;}
+  .sec{color:var(--text-secondary);} .ter{color:var(--text-tertiary);}
+  .mono{font-family:"Cascadia Mono",Consolas,monospace;}
+  .num{font-variant-numeric:tabular-nums;}
+  .right{text-align:right;}
+  .row{display:flex;align-items:center;gap:8px;} .grow{flex:1;min-width:0;}
+  .ellipsis{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+
+  /* ============ Preview chrome (not part of the window) ============ */
+  .chrome{display:flex;gap:18px;align-items:center;padding:10px 16px;color:#ddd;font-size:12px;background:#2a2a2a;border-bottom:1px solid #000;flex-wrap:wrap;}
+  .chrome select{font-size:12px;padding:3px 6px;}
+
+  /* ============ Window shell ============ */
+  .window{width:1120px;height:720px;margin:24px auto;border-radius:8px;overflow:hidden;background:var(--panel-bg);
+          box-shadow:0 12px 40px rgba(0,0,0,.4);display:flex;flex-direction:column;position:relative;}
+  .header{background:var(--panel-grad);border-bottom:1px solid var(--border);padding:12px 20px;display:flex;align-items:center;gap:16px;}
+  .brand{display:flex;align-items:center;gap:10px;}
+  .logo{width:30px;height:30px;border-radius:6px;background:var(--accent-light);color:var(--accent-dark);display:flex;align-items:center;justify-content:center;}
+  .main{flex:1;display:flex;min-height:0;}
+  .footer{background:var(--panel-grad);border-top:1px solid var(--border);padding:10px 16px;display:flex;align-items:center;gap:8px;}
+  .footer .hint{flex:1;}
+
+  /* Process status chips */
+  .proc{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border:1px solid var(--border);border-radius:12px;cursor:pointer;font-size:11px;background:var(--panel-bg);}
+  .proc:hover{border-color:var(--border-hover);}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--text-tertiary);}
+  .proc.on{border-color:var(--error);}
+  .proc.on .dot{background:var(--error);}
+  .proc.off .dot{background:var(--success);}
+
+  /* Nav rail */
+  .rail{width:184px;border-right:1px solid var(--border);background:var(--panel-bg);padding:10px 0;display:flex;flex-direction:column;}
+  .nav{display:flex;align-items:center;gap:10px;padding:9px 16px;color:var(--text-secondary);cursor:pointer;border-left:3px solid transparent;font-weight:600;transition:background .15s;}
+  .nav svg{flex:none;}
+  .nav:hover{background:var(--surface);color:var(--text-primary);}
+  .nav.sel{background:var(--accent-light);border-left-color:var(--accent);color:var(--accent-dark);}
+
+  .page{flex:1;overflow:auto;padding:18px 20px;background:var(--panel-bg);display:none;}
+  .page.active{display:block;}
+
+  /* Cards */
+  .card{border:1px solid var(--border-hover);border-radius:6px;overflow:hidden;margin-bottom:12px;}
+  .card-header{background:var(--accent-light);color:var(--accent-dark);font-size:12px;font-weight:600;padding:9px 14px;display:flex;align-items:center;gap:8px;}
+  .card-header .aside{margin-left:auto;font-weight:400;color:var(--text-secondary);font-size:11px;}
+  .card-body{background:var(--surface-grad);padding:10px 14px;}
+  .section-label{font-size:11px;font-weight:600;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.04em;margin:0 0 6px;}
+
+  /* KPI */
+  .kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:14px;}
+  .kpi{background:var(--surface-grad);border:1px solid var(--border);border-radius:6px;padding:9px 12px;cursor:default;transition:border-color .15s;}
+  .kpi .v{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;}
+  .kpi.filter{cursor:pointer;}
+  .kpi.filter:hover{border-color:var(--border-hover);}
+  .kpi.filter.sel{border:1px solid var(--accent-mid);background:var(--accent-light);}
+
+  /* Buttons */
+  .btn{font:inherit;font-size:12px;padding:5px 10px;border-radius:6px;border:1px solid var(--border);background:transparent;color:var(--text-primary);cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:background .15s,border-color .15s;}
+  .btn:hover{background:var(--surface);border-color:var(--border-hover);}
+  .btn:focus-visible{outline:2px solid var(--accent-mid);outline-offset:1px;}
+  .btn-accent{background:var(--accent-dark);color:var(--on-accent);border-color:var(--accent-dark);padding:6px 16px;min-width:104px;justify-content:center;font-weight:600;box-shadow:0 0 14px var(--glow);}
+  .btn-accent:hover{background:var(--accent);border-color:var(--accent);}
+  .btn[disabled]{opacity:.45;cursor:not-allowed;background:transparent;}
+  .btn-accent[disabled]{background:var(--accent-dark);}
+  .icon-btn{width:28px;height:28px;padding:0;justify-content:center;color:var(--accent-dark);}
+  .link{color:var(--accent-dark);cursor:pointer;font-weight:600;}
+  .link:hover{text-decoration:underline;}
+
+  /* Inputs */
+  .field{margin-bottom:10px;}
+  .field-label{display:block;font-size:11px;color:var(--text-secondary);margin-bottom:4px;}
+  .input,.combo{font:inherit;font-size:13px;padding:4px 6px;border:1px solid var(--border);border-radius:6px;background:var(--panel-bg);color:var(--text-primary);width:100%;transition:border-color .15s,background .15s;}
+  .input:hover,.combo:hover{border-color:var(--border-hover);}
+  .input:focus,.combo:focus{outline:none;border-color:var(--accent-mid);background:var(--accent-light);box-shadow:0 0 14px var(--glow);}
+  .input[readonly]{background:var(--surface);color:var(--text-secondary);}
+  .input.mono{font-size:12px;}
+  .search{position:relative;}
+  .search svg{position:absolute;left:8px;top:7px;color:var(--text-tertiary);}
+  .search .input{padding-left:26px;font-size:12px;}
+
+  /* Segmented (agent switch) */
+  .seg{display:flex;border:1px solid var(--border);border-radius:6px;overflow:hidden;}
+  .seg button{flex:1;font:inherit;font-size:12px;font-weight:600;padding:5px 10px;border:none;background:transparent;color:var(--text-secondary);cursor:pointer;}
+  .seg button+button{border-left:1px solid var(--border);}
+  .seg button.sel{background:var(--accent-light);color:var(--accent-dark);}
+  .seg button:not(.sel):hover{background:var(--surface);}
+
+  /* Toggle */
+  .toggle{display:flex;align-items:center;gap:10px;cursor:pointer;user-select:none;}
+  .toggle .track{width:36px;height:20px;border-radius:10px;background:var(--border-hover);position:relative;transition:background .2s;flex:none;}
+  .toggle .thumb{position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:8px;background:#fff;transition:left .2s;}
+  .toggle.on .track{background:var(--accent);}
+  .toggle.on .thumb{left:18px;}
+
+  /* Choice cards */
+  .choice-row{display:flex;gap:8px;}
+  .choice{flex:1;border:1px solid var(--border);border-radius:6px;padding:9px 12px;cursor:pointer;background:var(--panel-bg);transition:border-color .15s;}
+  .choice:hover{border-color:var(--border-hover);}
+  .choice .title{font-size:12px;font-weight:600;} .choice .desc{font-size:11px;color:var(--text-secondary);margin-top:2px;}
+  .choice.sel{border:2px solid var(--accent-mid);padding:8px 11px;background:var(--accent-light);}
+  .choice.sel .title{color:var(--accent-dark);}
+
+  /* Project list */
+  .split{display:grid;grid-template-columns:300px 1fr;gap:16px;height:100%;}
+  .plist-wrap{display:flex;flex-direction:column;gap:10px;min-height:0;}
+  .plist{border:1px solid var(--border);border-radius:6px;overflow:auto;flex:1;}
+  .pitem{padding:9px 12px;border-bottom:1px solid var(--border);cursor:pointer;border-left:3px solid transparent;transition:background .15s;}
+  .pitem:last-child{border-bottom:none;}
+  .pitem:hover{background:var(--surface);}
+  .pitem.sel{background:var(--accent-light);border-left-color:var(--accent);}
+  .pitem .name{font-weight:600;font-size:12px;}
+  .pitem .path{font-size:10px;margin-top:1px;}
+  .pitem .meta{font-size:11px;margin-top:3px;}
+  .detail{display:flex;flex-direction:column;min-height:0;}
+  .detail-head{display:flex;align-items:flex-start;gap:12px;margin-bottom:12px;}
+
+  /* Grid */
+  .grid-wrap{border:1px solid var(--border);border-radius:6px;overflow:auto;}
+  table.grid{width:100%;border-collapse:collapse;background:var(--panel-bg);font-size:12px;}
+  table.grid th{position:sticky;top:0;background:var(--panel-bg);font-size:11px;font-weight:600;color:var(--text-secondary);text-align:left;padding:7px 10px;border-bottom:1px solid var(--border);white-space:nowrap;}
+  table.grid td{padding:7px 10px;border-bottom:1px solid var(--border);vertical-align:middle;}
+  table.grid tr:last-child td{border-bottom:none;}
+  table.grid tbody tr{cursor:pointer;}
+  table.grid tbody tr:hover td{background:var(--surface);}
+  table.grid tbody tr.sel td{background:var(--accent-light);}
+  table.grid tr.muted td{color:var(--text-tertiary);}
+  input[type=checkbox]{accent-color:var(--accent);width:14px;height:14px;margin:0;vertical-align:middle;}
+
+  /* Pills — status colors derived from semantic tokens */
+  /* ⚠ WPF: color-mix() tint → precompute *LightColor brushes per status in the ResourceDictionary (native). */
+  .pill{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;padding:2px 8px;border-radius:4px;white-space:nowrap;}
+  .pill.added{color:var(--success);background:color-mix(in srgb,var(--success) 13%,transparent);}
+  .pill.extended{color:var(--accent-dark);background:var(--accent-light);}
+  .pill.unchanged{color:var(--text-tertiary);background:color-mix(in srgb,var(--text-tertiary) 14%,transparent);}
+  .pill.kept{color:var(--text-secondary);background:color-mix(in srgb,var(--text-secondary) 12%,transparent);}
+  .pill.conflict{color:var(--warning);background:color-mix(in srgb,var(--warning) 15%,transparent);}
+  .pill.error{color:var(--error);background:color-mix(in srgb,var(--error) 12%,transparent);}
+  .pill.neutral{color:var(--text-secondary);border:1px solid var(--border);}
+
+  /* Alerts */
+  .alert{display:flex;gap:10px;align-items:flex-start;border:1px solid;border-radius:6px;padding:10px 12px;margin-bottom:12px;}
+  .alert .body{flex:1;}
+  .alert.error{border-color:color-mix(in srgb,var(--error) 45%,transparent);background:color-mix(in srgb,var(--error) 7%,transparent);}
+  .alert.error .ic{color:var(--error);}
+  .alert.warn{border-color:color-mix(in srgb,var(--warning) 50%,transparent);background:color-mix(in srgb,var(--warning) 8%,transparent);}
+  .alert.warn .ic{color:var(--warning);}
+  .alert.ok{border-color:color-mix(in srgb,var(--success) 40%,transparent);background:color-mix(in srgb,var(--success) 7%,transparent);}
+  .alert.ok .ic{color:var(--success);}
+
+  /* Stepper */
+  .stepper{display:flex;align-items:center;gap:10px;margin-bottom:16px;}
+  .step{display:flex;align-items:center;gap:8px;color:var(--text-tertiary);font-weight:600;}
+  .step .n{width:22px;height:22px;border-radius:50%;border:1px solid var(--border-hover);display:flex;align-items:center;justify-content:center;font-size:11px;}
+  .step.cur{color:var(--accent-dark);} .step.cur .n{background:var(--accent-dark);border-color:var(--accent-dark);color:var(--on-accent);}
+  .step.done{color:var(--text-secondary);} .step.done .n{background:var(--accent-light);border-color:var(--accent-mid);color:var(--accent-dark);}
+  .step-line{flex:0 0 40px;height:1px;background:var(--border-hover);}
+
+  /* Key-value grid (manifest) */
+  .kv{display:grid;grid-template-columns:120px 1fr;row-gap:6px;column-gap:12px;align-items:baseline;}
+  .kv .k{font-size:11px;color:var(--text-secondary);}
+
+  /* Path map row */
+  .map-row{display:grid;grid-template-columns:1fr 20px 1fr 28px;gap:8px;align-items:center;}
+  .arrow{color:var(--text-tertiary);text-align:center;}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+
+  /* Empty / loading */
+  .empty{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;padding:48px 20px;color:var(--text-secondary);}
+  .empty .ic{width:52px;height:52px;border-radius:12px;background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--text-tertiary);margin-bottom:6px;}
+  /* ⚠ WPF: shimmer skeleton → simple opacity Storyboard on Border placeholders (custom-but-doable). */
+  .skel{height:12px;border-radius:4px;background:var(--surface);animation:pulse 1.1s ease-in-out infinite;}
+  @keyframes pulse{50%{opacity:.45;}}
+
+  /* Dialog */
+  /* ⚠ WPF: in-window modal overlay → separate owned Window (ShowDialog) or an Adorner overlay; both native. */
+  .overlay{position:absolute;inset:0;background:rgba(10,20,14,.35);display:none;align-items:center;justify-content:center;z-index:10;}
+  .overlay.show{display:flex;}
+  .dialog{width:460px;background:var(--panel-bg);border:1px solid var(--border-hover);border-radius:8px;box-shadow:0 16px 40px rgba(0,0,0,.3);overflow:hidden;}
+  .dialog .dh{padding:14px 18px 6px;display:flex;gap:10px;align-items:center;}
+  .dialog .db{padding:6px 18px 14px;}
+  .dialog .df{padding:10px 16px;border-top:1px solid var(--border);background:var(--panel-grad);display:flex;justify-content:flex-end;gap:8px;}
+
+  /* Progress (ProgressBar + step list) */
+  .progress{height:6px;border-radius:3px;background:var(--border);overflow:hidden;}
+  .progress .fill{height:100%;width:0;background:var(--accent);border-radius:3px;transition:width .15s linear;}
+  .psteps{margin-top:12px;display:flex;flex-direction:column;gap:6px;}
+  .pstep{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text-tertiary);}
+  .pstep .mk{width:16px;height:16px;border-radius:50%;border:1px solid var(--border-hover);display:flex;align-items:center;justify-content:center;flex:none;}
+  .pstep.cur{color:var(--text-primary);font-weight:600;}
+  .pstep.cur .mk{border:2px solid var(--accent);}
+  .pstep.done{color:var(--text-secondary);}
+  .pstep.done .mk{background:var(--accent-light);border-color:var(--accent-mid);color:var(--accent-dark);}
+  /* ⚠ WPF: spinner ring on current step → small rotating Arc via Storyboard (custom-but-doable); or keep the static ring. */
+  .pstep.cur .mk::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);animation:pulse 1s ease-in-out infinite;}
+
+  .screen-footer{display:none;} .screen-footer.active{display:flex;}
+</style>
+</head>
+<body>
+
+<!-- Preview chrome -->
+<div class="chrome">
+  <label>Screen
+    <select id="screenSel" onchange="applyPreset(this.value)">
+      <option value="p1">1 — Projects · Claude: chọn session để export</option>
+      <option value="p2">2 — Projects · Codex</option>
+      <option value="p3a">3a — Export đang chạy (progress)</option>
+      <option value="p3">3b — Export xong (dialog)</option>
+      <option value="p4">4 — Import · Bước 1: package + map đường dẫn</option>
+      <option value="p5">5 — Import · Bước 2: kế hoạch merge (dry-run)</option>
+      <option value="p6">6 — Import · Bị chặn: Claude đang chạy</option>
+      <option value="p6a">6a — Import · Đang áp dụng (progress)</option>
+      <option value="p7">7 — Import · Bước 3: kết quả + backup</option>
+      <option value="p8">8 — Projects · Trống (không tìm thấy dữ liệu)</option>
+      <option value="p9">9 — Cài đặt đường dẫn dữ liệu</option>
+    </select>
+  </label>
+  <span style="color:#999">Click được: nav, Claude/Codex, project, checkbox, KPI lọc, choice card, toggle, chip trạng thái process.</span>
+</div>
+
+<div class="window">
+  <!-- ================= HEADER ================= -->
+  <div class="header">
+    <div class="brand">
+      <div class="logo">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h11l-3-3M20 17H9l3 3"/></svg>
+      </div>
+      <div>
+        <div class="t15">Session Porter</div>
+        <div class="t11 ter">Chuyển project &amp; session Claude Code / Codex giữa các máy và tài khoản</div>
+      </div>
+    </div>
+    <div class="grow"></div>
+    <span class="t11 ter">Máy này: <span class="mono">TRUONGGIANG-PC</span></span>
+    <span class="proc off" id="procClaude" onclick="toggleProc('claude')" title="Click để giả lập bật/tắt"><span class="dot"></span><span>Claude: <b class="state">đã tắt</b></span></span>
+    <span class="proc off" id="procCodex" onclick="toggleProc('codex')" title="Click để giả lập bật/tắt"><span class="dot"></span><span>Codex: <b class="state">đã tắt</b></span></span>
+    <button class="btn icon-btn" title="Kiểm tra lại process" onclick="flash(this)">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6"/></svg>
+    </button>
+  </div>
+
+  <div class="main">
+    <!-- ================= NAV RAIL ================= -->
+    <div class="rail">
+      <div class="nav sel" data-page="projects" onclick="go('projects')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        Project &amp; Export</div>
+      <div class="nav" data-page="import" onclick="go('import')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+        Import</div>
+      <div class="nav" data-page="settings" onclick="go('settings')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>
+        Cài đặt</div>
+    </div>
+
+    <!-- ================= PAGE: PROJECTS ================= -->
+    <div class="page active" id="page-projects">
+      <div class="split" id="projectsFilled">
+        <div class="plist-wrap">
+          <div class="seg" id="agentSeg">
+            <button class="sel" data-agent="claude" onclick="setAgent('claude')">Claude Code</button>
+            <button data-agent="codex" onclick="setAgent('codex')">Codex</button>
+          </div>
+          <div class="search">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input class="input" id="projSearch" placeholder="Tìm theo tên hoặc đường dẫn…" oninput="renderProjects()">
+          </div>
+          <div class="plist" id="plist"></div>
+          <div class="t11 ter" id="plistCount"></div>
+        </div>
+
+        <div class="detail">
+          <div class="detail-head">
+            <div class="grow">
+              <div class="t15" id="dName"></div>
+              <div class="t11 sec mono ellipsis" id="dPath"></div>
+            </div>
+            <span class="pill neutral" id="dBucket"></span>
+          </div>
+          <div class="kpis" id="dKpis" style="grid-template-columns:repeat(4,1fr)"></div>
+          <div class="row" style="margin-bottom:6px">
+            <div class="section-label grow" style="margin:0">Session</div>
+            <span class="t11 ter">Bỏ chọn session không muốn mang đi</span>
+          </div>
+          <div class="grid-wrap" style="flex:1">
+            <table class="grid" id="sessGrid">
+              <thead><tr>
+                <th style="width:32px"><input type="checkbox" id="chkAll" onclick="checkAll(this.checked)"></th>
+                <th>Tiêu đề</th><th style="width:130px">Cập nhật</th>
+                <th class="right" style="width:70px">Dòng</th><th class="right" style="width:80px" id="thSub">Subagent</th>
+                <th style="width:110px" id="thDesk">Sidebar app</th>
+              </tr></thead>
+              <tbody id="sessBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Empty state -->
+      <div class="empty" id="projectsEmpty" style="display:none;height:100%">
+        <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 13h6"/></svg></div>
+        <div class="t13 sb" style="color:var(--text-primary)">Không tìm thấy dữ liệu Claude Code trên máy này</div>
+        <div class="t12" style="max-width:420px">Chưa thấy thư mục <span class="mono">D:\Users\giang\.claude\projects</span>. Nếu bạn đặt <span class="mono">CLAUDE_CONFIG_DIR</span> ở chỗ khác, chỉnh đường dẫn trong Cài đặt. Muốn nhận project từ máy khác thì dùng Import.</div>
+        <div class="row" style="margin-top:8px">
+          <button class="btn" onclick="go('settings')">Mở Cài đặt</button>
+          <button class="btn btn-accent" onclick="go('import')">Import package…</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= PAGE: IMPORT ================= -->
+    <div class="page" id="page-import">
+      <div class="stepper" id="stepper">
+        <div class="step" data-s="1"><span class="n">1</span>Package &amp; đường dẫn</div><div class="step-line"></div>
+        <div class="step" data-s="2"><span class="n">2</span>Kế hoạch merge</div><div class="step-line"></div>
+        <div class="step" data-s="3"><span class="n">3</span>Kết quả</div>
+      </div>
+
+      <!-- Step 1 -->
+      <div id="imp1">
+        <div class="two-col">
+          <div class="card" style="margin:0">
+            <div class="card-header">Package
+              <span class="aside">02_scaffolding-20261130-0915.cspkg.zip · 4.8 MB</span></div>
+            <div class="card-body">
+              <div class="row" style="margin-bottom:10px">
+                <input class="input mono grow" readonly value="E:\Transfer\02_scaffolding-20261130-0915.cspkg.zip">
+                <button class="btn">Chọn file…</button>
+              </div>
+              <div class="kv">
+                <span class="k">Agent</span><span class="t13 sb">Claude Code</span>
+                <span class="k">Máy nguồn</span><span class="mono">PRIMA-WS-07</span>
+                <span class="k">Project nguồn</span><span class="mono ellipsis">E:\Prima\SourceCode\02_scaffolding</span>
+                <span class="k">Xuất lúc</span><span class="num">30/11/2026 09:15</span>
+                <span class="k">Session</span><span class="num">8 session · 2 memory</span>
+                <span class="k">Claude version</span><span><span class="pill added">2.1.330 · đã test</span></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="margin:0">
+            <div class="card-header">Đích trên máy này</div>
+            <div class="card-body">
+              <div class="field">
+                <label class="field-label">Tài khoản Claude Desktop (bucket sidebar)</label>
+                <select class="combo">
+                  <option>1b035ac6…/255e8d3a… · 14 session · dùng 2 giờ trước</option>
+                  <option>3a676e05…/255e8d3a… · 31 session · dùng hôm qua</option>
+                </select>
+                <div class="t11 ter" style="margin-top:4px">Đổi tài khoản trên cùng máy: chọn bucket của tài khoản kia, giữ nguyên đường dẫn.</div>
+              </div>
+              <label class="field-label">Khi một session đã làm tiếp ở cả hai máy (rẽ nhánh)</label>
+              <div class="choice-row" style="margin-bottom:10px">
+                <div class="choice sel" data-mode="skip" onclick="setConflict('skip')"><div class="title">Giữ bản máy này</div><div class="desc">Bỏ qua bản trong package</div></div>
+                <div class="choice" data-mode="copy" onclick="setConflict('copy')"><div class="title">Thêm thành session mới</div><div class="desc">ID mới, tiêu đề “(imported PRIMA-WS-07)”</div></div>
+              </div>
+              <label class="toggle" onclick="this.classList.toggle('on')">
+                <span class="track"><span class="thumb"></span></span>
+                <span><span class="t12">Tạo mục sidebar cho session chỉ có ở CLI</span> <span class="pill conflict" style="margin-left:4px">thử nghiệm</span></span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <div class="card-header">Map đường dẫn
+            <span class="aside">Chỉ đổi trường metadata (cwd, gitAnchors…), không đổi nội dung chat</span></div>
+          <div class="card-body">
+            <div class="map-row t11 sec" style="margin-bottom:4px"><span>Đường dẫn ở máy nguồn</span><span></span><span>Đường dẫn ở máy này</span><span></span></div>
+            <div class="map-row" style="margin-bottom:6px">
+              <input class="input mono" readonly value="E:\Prima\SourceCode\02_scaffolding">
+              <span class="arrow">→</span>
+              <input class="input mono" value="D:\Work\Prima\02_scaffolding">
+              <button class="btn icon-btn" title="Chọn folder"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></button>
+            </div>
+            <div class="row t11" style="margin:0 0 10px">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="2.4" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>
+              <span class="sec">Folder tồn tại · máy này <b>đã có project này với 4 session</b> → sẽ merge, không xoá session nào.</span>
+            </div>
+            <span class="link t12">+ Thêm map (submodule, worktree ở ổ khác…)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2 / blocked -->
+      <div id="imp2" style="display:none">
+        <div class="alert error" id="runAlert" style="display:none">
+          <svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>
+          <div class="body">
+            <div class="t12 sb">Claude đang chạy — chưa thể ghi</div>
+            <div class="t11 sec" style="margin-top:2px">Thấy <span class="mono">Claude.exe</span> (PID 4548) và <span class="mono">claude.exe</span> (PID 30924). App có thể đang giữ danh sách session trong bộ nhớ và ghi đè lên dữ liệu vừa import. Hãy đóng Claude Desktop và mọi terminal đang chạy <span class="mono">claude</span>, rồi bấm Kiểm tra lại.</div>
+          </div>
+          <button class="btn" onclick="toggleProc('claude')">Kiểm tra lại</button>
+        </div>
+
+        <div class="kpis" id="planKpis"></div>
+
+        <div class="grid-wrap" style="margin-bottom:12px">
+          <table class="grid">
+            <thead><tr><th>Session</th><th style="width:170px">Hành động</th><th class="right" style="width:150px">Dòng (máy này → package)</th><th>Chi tiết</th></tr></thead>
+            <tbody id="planBody"></tbody>
+          </table>
+        </div>
+
+        <div class="kv t11" style="grid-template-columns:140px 1fr">
+          <span class="k">Không động tới</span><span class="sec"><b>2 session</b> chỉ có ở máy này</span>
+          <span class="k">Memory</span><span class="sec">1 file mới · 1 file khác → lưu cạnh thành <span class="mono">MEMORY.imported-PRIMA-WS-07-20261130.md</span></span>
+          <span class="k">Backup</span><span class="sec mono">%LOCALAPPDATA%\ClaudeSessionPorter\backups</span>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div id="imp3" style="display:none">
+        <div class="alert ok">
+          <svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>
+          <div class="body">
+            <div class="t13 sb">Đã import vào D:\Work\Prima\02_scaffolding</div>
+            <div class="t11 sec" style="margin-top:2px">3 session mới · 1 session nối tiếp · 1 session rẽ nhánh được giữ bản máy này. Không có session nào bị xoá.</div>
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="card" style="margin:0">
+            <div class="card-header">Kiểm tra sau import</div>
+            <div class="card-body">
+              <div class="kv">
+                <span class="k">cwd trỏ path cũ</span><span><span class="pill added">0</span></span>
+                <span class="k">Session cũ còn nguyên</span><span><span class="pill added">4 / 4 (sha256 khớp)</span></span>
+                <span class="k">Mục sidebar mới</span><span class="num">3</span>
+                <span class="k">Dòng lỗi bỏ qua</span><span><span class="pill unchanged">0</span></span>
+              </div>
+            </div>
+          </div>
+          <div class="card" style="margin:0">
+            <div class="card-header">Backup trước khi ghi</div>
+            <div class="card-body">
+              <div class="input mono" style="margin-bottom:8px;background:var(--surface);color:var(--text-secondary)">…\ClaudeSessionPorter\backups\20261130-2141-02_scaffolding.zip</div>
+              <div class="row">
+                <span class="t11 sec grow">1.9 MB · gồm 1 file jsonl bị thay + 4 mục sidebar</span>
+                <button class="btn">Mở thư mục backup</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="margin-top:12px">
+          <div class="card-header">Bước tiếp theo</div>
+          <div class="card-body t12" style="line-height:1.7">
+            1. Mở Claude Desktop → project <b>02_scaffolding</b> → session mới nằm trong sidebar.<br>
+            2. Hoặc ở terminal: <span class="mono">cd D:\Work\Prima\02_scaffolding</span> rồi <span class="mono">claude --resume</span>.<br>
+            3. Nếu không thấy session: chạy <span class="link">Verify</span> và gửi report trong thư mục log.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= PAGE: SETTINGS ================= -->
+    <div class="page" id="page-settings">
+      <div class="card">
+        <div class="card-header">Claude Code</div>
+        <div class="card-body">
+          <div class="field"><label class="field-label">Thư mục CLI (CLAUDE_CONFIG_DIR, mặc định %USERPROFILE%\.claude)</label>
+            <div class="row"><input class="input mono grow" value="C:\Users\giang\.claude"><span class="pill added">tìm thấy · 24 project</span><button class="btn">Chọn…</button></div></div>
+          <div class="field" style="margin:0"><label class="field-label">Dữ liệu sidebar Claude Desktop</label>
+            <div class="row"><input class="input mono grow" value="C:\Users\giang\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\claude-code-sessions"><span class="pill added">2 bucket</span><button class="btn">Chọn…</button></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">Codex</div>
+        <div class="card-body">
+          <div class="field" style="margin:0"><label class="field-label">CODEX_HOME (mặc định %USERPROFILE%\.codex)</label>
+            <div class="row"><input class="input mono grow" value="C:\Users\giang\.codex"><span class="pill conflict">schema state_5 v64 · chỉ export</span><button class="btn">Chọn…</button></div>
+            <div class="t11 ter" style="margin-top:4px">Import Codex bị khoá tới khi spike Phase 04 xác nhận version này.</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">Backup</div>
+        <div class="card-body">
+          <div class="field"><label class="field-label">Thư mục backup</label>
+            <div class="row"><input class="input mono grow" value="%LOCALAPPDATA%\ClaudeSessionPorter\backups"><button class="btn">Mở</button></div></div>
+          <label class="toggle on" onclick="this.classList.toggle('on')"><span class="track"><span class="thumb"></span></span><span class="t12">Luôn chạy dry-run trước khi cho phép Áp dụng</span></label>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">Phiên bản</div>
+        <div class="card-body">
+          <div class="kv">
+            <span class="k">Session Porter</span><span class="num">v0.1</span>
+            <span class="k">Package format</span><span class="num">1</span>
+            <span class="k">Claude Code</span><span><span class="num">2.1.330</span> <span class="pill added" style="margin-left:6px">đã test · cho phép import</span></span>
+            <span class="k">Codex</span><span><span class="num">0.167.0-alpha</span> <span class="pill conflict" style="margin-left:6px">chưa test · chỉ export</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= FOOTERS (one per page/state) ================= -->
+  <div class="footer screen-footer active" id="f-projects">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--warning)" stroke-width="2" stroke-linecap="round"><path d="M12 3 2 20h20zM12 10v4M12 17v.5"/></svg>
+    <span class="hint t11 sec">Package chứa toàn bộ nội dung chat (có thể có secret bạn đã dán). Không gửi lên dịch vụ công khai.</span>
+    <button class="btn btn-accent" id="btnExport" onclick="startExport()">Export…</button>
+  </div>
+  <div class="footer screen-footer" id="f-empty"><span class="hint"></span></div>
+  <div class="footer screen-footer" id="f-imp1">
+    <span class="hint t11 sec">Chưa ghi gì — bước tiếp theo chỉ lập kế hoạch (dry-run).</span>
+    <button class="btn" onclick="go('projects')">Huỷ</button>
+    <button class="btn btn-accent" onclick="setStep(2)">Xem kế hoạch</button>
+  </div>
+  <div class="footer screen-footer" id="f-imp2">
+    <span class="hint t11 sec" id="applyHint">Sẽ backup 1 file bị thay và 4 mục sidebar trước khi ghi.</span>
+    <button class="btn" onclick="setStep(1)">Quay lại</button>
+    <button class="btn btn-accent" id="btnApply" onclick="startApply()">Áp dụng</button>
+  </div>
+  <div class="footer screen-footer" id="f-imp3">
+    <span class="hint"></span>
+    <button class="btn" onclick="setStep(1)">Import package khác</button>
+    <button class="btn btn-accent" onclick="go('projects')">Xong</button>
+  </div>
+  <div class="footer screen-footer" id="f-settings">
+    <span class="hint"></span>
+    <button class="btn">Khôi phục mặc định</button>
+    <button class="btn btn-accent">Lưu</button>
+  </div>
+
+  <!-- ================= DIALOG: progress (export / import apply) =================
+       Work runs on a background Task; UI stays responsive and only this dialog is modal. -->
+  <div class="overlay" id="progDlg">
+    <div class="dialog">
+      <div class="dh">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent-dark)" stroke-width="2" stroke-linecap="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/></svg>
+        <span class="t13 sb" id="progTitle">Đang export…</span>
+      </div>
+      <div class="db">
+        <div class="row" style="margin-bottom:6px">
+          <span class="t12 grow" id="progStep">Đọc session</span>
+          <span class="t12 sb num" id="progPct">0%</span>
+        </div>
+        <div class="progress"><div class="fill" id="progFill"></div></div>
+        <div class="row t11 ter" style="margin-top:6px">
+          <span class="mono ellipsis grow" id="progFile">—</span>
+          <span class="num" id="progCount"></span>
+        </div>
+        <div class="psteps" id="progSteps"></div>
+      </div>
+      <div class="df">
+        <span class="t11 ter grow" id="progNote" style="align-self:center"></span>
+        <button class="btn" id="progCancel" onclick="cancelProgress()">Huỷ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= DIALOG: export done ================= -->
+  <div class="overlay" id="exportDlg">
+    <div class="dialog">
+      <div class="dh">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>
+        <span class="t13 sb">Đã tạo package</span>
+      </div>
+      <div class="db">
+        <div class="input mono" style="background:var(--surface);color:var(--text-secondary);margin-bottom:10px">E:\Transfer\02_scaffolding-20261130-0915.cspkg.zip</div>
+        <div class="kv">
+          <span class="k">Nội dung</span><span id="dlgCount">5 session · 2 memory · 3 mục sidebar</span>
+          <span class="k">Dung lượng</span><span class="num">4.8 MB</span>
+          <span class="k">Kiểm tra</span><span><span class="pill added">sha256 khớp nguồn</span></span>
+        </div>
+        <div class="t11 ter" style="margin-top:10px">Mang file sang máy kia (USB, OneDrive…) rồi mở Session Porter → Import.</div>
+      </div>
+      <div class="df">
+        <button class="btn">Mở thư mục</button>
+        <button class="btn btn-accent" onclick="closeDlg()">Xong</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ---------- Sample data (realistic, from the user's machine layout) ----------
+  const DATA = {
+    claude: [
+      { name:"02_scaffolding", path:"E:\\Prima\\SourceCode\\02_scaffolding", ago:"2 giờ trước", bucket:"1b035ac6…/255e8d3a…", size:"4.8 MB", sessions:[
+        ["Dựng khung VCI.RevitAddin.Scaffolding","30/11 14:02",255,3,true],
+        ["Thêm DefineConstant R2024/R2025/R2026","29/11 17:40",188,0,true],
+        ["Sửa lỗi build shared project","29/11 10:15",96,1,true],
+        ["Ribbon loader + command attribute","27/11 16:22",142,0,true],
+        ["Review cấu trúc thư mục theo vault rules","25/11 09:05",61,0,false],
+        ["Khôi phục dự án và chat","22/11 11:48",37,0,false]]},
+      { name:"33_daitokentaku", path:"E:\\Prima\\SourceCode\\33_daitokentaku", ago:"hôm qua", bucket:"1b035ac6…/255e8d3a…", size:"12.1 MB", sessions:[
+        ["Xuất bảng khối lượng ống PCCC","29/11 18:30",412,5,true],
+        ["Kiểm tra cao độ main → sub-main → branch","28/11 15:12",377,2,true],
+        ["Dịch spec 配管ルール sang tiếng Việt","26/11 09:44",120,0,true]]},
+      { name:"14_hokichi_ai", path:"E:\\Prima\\SourceCode\\14_hokichi_ai", ago:"3 ngày trước", bucket:"1b035ac6…/255e8d3a…", size:"7.4 MB", sessions:[
+        ["Pipeline dataset sprinkler","27/11 13:00",301,4,true],
+        ["Gắn nhãn ảnh bản vẽ","24/11 10:21",158,0,true]]},
+      { name:"MeetNote", path:"E:\\Work\\SourceForDev\\MeetNote", ago:"1 tuần trước", bucket:"1b035ac6…/255e8d3a…", size:"9.0 MB", sessions:[
+        ["Khôi phục dự án và chat","20/11 16:52",205,2,true],
+        ["Biên bản họp 3 ngôn ngữ","18/11 11:30",133,0,true]]},
+      { name:"sniplite", path:"E:\\Work\\SourceForDev\\sniplite", ago:"2 tuần trước", bucket:"3a676e05…/255e8d3a…", size:"1.2 MB", sessions:[
+        ["Chụp vùng màn hình + OCR","15/11 21:10",88,0,true]]}
+    ],
+    codex: [
+      { name:"a2_piping", path:"E:\\Prima\\SourceCode\\a2_piping", ago:"hôm qua", bucket:"local", size:"18.3 MB", sessions:[
+        ["Fix main pipe elevation","29/11 10:41",640,6,null],
+        ["Debug CreateSubMainPipeAction branch","27/11 15:03",522,3,null],
+        ["Nối fitting tee cho branch","21/11 09:12",310,0,null]]},
+      { name:"MeetNote", path:"E:\\Work\\SourceForDev\\MeetNote", ago:"2 ngày trước", bucket:"local", size:"41.7 MB", sessions:[
+        ["Giảm độ trễ hiển thị bản chép lời","28/11 22:58",1980,27,null],
+        ["Import transcript Claude","19/11 14:40",420,4,null]]},
+      { name:"briscad_bim", path:"E:\\Prima\\SourceCode\\briscad_bim", ago:"1 tuần trước", bucket:"local", size:"6.6 MB", sessions:[
+        ["Port lệnh BIM sang BricsCAD V25","21/11 08:55",270,1,null]]},
+      { name:"ExportIFCProject", path:"E:\\Work\\SourceForDev\\ExportIFCProject", ago:"3 tuần trước", bucket:"local", size:"3.1 MB", sessions:[
+        ["Map IfcPipeSegment property set","08/11 16:30",205,0,null]]}
+    ]
+  };
+
+  const PLAN = [
+    { t:"Dựng khung VCI.RevitAddin.Scaffolding", id:"2bf95ede", a:"extended", lines:"231 → 255", note:"Máy nguồn làm tiếp 24 dòng · bản máy này sẽ được backup" },
+    { t:"Thêm DefineConstant R2024/R2025/R2026", id:"535581b1", a:"added", lines:"— → 188", note:"Session mới + mục sidebar" },
+    { t:"Sửa lỗi build shared project", id:"73cb6e03", a:"added", lines:"— → 96", note:"Kèm 1 subagent" },
+    { t:"Ribbon loader + command attribute", id:"d6fa716a", a:"added", lines:"— → 142", note:"Session mới + mục sidebar" },
+    { t:"Review cấu trúc thư mục theo vault rules", id:"df6dd37c", a:"unchanged", lines:"61 → 61", note:"Giống hệt (sha256)" },
+    { t:"Khôi phục dự án và chat", id:"f531610d", a:"unchanged", lines:"37 → 37", note:"Giống hệt (sha256)" },
+    { t:"Thiết kế ribbon panel icon", id:"9c1e4a07", a:"kept", lines:"120 → 98", note:"Máy này đã làm tiếp, giữ bản máy này" },
+    { t:"Đổi tên namespace theo folder", id:"e47b2d90", a:"conflict", lines:"74 ⇄ 81", note:"" }
+  ];
+  const LABEL = { added:"Thêm mới", extended:"Nối tiếp", unchanged:"Không đổi", kept:"Giữ bản máy này", conflict:"Rẽ nhánh" };
+
+  // ---------- State ----------
+  const S = { page:"projects", agent:"claude", proj:0, checked:new Set(), step:1, running:{claude:false,codex:false}, empty:false, conflict:"skip", filter:null };
+
+  // ---------- Navigation ----------
+  function go(page){
+    S.page = page;
+    document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('sel', n.dataset.page===page));
+    document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active', p.id==='page-'+page));
+    refreshFooter();
+  }
+  function refreshFooter(){
+    let id = 'f-'+S.page;
+    if (S.page==='projects' && S.empty) id = 'f-empty';
+    if (S.page==='import') id = 'f-imp'+S.step;
+    document.querySelectorAll('.screen-footer').forEach(f=>f.classList.toggle('active', f.id===id));
+  }
+
+  // ---------- Projects ----------
+  function setAgent(a){
+    S.agent = a; S.proj = 0;
+    document.querySelectorAll('#agentSeg button').forEach(b=>b.classList.toggle('sel', b.dataset.agent===a));
+    renderProjects(); selectProject(0, true);
+  }
+  function renderProjects(){
+    const q = document.getElementById('projSearch').value.toLowerCase();
+    const list = DATA[S.agent];
+    const html = list.map((p,i)=>({p,i})).filter(x=>!q || x.p.name.toLowerCase().includes(q) || x.p.path.toLowerCase().includes(q))
+      .map(({p,i})=>`<div class="pitem ${i===S.proj?'sel':''}" onclick="selectProject(${i})">
+        <div class="name">${p.name}</div><div class="path mono ter ellipsis">${p.path}</div>
+        <div class="meta sec">${p.sessions.length} ${S.agent==='claude'?'session':'thread'} · ${p.ago}</div></div>`).join('');
+    document.getElementById('plist').innerHTML = html || '<div class="empty t12" style="padding:24px">Không có project khớp “'+q+'”.</div>';
+    document.getElementById('plistCount').textContent = list.length + ' project · ' + (S.agent==='claude' ? 'đọc từ ~/.claude/projects' : 'nhóm thread theo cwd trong state_5.sqlite');
+  }
+  function selectProject(i, skipLoading){
+    S.proj = i; renderProjects();
+    const p = DATA[S.agent][i];
+    S.checked = new Set(p.sessions.map((_,k)=>k));
+    document.getElementById('dName').textContent = p.name;
+    document.getElementById('dPath').textContent = p.path;
+    document.getElementById('dBucket').textContent = S.agent==='claude' ? 'Bucket ' + p.bucket : 'Host: local';
+    document.getElementById('thDesk').textContent = S.agent==='claude' ? 'Sidebar app' : 'Model';
+    document.getElementById('thSub').textContent = S.agent==='claude' ? 'Subagent' : 'Thread con';
+    if (skipLoading) { renderSessions(); return; }
+    // loading state
+    document.getElementById('sessBody').innerHTML = [1,2,3].map(()=>`<tr><td></td><td><div class="skel" style="width:70%"></div></td><td><div class="skel"></div></td><td><div class="skel"></div></td><td><div class="skel"></div></td><td><div class="skel"></div></td></tr>`).join('');
+    setTimeout(renderSessions, 350);
+  }
+  function renderSessions(){
+    const p = DATA[S.agent][S.proj];
+    document.getElementById('sessBody').innerHTML = p.sessions.map((s,k)=>{
+      const desk = S.agent==='claude'
+        ? (s[4] ? '<span class="pill added">có</span>' : '<span class="pill unchanged">chỉ CLI</span>')
+        : '<span class="t11 sec mono">gpt-6.2-sol</span>';
+      return `<tr class="${S.checked.has(k)?'sel':''}" onclick="toggleRow(${k})">
+        <td><input type="checkbox" ${S.checked.has(k)?'checked':''} onclick="event.stopPropagation();toggleRow(${k})"></td>
+        <td class="ellipsis" style="max-width:340px">${s[0]}</td><td class="num sec">${s[1]}</td>
+        <td class="num right">${s[2]}</td><td class="num right ${s[3]?'':'ter'}">${s[3]||'—'}</td><td>${desk}</td></tr>`;
+    }).join('');
+    updateExport();
+  }
+  function toggleRow(k){ S.checked.has(k) ? S.checked.delete(k) : S.checked.add(k); renderSessions(); }
+  function checkAll(on){ const p = DATA[S.agent][S.proj]; S.checked = on ? new Set(p.sessions.map((_,k)=>k)) : new Set(); renderSessions(); }
+  function updateExport(){
+    const p = DATA[S.agent][S.proj], n = S.checked.size, total = p.sessions.length;
+    const lines = p.sessions.filter((_,k)=>S.checked.has(k)).reduce((a,s)=>a+s[2],0);
+    const unit = S.agent==='claude' ? 'session' : 'thread';
+    const b = document.getElementById('btnExport');
+    b.textContent = n ? `Export ${n} ${unit}…` : 'Export…';
+    b.disabled = n===0;
+    document.getElementById('chkAll').checked = n===total;
+    document.getElementById('chkAll').indeterminate = n>0 && n<total;
+    document.getElementById('dKpis').innerHTML =
+      kpi(S.agent==='claude'?'Session':'Thread', total) + kpi('Đã chọn', n) + kpi('Tổng dòng đã chọn', lines.toLocaleString('vi-VN')) + kpi('Dung lượng ước tính', p.size);
+    document.getElementById('dlgCount').textContent = `${n} ${unit}` + (S.agent==='claude' ? ' · memory · mục sidebar' : ' · kèm thread con');
+  }
+  function kpi(label, v){ return `<div class="kpi"><div class="t11 sec">${label}</div><div class="v">${v}</div></div>`; }
+  function showExportDone(){ document.getElementById('exportDlg').classList.add('show'); }
+  function closeDlg(){ document.getElementById('exportDlg').classList.remove('show'); }
+
+  // ---------- Import ----------
+  function setStep(n){
+    S.step = n;
+    [1,2,3].forEach(i=>document.getElementById('imp'+i).style.display = i===n ? 'block' : 'none');
+    document.querySelectorAll('.step').forEach(el=>{
+      const s = +el.dataset.s; el.className = 'step' + (s===n ? ' cur' : s<n ? ' done' : '');
+    });
+    if (n===2) renderPlan();
+    go('import');
+  }
+  function setConflict(m){
+    S.conflict = m;
+    document.querySelectorAll('.choice[data-mode]').forEach(c=>c.classList.toggle('sel', c.dataset.mode===m));
+  }
+  function renderPlan(){
+    const counts = {added:0,extended:0,unchanged:0,kept:0,conflict:0};
+    PLAN.forEach(r=>counts[r.a]++);
+    document.getElementById('planKpis').innerHTML = Object.keys(counts).map(k=>
+      `<div class="kpi filter ${S.filter===k?'sel':''}" onclick="setFilter('${k}')"><div class="t11 sec">${LABEL[k]}</div><div class="v">${counts[k]}</div></div>`).join('');
+    document.getElementById('planBody').innerHTML = PLAN.filter(r=>!S.filter || r.a===S.filter).map(r=>{
+      let pill = `<span class="pill ${r.a}">${LABEL[r.a]}</span>`, note = r.note;
+      if (r.a==='conflict'){
+        pill += S.conflict==='skip' ? ' <span class="t11 ter">→ bỏ qua</span>' : ' <span class="t11 ter">→ session mới</span>';
+        note = S.conflict==='skip'
+          ? 'Cả hai máy đều làm tiếp sau dòng 70 · giữ bản máy này'
+          : 'Thêm thành “Đổi tên namespace theo folder (imported PRIMA-WS-07)”';
+      }
+      return `<tr class="${r.a==='unchanged'?'muted':''}"><td><div class="ellipsis" style="max-width:300px">${r.t}</div><div class="t10 ter mono">${r.id}…</div></td>
+        <td>${pill}</td><td class="num right">${r.lines}</td><td class="t11 sec">${note}</td></tr>`;
+    }).join('') || '<tr><td colspan="4" class="ter" style="padding:20px;text-align:center">Không có session nào ở trạng thái này.</td></tr>';
+    const blocked = S.running.claude;
+    document.getElementById('runAlert').style.display = blocked ? 'flex' : 'none';
+    document.getElementById('btnApply').disabled = blocked;
+    document.getElementById('applyHint').textContent = blocked
+      ? 'Đóng Claude rồi bấm Kiểm tra lại để mở khoá Áp dụng.'
+      : 'Sẽ backup 1 file bị thay và 4 mục sidebar trước khi ghi.';
+  }
+  function setFilter(k){ S.filter = S.filter===k ? null : k; renderPlan(); }
+
+  // ---------- Progress (simulates IProgress<T> reports from a background Task) ----------
+  const EXPORT_STEPS = [
+    { label:"Đọc session & tính sha256", files:["2bf95ede-ccea-49c2-bc38-32fccbe93615.jsonl","535581b1-0fb3-47ae-ae9a-94acd36a97c3.jsonl","73cb6e03-35c7-4290-a2fd-ec96865658de.jsonl","73cb6e03…\\subagents\\agent-a2ca83a11e0bd9309.jsonl"] },
+    { label:"Chép memory & mục sidebar", files:["memory\\MEMORY.md","memory\\project-rules.md","local_ed15b0ae-45e2-44f4-bf45-dd3a1b5a62b0.json"] },
+    { label:"Nén package .zip", files:["02_scaffolding-20261130-0915.cspkg.zip"] },
+    { label:"Kiểm tra lại sha256", files:["manifest.json"] }
+  ];
+  const APPLY_STEPS = [
+    { label:"Backup file sẽ bị thay", files:["backups\\20261130-2141-02_scaffolding.zip"], cancel:true },
+    { label:"Đổi đường dẫn & ghi session", files:["535581b1-0fb3-47ae-ae9a-94acd36a97c3.jsonl","73cb6e03-35c7-4290-a2fd-ec96865658de.jsonl","d6fa716a-c3f4-4055-a56d-9b23abdc3d53.jsonl","2bf95ede-ccea-49c2-bc38-32fccbe93615.jsonl"], cancel:false },
+    { label:"Ghi mục sidebar Claude Desktop", files:["local_7c2f19d4-…json","local_a90b51e3-…json","local_3e88c0f1-…json"], cancel:false },
+    { label:"Verify sau import", files:["cwd · sha256 session cũ"], cancel:false }
+  ];
+  let P = null;
+  function runProgress(kind){
+    const steps = kind==='export' ? EXPORT_STEPS : APPLY_STEPS;
+    const totalFiles = steps.reduce((a,s)=>a+s.files.length,0);
+    P = { kind, steps, totalFiles, i:0, f:0, done:0, timer:null };
+    document.getElementById('progTitle').textContent = kind==='export' ? 'Đang export…' : 'Đang áp dụng import…';
+    document.getElementById('progNote').textContent = kind==='export'
+      ? 'Huỷ sẽ xoá file package đang tạo dở.'
+      : 'Có thể huỷ trong lúc backup. Khi đã bắt đầu ghi thì không huỷ được.';
+    document.getElementById('progDlg').classList.add('show');
+    tickProgress();
+    P.timer = setInterval(tickProgress, kind==='export' ? 260 : 340);
+  }
+  function tickProgress(){
+    if (!P) return;
+    const finished = P.done >= P.totalFiles;
+    if (finished) P.i = P.steps.length;               // all steps done
+    const s = P.steps[Math.min(P.i, P.steps.length-1)];
+    const pct = Math.round(P.done / P.totalFiles * 100);
+    document.getElementById('progStep').textContent = s.label;
+    document.getElementById('progPct').textContent = pct + '%';
+    document.getElementById('progFill').style.width = pct + '%';
+    document.getElementById('progFile').textContent = s.files[Math.min(P.f, s.files.length-1)];
+    document.getElementById('progCount').textContent = `${P.done}/${P.totalFiles} file`;
+    document.getElementById('progSteps').innerHTML = P.steps.map((x,k)=>
+      `<div class="pstep ${k<P.i?'done':k===P.i?'cur':''}"><span class="mk">${k<P.i?'<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>':''}</span>${x.label}</div>`).join('');
+    const cancelBtn = document.getElementById('progCancel');
+    cancelBtn.disabled = P.kind==='import' && !s.cancel;
+    if (finished){ finishProgress(); return; }
+    P.done++; P.f++;
+    if (P.f >= s.files.length){ P.i++; P.f = 0; }
+  }
+  function finishProgress(){
+    const kind = P.kind;
+    clearInterval(P.timer); P = null;
+    setTimeout(()=>{
+      document.getElementById('progDlg').classList.remove('show');
+      if (kind==='export') showExportDone(); else setStep(3);
+    }, 300);
+  }
+  function cancelProgress(){
+    if (!P) return;
+    clearInterval(P.timer); P = null;
+    document.getElementById('progDlg').classList.remove('show');
+  }
+  function startExport(){ runProgress('export'); }
+  function startApply(){ if (!S.running.claude) runProgress('import'); }
+  // Freeze a mid-run frame for the screen selector
+  function showProgressAt(kind, ticks){
+    runProgress(kind); clearInterval(P.timer);
+    for (let k=0;k<ticks;k++) tickProgress();
+  }
+
+  // ---------- Process status ----------
+  function toggleProc(which){
+    S.running[which] = !S.running[which];
+    const el = document.getElementById(which==='claude' ? 'procClaude' : 'procCodex');
+    el.className = 'proc ' + (S.running[which] ? 'on' : 'off');
+    el.querySelector('.state').textContent = S.running[which] ? 'đang chạy' : 'đã tắt';
+    if (S.page==='import' && S.step===2) renderPlan();
+  }
+  function flash(btn){ btn.style.opacity=.4; setTimeout(()=>btn.style.opacity=1,200); }
+
+  // ---------- Presets for the screen selector ----------
+  function setRunning(claude){ if (S.running.claude!==claude) toggleProc('claude'); }
+  function setEmpty(on){
+    S.empty = on;
+    document.getElementById('projectsFilled').style.display = on ? 'none' : 'grid';
+    document.getElementById('projectsEmpty').style.display = on ? 'flex' : 'none';
+  }
+  function applyPreset(p){
+    cancelProgress(); closeDlg(); setEmpty(false); setRunning(false); S.filter = null;
+    switch(p){
+      case 'p1': setAgent('claude'); go('projects'); break;
+      case 'p2': setAgent('codex'); go('projects'); break;
+      case 'p3': setAgent('claude'); S.checked.delete(4); S.checked.delete(5); renderSessions(); go('projects'); showExportDone(); break;
+      case 'p3a': setAgent('claude'); go('projects'); showProgressAt('export', 4); break;
+      case 'p6a': setStep(2); showProgressAt('import', 6); break;
+      case 'p4': setStep(1); break;
+      case 'p5': setStep(2); break;
+      case 'p6': setRunning(true); setStep(2); break;
+      case 'p7': setStep(3); break;
+      case 'p8': setEmpty(true); go('projects'); break;
+      case 'p9': go('settings'); break;
+    }
+  }
+
+  // init
+  setAgent('claude'); setStep(1); go('projects');
+</script>
+</body>
+</html>

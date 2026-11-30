@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>SessionPorter</AssemblyName>
+    <RootNamespace>ClaudeSessionPorter.App</RootNamespace>
+    <Product>Session Porter</Product>
+    <ApplicationIcon>..\..\assets\session-porter.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ClaudeSessionPorter.Core\ClaudeSessionPorter.Core.csproj" />
+    <Resource Include="$(ApplicationIcon)" Link="Assets\session-porter.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
+  </ItemGroup>
+
+</Project>

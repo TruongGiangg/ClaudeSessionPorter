@@ -1,0 +1,120 @@
+<UserControl x:Class="ClaudeSessionPorter.App.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:ClaudeSessionPorter.App.ViewModels"
+             mc:Ignorable="d" d:DataContext="{d:DesignInstance vm:SettingsViewModel}">
+  <DockPanel>
+    <Border DockPanel.Dock="Bottom" Style="{StaticResource FooterBand}">
+      <DockPanel>
+        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+          <Button Style="{StaticResource FlatButton}" Content="Khôi phục mặc định" Command="{Binding ResetCommand}" Margin="{StaticResource InlineGap}"/>
+          <Button Style="{StaticResource AccentButton}" Content="Lưu" Command="{Binding SaveCommand}"/>
+        </StackPanel>
+        <TextBlock Style="{StaticResource Text.Secondary}" VerticalAlignment="Center" Text="{Binding Message}"/>
+      </DockPanel>
+    </Border>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+      <StackPanel Margin="{StaticResource PagePadding}">
+        <!-- Claude Code -->
+        <Border Style="{StaticResource Card}" Margin="{StaticResource CardGap}">
+          <DockPanel>
+            <Border DockPanel.Dock="Top" Style="{StaticResource CardHeader}">
+              <TextBlock Style="{StaticResource Text.CardHeader}" Text="Claude Code"/>
+            </Border>
+            <Border Style="{StaticResource CardBody}">
+              <StackPanel>
+                <TextBlock Style="{StaticResource Text.FieldLabel}" Text="Thư mục CLI (CLAUDE_CONFIG_DIR, mặc định %USERPROFILE%\.claude)"/>
+                <DockPanel Margin="{StaticResource FieldGap}">
+                  <Button DockPanel.Dock="Right" Style="{StaticResource FlatButton}" Content="Chọn…" Command="{Binding BrowseCliCommand}" Margin="{StaticResource LeftGap}"/>
+                  <ContentControl DockPanel.Dock="Right" Style="{StaticResource Pill}" Tag="{Binding CliStatusTag}" Content="{Binding CliStatus}" Margin="{StaticResource LeftGap}"/>
+                  <TextBox Style="{StaticResource MonoTextBox}" Text="{Binding ClaudeCliDir, UpdateSourceTrigger=PropertyChanged}"/>
+                </DockPanel>
+                <TextBlock Style="{StaticResource Text.FieldLabel}" Text="Dữ liệu sidebar Claude Desktop (claude-code-sessions)"/>
+                <DockPanel>
+                  <Button DockPanel.Dock="Right" Style="{StaticResource FlatButton}" Content="Chọn…" Command="{Binding BrowseDesktopCommand}" Margin="{StaticResource LeftGap}"/>
+                  <ContentControl DockPanel.Dock="Right" Style="{StaticResource Pill}" Tag="{Binding DesktopStatusTag}" Content="{Binding DesktopStatus}" Margin="{StaticResource LeftGap}"/>
+                  <TextBox Style="{StaticResource MonoTextBox}" Text="{Binding ClaudeDesktopDir, UpdateSourceTrigger=PropertyChanged}"/>
+                </DockPanel>
+              </StackPanel>
+            </Border>
+          </DockPanel>
+        </Border>
+
+        <!-- Codex -->
+        <Border Style="{StaticResource Card}" Margin="{StaticResource CardGap}">
+          <DockPanel>
+            <Border DockPanel.Dock="Top" Style="{StaticResource CardHeader}">
+              <TextBlock Style="{StaticResource Text.CardHeader}" Text="Codex"/>
+            </Border>
+            <Border Style="{StaticResource CardBody}">
+              <StackPanel>
+                <TextBlock Style="{StaticResource Text.FieldLabel}" Text="CODEX_HOME (mặc định %USERPROFILE%\.codex)"/>
+                <DockPanel>
+                  <Button DockPanel.Dock="Right" Style="{StaticResource FlatButton}" Content="Chọn…" Command="{Binding BrowseCodexCommand}" Margin="{StaticResource LeftGap}"/>
+                  <ContentControl DockPanel.Dock="Right" Style="{StaticResource Pill}" Tag="{Binding CodexStatusTag}" Content="{Binding CodexStatus}" ToolTip="{Binding CodexStatusDetail}" Margin="{StaticResource LeftGap}"/>
+                  <TextBox Style="{StaticResource MonoTextBox}" Text="{Binding CodexHome, UpdateSourceTrigger=PropertyChanged}"/>
+                </DockPanel>
+
+              </StackPanel>
+            </Border>
+          </DockPanel>
+        </Border>
+
+        <!-- Backup -->
+        <Border Style="{StaticResource Card}" Margin="{StaticResource CardGap}">
+          <DockPanel>
+            <Border DockPanel.Dock="Top" Style="{StaticResource CardHeader}">
+              <TextBlock Style="{StaticResource Text.CardHeader}" Text="Backup"/>
+            </Border>
+            <Border Style="{StaticResource CardBody}">
+              <StackPanel>
+                <TextBlock Style="{StaticResource Text.FieldLabel}" Text="Thư mục backup (file bị thay khi import được zip vào đây)"/>
+                <DockPanel>
+                  <Button DockPanel.Dock="Right" Style="{StaticResource FlatButton}" Content="Mở" Command="{Binding OpenBackupCommand}" Margin="{StaticResource LeftGap}"/>
+                  <Button DockPanel.Dock="Right" Style="{StaticResource FlatButton}" Content="Chọn…" Command="{Binding BrowseBackupCommand}" Margin="{StaticResource LeftGap}"/>
+                  <TextBox Style="{StaticResource MonoTextBox}" Text="{Binding BackupDir, UpdateSourceTrigger=PropertyChanged}"/>
+                </DockPanel>
+              </StackPanel>
+            </Border>
+          </DockPanel>
+        </Border>
+
+        <!-- Versions -->
+        <Border Style="{StaticResource Card}">
+          <DockPanel>
+            <Border DockPanel.Dock="Top" Style="{StaticResource CardHeader}">
+              <TextBlock Style="{StaticResource Text.CardHeader}" Text="Phiên bản"/>
+            </Border>
+            <Border Style="{StaticResource CardBody}">
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="{StaticResource KvLabelColumn}"/>
+                  <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                  <RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/>
+                </Grid.RowDefinitions>
+                <TextBlock Style="{StaticResource Text.Secondary}" Text="Session Porter"/>
+                <TextBlock Grid.Column="1" Style="{StaticResource Text.Body}" Text="{Binding AppVersion, StringFormat=v{0}}"/>
+                <TextBlock Grid.Row="1" Style="{StaticResource Text.Secondary}" Text="Package format" Margin="{StaticResource SmallTopGap}"/>
+                <TextBlock Grid.Row="1" Grid.Column="1" Style="{StaticResource Text.Body}" Text="{Binding PackageFormat}" Margin="{StaticResource SmallTopGap}"/>
+                <TextBlock Grid.Row="2" Style="{StaticResource Text.Secondary}" Text="Claude Code đã test" Margin="{StaticResource SmallTopGap}"/>
+                <TextBlock Grid.Row="2" Grid.Column="1" Style="{StaticResource Text.Body}" Text="{Binding ClaudeTested}" Margin="{StaticResource SmallTopGap}"/>
+                <TextBlock Grid.Row="3" Style="{StaticResource Text.Secondary}" Text="Claude trên máy" Margin="{StaticResource SmallTopGap}"/>
+                <StackPanel Grid.Row="3" Grid.Column="1" Orientation="Horizontal" Margin="{StaticResource SmallTopGap}">
+                  <TextBlock Style="{StaticResource Text.Body}" Text="{Binding ClaudeObserved}" Margin="{StaticResource InlineGap}" VerticalAlignment="Center"/>
+                  <ContentControl Style="{StaticResource Pill}" Tag="{Binding ClaudeImportTag}" Content="{Binding ClaudeImportText}"/>
+                </StackPanel>
+                <TextBlock Grid.Row="4" Style="{StaticResource Text.Secondary}" Text="Codex" Margin="{StaticResource SmallTopGap}"/>
+                <ContentControl Grid.Row="4" Grid.Column="1" Style="{StaticResource Pill}" Tag="{Binding CodexStatusTag}" Content="{Binding CodexStatus}" ToolTip="{Binding CodexStatusDetail}" Margin="{StaticResource SmallTopGap}"/>
+              </Grid>
+            </Border>
+          </DockPanel>
+        </Border>
+      </StackPanel>
+    </ScrollViewer>
+  </DockPanel>
+</UserControl>

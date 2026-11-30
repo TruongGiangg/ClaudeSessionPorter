@@ -1,0 +1,31 @@
+﻿<Application x:Class="ClaudeSessionPorter.App.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:ClaudeSessionPorter.App.ViewModels"
+             xmlns:views="clr-namespace:ClaudeSessionPorter.App.Views"
+             ShutdownMode="OnMainWindowClose">
+  <Application.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="Themes/VciDesignSystem.xaml"/>
+      </ResourceDictionary.MergedDictionaries>
+
+      <BooleanToVisibilityConverter x:Key="BoolToVisibility"/>
+      <views:InverseBoolToVisibilityConverter x:Key="InverseBoolToVisibility"/>
+      <views:NullToCollapsedConverter x:Key="NullToCollapsed"/>
+      <views:InverseBoolConverter x:Key="InverseBool"/>
+      <views:RelativeTimeConverter x:Key="RelativeTime"/>
+
+      <!-- Page ViewModel → View -->
+      <DataTemplate DataType="{x:Type vm:ProjectsViewModel}">
+        <views:ProjectsView/>
+      </DataTemplate>
+      <DataTemplate DataType="{x:Type vm:ImportViewModel}">
+        <views:ImportView/>
+      </DataTemplate>
+      <DataTemplate DataType="{x:Type vm:SettingsViewModel}">
+        <views:SettingsView/>
+      </DataTemplate>
+    </ResourceDictionary>
+  </Application.Resources>
+</Application>
