@@ -34,7 +34,7 @@ public sealed class AppSettings
         }
         catch (Exception ex) when (ex is IOException or JsonException or UnauthorizedAccessException)
         {
-            AppLog.Error("Không đọc được settings.json, dùng mặc định", ex);
+            AppLog.Error("Cannot read settings.json, using defaults", ex);
             return new AppSettings();
         }
     }

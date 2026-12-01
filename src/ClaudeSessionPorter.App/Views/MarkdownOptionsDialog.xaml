@@ -1,54 +1,55 @@
 <Window x:Class="ClaudeSessionPorter.App.Views.MarkdownOptionsDialog"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:svc="clr-namespace:ClaudeSessionPorter.App.Services"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:vm="clr-namespace:ClaudeSessionPorter.App.ViewModels"
         mc:Ignorable="d" d:DataContext="{d:DesignInstance vm:MarkdownOptionsViewModel}"
-        Title="Xuất Markdown" Width="{StaticResource DialogWidth}" SizeToContent="Height"
+        Title="{svc:Loc Markdown_Title}" Width="{StaticResource DialogWidth}" SizeToContent="Height"
         ResizeMode="NoResize" WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
         Style="{StaticResource AppWindow}">
   <DockPanel>
     <Border DockPanel.Dock="Bottom" Style="{StaticResource FooterBand}">
       <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-        <Button Style="{StaticResource FlatButton}" Content="Huỷ" Command="{Binding CancelCommand}" IsCancel="True" Margin="{StaticResource InlineGap}"/>
-        <Button Style="{StaticResource AccentButton}" Content="Chọn nơi lưu…" Command="{Binding ContinueCommand}" IsDefault="True"/>
+        <Button Style="{StaticResource FlatButton}" Content="{svc:Loc Common_Cancel}" Command="{Binding CancelCommand}" IsCancel="True" Margin="{StaticResource InlineGap}"/>
+        <Button Style="{StaticResource AccentButton}" Content="{svc:Loc Markdown_ChooseSave}" Command="{Binding ContinueCommand}" IsDefault="True"/>
       </StackPanel>
     </Border>
     <StackPanel>
       <StackPanel Margin="{StaticResource DialogHeaderPadding}">
-        <TextBlock Style="{StaticResource Text.EmptyTitle}" Text="Xuất hội thoại ra Markdown"/>
+        <TextBlock Style="{StaticResource Text.EmptyTitle}" Text="{svc:Loc Markdown_Header}"/>
         <TextBlock Style="{StaticResource Text.Secondary}" TextWrapping="Wrap" Margin="{StaticResource SmallTopGap}">
           <Run Text="{Binding SessionTitle, Mode=OneWay}"/>
         </TextBlock>
       </StackPanel>
       <StackPanel Margin="{StaticResource DialogBodyPadding}">
         <TextBlock Style="{StaticResource Text.EmptyBody}" FontSize="{StaticResource FontSize11}" Margin="{StaticResource FieldGap}">
-          <Run Text="Tạo file .md để dán hoặc đính kèm vào"/> <Run Text="{Binding Target, Mode=OneWay}" FontWeight="SemiBold"/><Run Text=" làm ngữ cảnh khởi đầu. Không phải chuyển session để resume, và không ghi gì vào dữ liệu của app nào."/>
+          <Run Text="{svc:Loc Markdown_IntroBefore}"/> <Run Text="{Binding Target, Mode=OneWay}" FontWeight="SemiBold"/> <Run Text="{svc:Loc Markdown_IntroAfter}"/>
         </TextBlock>
 
         <CheckBox Style="{StaticResource ToggleSwitch}" IsChecked="{Binding Redact}" Margin="{StaticResource FieldGap}"
-                  Content="Che khoá API / token / đường dẫn thư mục home"/>
+                  Content="{svc:Loc Markdown_Redact}"/>
         <CheckBox Style="{StaticResource ToggleSwitch}" IsChecked="{Binding Summary}" Margin="{StaticResource FieldGap}"
-                  Content="Thêm tóm tắt nhanh ở đầu file"/>
+                  Content="{svc:Loc Markdown_Summary}"/>
         <CheckBox Style="{StaticResource ToggleSwitch}" IsChecked="{Binding IncludeTools}" Margin="{StaticResource FieldGap}"
-                  Content="Giữ kết quả công cụ đầy đủ (mặc định rút gọn)"/>
+                  Content="{svc:Loc Markdown_IncludeTools}"/>
 
         <DockPanel Margin="{StaticResource FieldGap}">
           <TextBox DockPanel.Dock="Right" Width="80" Text="{Binding LastTurnsText, UpdateSourceTrigger=PropertyChanged}"
                    IsEnabled="{Binding LimitToLastTurns}"/>
-          <CheckBox Style="{StaticResource ToggleSwitch}" IsChecked="{Binding LimitToLastTurns}" Content="Chỉ lấy N lượt cuối"/>
+          <CheckBox Style="{StaticResource ToggleSwitch}" IsChecked="{Binding LimitToLastTurns}" Content="{svc:Loc Markdown_LastTurns}"/>
         </DockPanel>
         <DockPanel Margin="{StaticResource FieldGap}">
           <TextBox DockPanel.Dock="Right" Width="80" Text="{Binding MaxCharsText, UpdateSourceTrigger=PropertyChanged}"
                    IsEnabled="{Binding LimitLength}"/>
-          <CheckBox Style="{StaticResource ToggleSwitch}" IsChecked="{Binding LimitLength}" Content="Giới hạn tổng số ký tự"/>
+          <CheckBox Style="{StaticResource ToggleSwitch}" IsChecked="{Binding LimitLength}" Content="{svc:Loc Markdown_MaxChars}"/>
         </DockPanel>
 
         <TextBlock Style="{StaticResource Text.EmptyBody}" FontSize="{StaticResource FontSize11}" Foreground="{StaticResource ErrorBrush}"
                    Text="{Binding ValidationMessage}" Visibility="{Binding ValidationMessage, Converter={StaticResource NullToCollapsed}}"/>
         <TextBlock Style="{StaticResource Text.Hint}" TextWrapping="Wrap" Margin="{StaticResource SmallTopGap}"
-                   Text="File có thể chứa secret bạn từng dán vào chat. Việc che chỉ theo mẫu nên có thể sót; hãy đọc lại trước khi chia sẻ."/>
+                   Text="{svc:Loc Markdown_Footer}"/>
       </StackPanel>
     </StackPanel>
   </DockPanel>

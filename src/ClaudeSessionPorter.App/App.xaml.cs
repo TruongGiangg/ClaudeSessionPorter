@@ -27,9 +27,9 @@ public partial class App : Application
 
     private static void OnUnhandled(object sender, DispatcherUnhandledExceptionEventArgs e)
     {
-        AppLog.Error("Lỗi không mong đợi", e.Exception);
+        AppLog.Error("Unexpected error", e.Exception);
         MessageBox.Show(
-            $"Có lỗi không mong đợi. Chi tiết đã được ghi vào log:\n{AppLog.LogDir}\n\n{e.Exception.Message}",
+            AppText.Format("App_UnexpectedError", AppLog.LogDir, e.Exception.Message),
             "Session Porter", MessageBoxButton.OK, MessageBoxImage.Error);
         e.Handled = true;
     }

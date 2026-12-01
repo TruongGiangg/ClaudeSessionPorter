@@ -42,7 +42,7 @@ public sealed partial class SessionRowViewModel(SessionInfo info, AgentKind agen
     public bool HasChildren => Info.ChildCount > 0;
 
     /// <summary>Claude: sidebar pill; Codex: model name.</summary>
-    public string LastColumnText => agent == AgentKind.Claude ? (Info.HasDesktopEntry == true ? "có" : "chỉ CLI") : string.IsNullOrWhiteSpace(Info.Model) ? "—" : Info.Model;
+    public string LastColumnText => agent == AgentKind.Claude ? (Info.HasDesktopEntry == true ? AppText.Get("Projects_SidebarYes") : AppText.Get("Projects_CliOnly")) : string.IsNullOrWhiteSpace(Info.Model) ? "—" : Info.Model;
 
     public string LastColumnTag => agent == AgentKind.Claude ? (Info.HasDesktopEntry == true ? "added" : "unchanged") : "neutral";
 }
@@ -105,7 +105,7 @@ public sealed partial class ProjectsViewModel : ObservableObject
 
     public string Unit => Agent == AgentKind.Claude ? "session" : "thread";
 
-    public string ChildColumnHeader => Agent == AgentKind.Claude ? "Subagent" : "Thread con";
+    public string ChildColumnHeader => Agent == AgentKind.Claude ? "Subagent" : AppText.Get("Projects_ChildThreads");
 
     public string LastColumnHeader => Agent == AgentKind.Claude ? "Sidebar app" : "Model";
 
@@ -182,8 +182,8 @@ public sealed partial class ProjectsViewModel : ObservableObject
         {
             IsLoading = false; // a cancelled Claude load may have left it on
             EmptyMessage = Agent == AgentKind.Codex
-                ? _host.CodexConfigurationError ?? "Không mở được cấu hình Codex."
-                : "Agent này chưa được hỗ trợ.";
+                ? _host.CodexConfigurationError ?? AppText.Get("Common_CodexConfigError")
+                : AppText.Get("Projects_AgentUnsupported");
             ListFooter = "";
             return;
         }
@@ -204,12 +204,12 @@ public sealed partial class ProjectsViewModel : ObservableObject
                 Projects.Add(new ProjectItemViewModel(p, Unit));
             }
 
-            ListFooter = $"{projects.Count} project · đọc từ {dataPath}";
+            ListFooter = AppText.Format("Projects_ListFooter", projects.Count, dataPath);
             if (projects.Count == 0)
             {
                 EmptyMessage = Directory.Exists(dataPath)
-                    ? $"Chưa có project nào trong dữ liệu {agentName} trên máy này."
-                    : $"Chưa thấy thư mục {dataPath}. Kiểm tra đường dẫn trong Cài đặt hoặc dùng Import.";
+                    ? AppText.Format("Projects_EmptyNoProjects", agentName)
+                    : AppText.Format("Projects_EmptyNoFolder", dataPath);
             }
 
             SelectedProject = Projects.FirstOrDefault();
@@ -221,7 +221,7 @@ public sealed partial class ProjectsViewModel : ObservableObject
         catch (Exception ex) when (ex is PorterException or IOException or UnauthorizedAccessException)
         {
             ErrorMessage = ex.Message;
-            AppLog.Error("Liệt kê project", ex);
+            AppLog.Error("List projects", ex);
         }
         finally
         {
@@ -242,7 +242,7 @@ public sealed partial class ProjectsViewModel : ObservableObject
             return;
         }
 
-        var file = _dialogs.SaveFile("Lưu package", $"{project.Name}-{DateTime.Now:yyyyMMdd-HHmm}.cspkg.zip", "Session Porter package (*.cspkg.zip)|*.cspkg.zip");
+        var file = _dialogs.SaveFile(AppText.Get("Projects_SavePackageTitle"), $"{project.Name}-{DateTime.Now:yyyyMMdd-HHmm}.cspkg.zip", "Session Porter package (*.cspkg.zip)|*.cspkg.zip");
         if (file is null)
         {
             return;
@@ -254,8 +254,8 @@ public sealed partial class ProjectsViewModel : ObservableObject
         try
         {
             var result = await _dialogs.RunWithProgressAsync(
-                "Đang export…",
-                "Huỷ sẽ xoá file package đang tạo dở.",
+                AppText.Get("Projects_ExportingTitle"),
+                AppText.Get("Projects_ExportingNote"),
                 (progress, ct) => porter.ExportAsync(new ExportRequest(project.Path, ids, file), progress, ct));
             _dialogs.ShowExportDone(new ExportDoneViewModel(result, Unit));
         }
@@ -269,7 +269,7 @@ public sealed partial class ProjectsViewModel : ObservableObject
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException)
         {
-            ErrorMessage = $"Export thất bại: {ex.Message}";
+            ErrorMessage = AppText.Format("Projects_ExportFailed", ex.Message);
             AppLog.Error($"Export {project.Path}", ex);
         }
     }
@@ -306,7 +306,7 @@ public sealed partial class ProjectsViewModel : ObservableObject
             return;
         }
 
-        var file = _dialogs.SaveFile("Lưu file Markdown", $"{SafeFileName(project.Name)}-{Format.ShortId(session.Info.Id)}.md", "Markdown (*.md)|*.md");
+        var file = _dialogs.SaveFile(AppText.Get("Projects_SaveMarkdownTitle"), $"{SafeFileName(project.Name)}-{Format.ShortId(session.Info.Id)}.md", "Markdown (*.md)|*.md");
         if (file is null)
         {
             return;
@@ -319,11 +319,11 @@ public sealed partial class ProjectsViewModel : ObservableObject
         {
             var request = new MarkdownExportRequest(project.Path, session.Info.Id, file, optionsVm.ToOptions());
             var result = await _dialogs.RunWithProgressAsync(
-                "Đang xuất Markdown…",
-                "Chỉ đọc dữ liệu nguồn. Huỷ sẽ xoá file đang tạo dở.",
+                AppText.Get("Projects_MdExportingTitle"),
+                AppText.Get("Projects_MdExportingNote"),
                 (progress, ct) => exporter.ExportAsync(request, progress, ct));
             _noticePath = result.OutputPath;
-            NoticeMessage = $"Đã tạo {result.OutputPath} · {result.Turns} lượt · {Format.Number(result.Characters)} ký tự"
+            NoticeMessage = AppText.Format("Projects_MdDone", result.OutputPath, result.Turns, Format.Number(result.Characters))
                 + (result.Warnings.Count > 0 ? "\n" + string.Join("\n", result.Warnings) : "");
         }
         catch (OperationCanceledException)
@@ -336,7 +336,7 @@ public sealed partial class ProjectsViewModel : ObservableObject
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            ErrorMessage = $"Xuất Markdown thất bại: {ex.Message}";
+            ErrorMessage = AppText.Format("Projects_MdFailed", ex.Message);
             AppLog.Error($"Markdown {project.Path}", ex);
         }
     }
@@ -397,9 +397,9 @@ public sealed partial class ProjectsViewModel : ObservableObject
         if (SelectedProject is { } p)
         {
             Kpis.Add(new KpiItem(Agent == AgentKind.Claude ? "Session" : "Thread", Format.Number(p.Info.Sessions.Count)));
-            Kpis.Add(new KpiItem("Đã chọn", Format.Number(picked.Count)));
-            Kpis.Add(new KpiItem("Tổng dòng đã chọn", Format.Number(picked.Sum(s => (long)s.Info.LineCount))));
-            Kpis.Add(new KpiItem("Dung lượng ước tính", Format.Bytes(p.Info.TotalBytes)));
+            Kpis.Add(new KpiItem(AppText.Get("Projects_KpiSelected"), Format.Number(picked.Count)));
+            Kpis.Add(new KpiItem(AppText.Get("Projects_KpiTotalLines"), Format.Number(picked.Sum(s => (long)s.Info.LineCount))));
+            Kpis.Add(new KpiItem(AppText.Get("Projects_KpiSize"), Format.Bytes(p.Info.TotalBytes)));
         }
     }
 

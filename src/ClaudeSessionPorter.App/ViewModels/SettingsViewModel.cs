@@ -3,12 +3,16 @@ using System.Reflection;
 using ClaudeSessionPorter.App.Services;
 using ClaudeSessionPorter.Core.Claude;
 using ClaudeSessionPorter.Core.Shared.Contracts;
+using ClaudeSessionPorter.Core.Shared.Localization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
 namespace ClaudeSessionPorter.App.ViewModels;
 
-/// <summary>Settings page: data folders, backup folder, tested versions.</summary>
+/// <summary>One entry of the language picker; <see cref="Code"/> is the value stored in settings.</summary>
+public sealed record LanguageOption(string Code, string Name);
+
+/// <summary>Settings page: data folders, backup folder, language, tested versions.</summary>
 public sealed partial class SettingsViewModel : ObservableObject
 {
     private readonly PorterHost _host;
@@ -22,6 +26,17 @@ public sealed partial class SettingsViewModel : ObservableObject
         _onSaved = onSaved;
         LoadFromSettings();
     }
+
+    /// <summary>Language choices; names are not translated except "Auto". Applied at the next app start.</summary>
+    public IReadOnlyList<LanguageOption> Languages { get; } =
+    [
+        new(AppLanguage.Auto, AppText.Get("Settings_LanguageAuto")),
+        new(AppLanguage.English, "English"),
+        new(AppLanguage.Vietnamese, "Tiếng Việt"),
+    ];
+
+    [ObservableProperty]
+    private LanguageOption _selectedLanguage = null!;
 
     [ObservableProperty]
     private string _claudeCliDir = "";
@@ -86,34 +101,34 @@ public sealed partial class SettingsViewModel : ObservableObject
                     ? Directory.EnumerateDirectories(paths.ProjectsDir).Count(d => Directory.EnumerateFiles(d, "*.jsonl").Any())
                     : -1,
                 ClaudeDesktopStore.ListBuckets(paths).Count));
-            CliStatus = projectCount < 0 ? "không tìm thấy" : $"tìm thấy · {projectCount} project";
+            CliStatus = projectCount < 0 ? AppText.Get("Settings_NotFound") : AppText.Format("Settings_FoundProjects", projectCount);
             CliStatusTag = projectCount < 0 ? "error" : "added";
-            DesktopStatus = buckets == 0 ? "không có bucket" : $"{buckets} tài khoản";
+            DesktopStatus = buckets == 0 ? AppText.Get("Settings_NoBuckets") : AppText.Format("Settings_Accounts", buckets);
             DesktopStatusTag = buckets == 0 ? "conflict" : "added";
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            CliStatus = DesktopStatus = "không đọc được";
+            CliStatus = DesktopStatus = AppText.Get("Settings_Unreadable");
             CliStatusTag = DesktopStatusTag = "error";
-            AppLog.Error("Đọc trạng thái thư mục Claude", ex);
+            AppLog.Error("Read Claude folder status", ex);
         }
 
         try
         {
             var status = await Task.Run(() => _host.Claude.GetEnvironmentStatusAsync(CancellationToken.None));
             ClaudeObserved = status.ObservedVersions.Count == 0 ? "—" : string.Join(", ", status.ObservedVersions);
-            ClaudeImportText = status.ImportSupported ? "đã test · cho phép import" : status.Note ?? "chưa test";
+            ClaudeImportText = status.ImportSupported ? AppText.Get("Settings_TestedImportAllowed") : status.Note ?? AppText.Get("Settings_NotTested");
             ClaudeImportTag = status.ImportSupported ? "added" : "conflict";
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or PorterException)
         {
-            ClaudeObserved = "không đọc được";
-            AppLog.Error("Đọc version Claude", ex);
+            ClaudeObserved = AppText.Get("Settings_Unreadable");
+            AppLog.Error("Read Claude version", ex);
         }
 
         if (_host.Codex is not { } porter)
         {
-            (CodexStatus, CodexStatusTag) = ("cấu hình không hợp lệ", "error");
+            (CodexStatus, CodexStatusTag) = (AppText.Get("Settings_InvalidConfig"), "error");
             CodexStatusDetail = _host.CodexConfigurationError;
             return;
         }
@@ -124,30 +139,30 @@ public sealed partial class SettingsViewModel : ObservableObject
             CodexStatusDetail = status.Note;
             (CodexStatus, CodexStatusTag) = status switch
             {
-                { DataRootExists: false } => ("chưa có dữ liệu", "neutral"),
-                { ImportSupported: true } => ("sẵn sàng", "added"),
-                _ => ("cần kiểm tra phiên bản", "conflict"),
+                { DataRootExists: false } => (AppText.Get("Settings_NoData"), "neutral"),
+                { ImportSupported: true } => (AppText.Get("Settings_Ready"), "added"),
+                _ => (AppText.Get("Settings_CheckVersion"), "conflict"),
             };
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or PorterException)
         {
-            (CodexStatus, CodexStatusTag) = ("không đọc được", "error");
+            (CodexStatus, CodexStatusTag) = (AppText.Get("Settings_Unreadable"), "error");
             CodexStatusDetail = ex.Message;
-            AppLog.Error("Đọc trạng thái Codex", ex);
+            AppLog.Error("Read Codex status", ex);
         }
     }
 
     [RelayCommand]
-    private void BrowseCli() => ClaudeCliDir = _dialogs.PickFolder("Thư mục Claude Code (.claude)", ClaudeCliDir) ?? ClaudeCliDir;
+    private void BrowseCli() => ClaudeCliDir = _dialogs.PickFolder(AppText.Get("Settings_PickCliTitle"), ClaudeCliDir) ?? ClaudeCliDir;
 
     [RelayCommand]
-    private void BrowseDesktop() => ClaudeDesktopDir = _dialogs.PickFolder("Thư mục claude-code-sessions của Claude Desktop", ClaudeDesktopDir) ?? ClaudeDesktopDir;
+    private void BrowseDesktop() => ClaudeDesktopDir = _dialogs.PickFolder(AppText.Get("Settings_PickDesktopTitle"), ClaudeDesktopDir) ?? ClaudeDesktopDir;
 
     [RelayCommand]
     private void BrowseCodex() => CodexHome = _dialogs.PickFolder("CODEX_HOME", CodexHome) ?? CodexHome;
 
     [RelayCommand]
-    private void BrowseBackup() => BackupDir = _dialogs.PickFolder("Thư mục backup", BackupDir) ?? BackupDir;
+    private void BrowseBackup() => BackupDir = _dialogs.PickFolder(AppText.Get("Settings_PickBackupTitle"), BackupDir) ?? BackupDir;
 
     [RelayCommand]
     private void OpenBackup()
@@ -161,7 +176,7 @@ public sealed partial class SettingsViewModel : ObservableObject
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException)
         {
-            Message = $"Không mở được thư mục backup: {ex.Message}";
+            Message = AppText.Format("Settings_OpenBackupFailed", ex.Message);
         }
     }
 
@@ -175,6 +190,7 @@ public sealed partial class SettingsViewModel : ObservableObject
             ClaudeDesktopDir = detected.DesktopSessionRoots.Any(r => Same(ClaudeDesktopDir, r)) ? null : ClaudeDesktopDir,
             CodexHome = Same(CodexHome, DefaultCodexHome) ? null : CodexHome,
             BackupDir = Same(BackupDir, Core.Shared.Packaging.BackupWriter.DefaultBackupDir) ? null : BackupDir,
+            Language = SelectedLanguage.Code == AppLanguage.Auto ? null : SelectedLanguage.Code,
         };
     });
 
@@ -187,14 +203,14 @@ public sealed partial class SettingsViewModel : ObservableObject
         {
             _host.Save(getSettings());
             LoadFromSettings();
-            Message = "Đã lưu. Danh sách project được tải lại.";
+            Message = AppText.Get("Settings_Saved");
             await _onSaved();
             await RefreshStatusAsync();
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or PorterException)
         {
-            Message = $"Không lưu được cài đặt: {ex.Message}";
-            AppLog.Error("Lưu settings", ex);
+            Message = AppText.Format("Settings_SaveFailed", ex.Message);
+            AppLog.Error("Save settings", ex);
         }
     }
 
@@ -205,6 +221,7 @@ public sealed partial class SettingsViewModel : ObservableObject
         ClaudeDesktopDir = paths.DesktopSessionRoots.FirstOrDefault() ?? "";
         CodexHome = _host.CodexDataRoot;
         BackupDir = _host.Claude.BackupDir;
+        SelectedLanguage = Languages.FirstOrDefault(l => l.Code == _host.Settings.Language?.Trim().ToLowerInvariant()) ?? Languages[0];
     }
 
     private static string DefaultCodexHome =>

@@ -1,4 +1,5 @@
 using System.Collections.ObjectModel;
+using ClaudeSessionPorter.App.Services;
 using ClaudeSessionPorter.Core.Shared.Contracts;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -38,7 +39,7 @@ public sealed partial class ProgressViewModel : ObservableObject
     public ObservableCollection<ProgressStepItem> Steps { get; } = [];
 
     [ObservableProperty]
-    private string _stepLabel = "Đang chuẩn bị…";
+    private string _stepLabel = AppText.Get("Progress_Preparing");
 
     [ObservableProperty]
     private double _percent;
@@ -60,13 +61,13 @@ public sealed partial class ProgressViewModel : ObservableObject
     {
         while (Steps.Count < p.StepCount)
         {
-            Steps.Add(new ProgressStepItem { Label = $"Bước {Steps.Count + 1}/{p.StepCount}" });
+            Steps.Add(new ProgressStepItem { Label = AppText.Format("Progress_StepN", Steps.Count + 1, p.StepCount) });
         }
 
         StepLabel = p.StepLabel;
         Percent = p.Percent;
         CurrentFile = string.IsNullOrEmpty(p.CurrentFile) ? "—" : p.CurrentFile;
-        CountText = $"{p.DoneFiles}/{p.TotalFiles} file";
+        CountText = AppText.Format("Progress_FileCount", p.DoneFiles, p.TotalFiles);
         CanCancel = p.CanCancel && !IsCancelling;
 
         var finished = p.TotalFiles > 0 && p.DoneFiles >= p.TotalFiles;
@@ -86,7 +87,7 @@ public sealed partial class ProgressViewModel : ObservableObject
     {
         IsCancelling = true;
         CanCancel = false;
-        StepLabel = "Đang huỷ…";
+        StepLabel = AppText.Get("Progress_Cancelling");
         _cts.Cancel();
     }
 }

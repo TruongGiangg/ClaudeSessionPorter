@@ -4,13 +4,13 @@ using CommunityToolkit.Mvvm.Input;
 
 namespace ClaudeSessionPorter.App.ViewModels;
 
-/// <summary>"Đã tạo package" dialog content.</summary>
+/// <summary>"Package created" dialog content.</summary>
 public sealed partial class ExportDoneViewModel
 {
     public ExportDoneViewModel(ExportResult result, string unit)
     {
         PackagePath = result.PackagePath;
-        ContentText = $"{result.SessionCount} {unit} · {result.FileCount} file";
+        ContentText = AppText.Format("ExportDone_ContentText", result.SessionCount, unit, result.FileCount);
         SizeText = Format.Bytes(result.PackageBytes);
         Warnings = result.Warnings ?? [];
     }
