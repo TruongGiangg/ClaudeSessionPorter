@@ -1,9 +1,10 @@
 # Changelog
 
-## Unreleased
+## 0.2.0 (2026-12-01)
 
-- Add Windows build and test automation on GitHub Actions and a tag workflow for the self-contained portable ZIP.
-- Add contribution and security guidance, issue forms, and package manifest tooling for WinGet and Scoop.
+- English and Vietnamese interface, command-line messages and generated Markdown; the language follows the Windows display language by default (Settings → Language, or `--lang en|vi`).
+- Checkbox styling now matches the design mockup; English singular/plural wording.
+- Add contribution and security guidance, issue forms, CI and release workflows, and WinGet/Scoop manifests.
 
 ## 0.1.3 (2026-12-01)
 
