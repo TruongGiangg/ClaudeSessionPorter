@@ -14,7 +14,7 @@ public sealed class InverseBoolToVisibilityConverter : IValueConverter
         value is Visibility.Collapsed;
 }
 
-/// <summary>DateTimeOffset? → "2 giờ trước" / "hôm qua" (Vietnamese relative time).</summary>
+/// <summary>DateTimeOffset? → "2 hours ago" / "yesterday" (localized relative time).</summary>
 public sealed class RelativeTimeConverter : IValueConverter
 {
     public object Convert(object? value, Type targetType, object parameter, CultureInfo culture) =>
@@ -37,6 +37,16 @@ public sealed class NullToCollapsedConverter : IValueConverter
 {
     public object Convert(object? value, Type targetType, object parameter, CultureInfo culture) =>
         value is null || value is string { Length: 0 } ? Visibility.Collapsed : Visibility.Visible;
+
+    public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) =>
+        throw new NotSupportedException();
+}
+
+/// <summary>Session count → "3 sessions" / "1 session" (localized plural).</summary>
+public sealed class SessionCountConverter : IValueConverter
+{
+    public object Convert(object? value, Type targetType, object parameter, CultureInfo culture) =>
+        Services.Format.Units(System.Convert.ToInt64(value ?? 0, CultureInfo.InvariantCulture), "session");
 
     public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) =>
         throw new NotSupportedException();

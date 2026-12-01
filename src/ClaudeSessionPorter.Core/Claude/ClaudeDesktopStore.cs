@@ -1,5 +1,6 @@
 using System.Text.Json;
 using ClaudeSessionPorter.Core.Shared;
+using ClaudeSessionPorter.Core.Shared.Localization;
 
 namespace ClaudeSessionPorter.Core.Claude;
 
@@ -60,7 +61,7 @@ public static class ClaudeDesktopStore
                 var root = doc.RootElement;
                 if (root.ValueKind != JsonValueKind.Object)
                 {
-                    issues?.Add($"Bỏ qua mục sidebar không đúng định dạng: {file}");
+                    issues?.Add(CoreText.Format("Desktop_SidebarBadFormat", file));
                     continue;
                 }
 
@@ -77,7 +78,7 @@ public static class ClaudeDesktopStore
             }
             catch (Exception ex) when (ex is JsonException or IOException or UnauthorizedAccessException)
             {
-                issues?.Add($"Bỏ qua mục sidebar không đọc được: {file} ({ex.Message})");
+                issues?.Add(CoreText.Format("Desktop_SidebarUnreadable", file, ex.Message));
             }
         }
 

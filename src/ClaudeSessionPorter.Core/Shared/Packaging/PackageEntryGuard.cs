@@ -1,4 +1,5 @@
 using ClaudeSessionPorter.Core.Shared.Contracts;
+using ClaudeSessionPorter.Core.Shared.Localization;
 
 namespace ClaudeSessionPorter.Core.Shared.Packaging;
 
@@ -31,5 +32,5 @@ public static class PackageEntryGuard
         name.Length > 0 && name != "." && name != ".." && name.IndexOfAny(Path.GetInvalidFileNameChars()) < 0;
 
     private static PorterException Unsafe(string entryName) =>
-        new($"Package chứa đường dẫn không an toàn: {entryName}. Không import package này.");
+        new(CoreText.Format("Package_UnsafePath", entryName));
 }

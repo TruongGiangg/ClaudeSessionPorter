@@ -1,6 +1,7 @@
 using System.IO.Compression;
 using System.Text.Json;
 using ClaudeSessionPorter.Core.Shared.Contracts;
+using ClaudeSessionPorter.Core.Shared.Localization;
 
 namespace ClaudeSessionPorter.Core.Shared.Packaging;
 
@@ -41,12 +42,12 @@ public sealed class PackageWriter : IDisposable
         }
         catch (Exception ex) when (ex is ArgumentException or NotSupportedException or PathTooLongException)
         {
-            throw new PorterException($"Đường dẫn file package không hợp lệ: {outputPath}", ex);
+            throw new PorterException(CoreText.Format("Package_BadPath", outputPath), ex);
         }
 
         if (File.Exists(full))
         {
-            throw new PorterException($"File package đã tồn tại: {full}. Chọn tên khác.");
+            throw new PorterException(CoreText.Format("Package_AlreadyExists", full));
         }
 
         var partial = full + ".partial";
@@ -63,7 +64,7 @@ public sealed class PackageWriter : IDisposable
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            throw new PorterException($"Không tạo được file package tại {full}: {ex.Message}", ex);
+            throw new PorterException(CoreText.Format("Package_CannotCreate", full, ex.Message), ex);
         }
     }
 
@@ -105,7 +106,7 @@ public sealed class PackageWriter : IDisposable
             _closed = true;
             if (File.Exists(OutputPath))
             {
-                throw new PorterException($"File package đã tồn tại: {OutputPath}. Chọn tên khác.");
+                throw new PorterException(CoreText.Format("Package_AlreadyExists", OutputPath));
             }
 
             File.Move(PartialPath, OutputPath, overwrite: false);
@@ -114,7 +115,7 @@ public sealed class PackageWriter : IDisposable
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
             Abort();
-            throw new PorterException($"Không hoàn tất được file package {OutputPath}: {ex.Message}", ex);
+            throw new PorterException(CoreText.Format("Package_CannotFinish", OutputPath, ex.Message), ex);
         }
         catch (PorterException)
         {
@@ -178,5 +179,5 @@ public sealed class PackageWriter : IDisposable
 
     private static DateTime ClampZipTime(DateTime t) => t < MinZipTime ? MinZipTime : t > MaxZipTime ? MaxZipTime : t;
 
-    private ZipArchive Archive => _archive ?? throw new InvalidOperationException("Package đã được đóng.");
+    private ZipArchive Archive => _archive ?? throw new InvalidOperationException(CoreText.Get("Package_Closed"));
 }

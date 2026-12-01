@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Cli_UnknownCommand" xml:space="preserve"><value>Unknown command: {0}. Type &apos;csp help&apos;.</value></data>
+  <data name="Cli_Cancelled" xml:space="preserve"><value>Cancelled.</value></data>
+  <data name="Cli_Unexpected" xml:space="preserve"><value>Unexpected error: {0}</value></data>
+  <data name="Cli_AgentOnly" xml:space="preserve"><value>--agent accepts only claude or codex.</value></data>
+  <data name="Cli_UnsupportedAgent" xml:space="preserve"><value>The package belongs to an unsupported agent.</value></data>
+  <data name="List_CliOnly" xml:space="preserve"><value>CLI only</value></data>
+  <data name="List_Lines" xml:space="preserve"><value>lines</value></data>
+  <data name="Cli_MissingProject" xml:space="preserve"><value>Missing --project &lt;project path&gt;.</value></data>
+  <data name="Cli_MissingOutPackage" xml:space="preserve"><value>Missing --out &lt;file .cspkg.zip&gt;.</value></data>
+  <data name="Cli_PackageSecretsNote" xml:space="preserve"><value>Note: the package contains the full chat content (it may include secrets pasted into the chat).</value></data>
+  <data name="Cli_Created" xml:space="preserve"><value>Created {0}</value></data>
+  <data name="Cli_ExportSummary" xml:space="preserve"><value>{0} · {1} · {2} · sha256 verified</value></data>
+  <data name="Cli_Warning" xml:space="preserve"><value>Warning: {0}</value></data>
+  <data name="Cli_MissingPackage" xml:space="preserve"><value>Missing --package &lt;file .cspkg.zip&gt;.</value></data>
+  <data name="Cli_AgentMismatch" xml:space="preserve"><value>--agent differs from the agent recorded in the package.</value></data>
+  <data name="Cli_ManifestIncomplete" xml:space="preserve"><value>The manifest is missing project, session or version information.</value></data>
+  <data name="Cli_BadMap" xml:space="preserve"><value>--map must look like &quot;&lt;old&gt;=&gt;&lt;new&gt;&quot;: {0}</value></data>
+  <data name="Cli_MissingTarget" xml:space="preserve"><value>Missing --target &lt;project path on this machine&gt; (or --map).</value></data>
+  <data name="Cli_ForceCodex" xml:space="preserve"><value>--force is only for Codex sandboxes: --codex-home must point to a folder under TEMP.</value></data>
+  <data name="Cli_ForceClaude" xml:space="preserve"><value>--force is only for sandboxes: both --claude-dir and --desktop-dir must point to their own folders under TEMP.</value></data>
+  <data name="Cli_BadConflict" xml:space="preserve"><value>--conflict accepts only skip or copy (got: {0}).</value></data>
+  <data name="Cli_Target" xml:space="preserve"><value>Target: {0}</value></data>
+  <data name="Cli_Untouched" xml:space="preserve"><value>Untouched: {0} that exist only on this machine · files to be replaced (backed up): {1}</value></data>
+  <data name="Cli_BlockingError" xml:space="preserve"><value>BLOCKING ERROR: {0}</value></data>
+  <data name="Cli_DryRun" xml:space="preserve"><value>Dry-run: nothing was written. Add --apply to apply.</value></data>
+  <data name="Cli_Imported" xml:space="preserve"><value>Imported into {0}</value></data>
+  <data name="Cli_NoBackupNeeded" xml:space="preserve"><value>(not needed — no file was replaced or created)</value></data>
+  <data name="Cli_NewSidebarEntries" xml:space="preserve"><value>New sidebar entries: {0} ·</value></data>
+  <data name="Cli_VerifySummary" xml:space="preserve"><value>{0}source paths left over: {1} · existing sessions intact: {2}/{3}</value></data>
+  <data name="Cli_MissingAgent" xml:space="preserve"><value>Missing --agent claude|codex.</value></data>
+  <data name="Cli_MissingSession" xml:space="preserve"><value>Missing --session &lt;id&gt;.</value></data>
+  <data name="Cli_MissingOutMarkdown" xml:space="preserve"><value>Missing --out &lt;file.md&gt;.</value></data>
+  <data name="Cli_BadSummary" xml:space="preserve"><value>--summary needs a positive integer (got: {0}).</value></data>
+  <data name="Cli_MarkdownSecretsNote" xml:space="preserve"><value>Note: the Markdown file may contain secrets pasted into the chat; review it before sharing.</value></data>
+  <data name="Cli_MarkdownSummary" xml:space="preserve"><value>{0} · {1} characters</value></data>
+  <data name="Cli_BadPositiveInt" xml:space="preserve"><value>--{0} needs a positive integer (got: {1}).</value></data>
+  <data name="Cli_SandboxUnverified" xml:space="preserve"><value>Could not verify the sandbox path used with --force.</value></data>
+  <data name="Cli_FlagNoValue" xml:space="preserve"><value>--{0} is a flag and takes no value.</value></data>
+  <data name="Cli_NeedsValue" xml:space="preserve"><value>--{0} needs a value.</value></data>
+  <data name="Help" xml:space="preserve"><value>Session Porter (csp) - move Claude Code or Codex projects and history between machines.
+
+  csp list   [--agent claude|codex] [--codex-home &lt;path&gt;]
+  csp export [--agent claude|codex] --project &lt;project path&gt; --out &lt;file.cspkg.zip&gt;
+             [--sessions id1,id2] [--codex-home &lt;path&gt;]
+  csp import --package &lt;file.cspkg.zip&gt; --target &lt;project path on this machine&gt;
+             [--map "&lt;old&gt;=&gt;&lt;new&gt;"]... [--conflict skip|copy] [--allow-unknown-version]
+             [--codex-home &lt;path&gt;] [--backup-dir &lt;path&gt;] [--apply] [--force]
+
+  csp markdown --agent claude|codex --project &lt;project path&gt; --session &lt;id&gt; --out &lt;file.md&gt;
+             [--include-tools] [--max-chars N] [--from-turn N] [--last-turns N]
+             [--include-subagents] [--redact] [--summary [N]]
+             [--claude-dir &lt;path&gt;] [--desktop-dir &lt;path&gt;] [--codex-home &lt;path&gt;]
+
+Any command: [--lang en|vi|auto]  (default: follows the Windows display language).
+
+Markdown only reads the source data and writes one .md file to paste as context into the other agent (it cannot resume a session).
+
+List and export use Claude Code by default. Import picks the agent from the package manifest.
+Claude Code supports --claude-dir, --desktop-dir and, for import, --bucket and --create-desktop-entries.
+Codex uses --codex-home, then CODEX_HOME, then %USERPROFILE%\.codex.
+Import is a dry-run by default. Add --apply to write, after a backup is taken. --force is for sandboxes only.</value></data>
+  <data name="Count_Session" xml:space="preserve"><value>{0} sessions</value></data>
+  <data name="Count_Session_One" xml:space="preserve"><value>{0} session</value></data>
+  <data name="Count_Thread" xml:space="preserve"><value>{0} threads</value></data>
+  <data name="Count_Thread_One" xml:space="preserve"><value>{0} thread</value></data>
+  <data name="Count_File" xml:space="preserve"><value>{0} files</value></data>
+  <data name="Count_File_One" xml:space="preserve"><value>{0} file</value></data>
+  <data name="Count_Turn" xml:space="preserve"><value>{0} turns</value></data>
+  <data name="Count_Turn_One" xml:space="preserve"><value>{0} turn</value></data>
+  <data name="Count_ProjectSentence" xml:space="preserve"><value>{0} projects.</value></data>
+  <data name="Count_ProjectSentence_One" xml:space="preserve"><value>{0} project.</value></data>
+</root>

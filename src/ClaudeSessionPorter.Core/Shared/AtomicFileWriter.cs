@@ -1,4 +1,5 @@
 using ClaudeSessionPorter.Core.Shared.Contracts;
+using ClaudeSessionPorter.Core.Shared.Localization;
 
 namespace ClaudeSessionPorter.Core.Shared;
 
@@ -28,7 +29,7 @@ public static class AtomicFileWriter
 
             if (!allowOverwrite && File.Exists(path))
             {
-                throw new PorterException($"File {path} vừa xuất hiện trong lúc import, không ghi đè.");
+                throw new PorterException(CoreText.Format("Atomic_Appeared", path));
             }
 
             File.Move(temp, path, overwrite: allowOverwrite);

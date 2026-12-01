@@ -1,5 +1,7 @@
 using System.Text.Json;
 
+using ClaudeSessionPorter.Core.Codex;
+
 namespace ClaudeSessionPorter.Core.Markdown;
 
 internal sealed class CodexConversationParser : ConversationParser
@@ -366,7 +368,7 @@ internal sealed class CodexConversationParser : ConversationParser
     {
         if (string.IsNullOrWhiteSpace(location) || location.StartsWith("data:", StringComparison.OrdinalIgnoreCase))
         {
-            return "[ảnh: đính kèm]";
+            return CodexText.Format("Markdown_ImagePlaceholder", CodexText.Get("Markdown_Attachment"));
         }
 
         if (Uri.TryCreate(location, UriKind.Absolute, out var uri) && uri.Scheme is "http" or "https")
@@ -374,7 +376,7 @@ internal sealed class CodexConversationParser : ConversationParser
             location = Path.GetFileName(uri.AbsolutePath);
         }
 
-        return "[ảnh: " + (string.IsNullOrWhiteSpace(location) ? "đính kèm" : location) + "]";
+        return CodexText.Format("Markdown_ImagePlaceholder", string.IsNullOrWhiteSpace(location) ? CodexText.Get("Markdown_Attachment") : location);
     }
 
     private static bool IsEnvironmentContext(string? text) =>

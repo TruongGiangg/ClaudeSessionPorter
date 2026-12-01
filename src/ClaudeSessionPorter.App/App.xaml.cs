@@ -3,6 +3,7 @@ using System.Windows.Threading;
 using ClaudeSessionPorter.App.Services;
 using ClaudeSessionPorter.App.ViewModels;
 using ClaudeSessionPorter.App.Views;
+using ClaudeSessionPorter.Core.Shared.Localization;
 
 namespace ClaudeSessionPorter.App;
 
@@ -14,7 +15,9 @@ public partial class App : Application
         base.OnStartup(e);
         DispatcherUnhandledException += OnUnhandled;
 
-        var host = new PorterHost(AppSettings.Load());
+        var settings = AppSettings.Load();
+        AppLanguage.Apply(settings.Language);
+        var host = new PorterHost(settings);
         var main = new MainViewModel(host, new DialogService());
         var window = new MainWindow { DataContext = main };
         MainWindow = window;
@@ -24,9 +27,9 @@ public partial class App : Application
 
     private static void OnUnhandled(object sender, DispatcherUnhandledExceptionEventArgs e)
     {
-        AppLog.Error("Lỗi không mong đợi", e.Exception);
+        AppLog.Error("Unexpected error", e.Exception);
         MessageBox.Show(
-            $"Có lỗi không mong đợi. Chi tiết đã được ghi vào log:\n{AppLog.LogDir}\n\n{e.Exception.Message}",
+            AppText.Format("App_UnexpectedError", AppLog.LogDir, e.Exception.Message),
             "Session Porter", MessageBoxButton.OK, MessageBoxImage.Error);
         e.Handled = true;
     }

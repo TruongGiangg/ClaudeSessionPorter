@@ -4,10 +4,12 @@ using System.Text.RegularExpressions;
 using ClaudeSessionPorter.Core.Claude;
 using ClaudeSessionPorter.Core.Markdown;
 using ClaudeSessionPorter.Core.Shared.Contracts;
+using ClaudeSessionPorter.Core.Shared.Localization;
 using ZstdSharp;
 
 namespace ClaudeSessionPorter.Tests.Markdown;
 
+[Collection("Language")]
 public sealed class MarkdownExportTests : IDisposable
 {
     private const string ProjectPath = @"E:\Fixture\markdown-demo";
@@ -27,6 +29,9 @@ public sealed class MarkdownExportTests : IDisposable
     private string ClaudeTranscript => Path.Combine(ClaudeProject, ClaudeId + ".jsonl");
     private IConversationMarkdownExporter Claude => new ClaudeMarkdownExporter(new ClaudePaths(ClaudeHome, [ClaudeDesktop]));
     private IConversationMarkdownExporter Codex => new CodexMarkdownExporter(CodexHome);
+
+    // Document labels follow the app language; these tests assert the Vietnamese labels.
+    public MarkdownExportTests() => AppLanguage.Apply("vi");
 
     public void Dispose() => Directory.Delete(_root, recursive: true);
 

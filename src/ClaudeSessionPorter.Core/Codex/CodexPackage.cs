@@ -19,7 +19,7 @@ internal sealed record CodexPackage(PackageManifest Manifest, string Checksum,
         while (Threads[id].Details.Parent is { } parent)
         {
             if (!visited.Add(id) || !Threads.ContainsKey(parent.ParentId))
-                throw new PorterException($"Quan hệ cha–con không đầy đủ hoặc có vòng lặp trong package Codex ({id}).");
+                throw new PorterException(CodexText.Format("Codex_PkgRelationsBad", id));
             id = parent.ParentId;
         }
         return id;
@@ -39,12 +39,12 @@ internal sealed record CodexPackage(PackageManifest Manifest, string Checksum,
     internal static void CheckManifest(PackageManifest manifest)
     {
         if (manifest.Agent != AgentKind.Codex)
-            throw new PorterException("Package này không phải của Codex.");
+            throw new PorterException(CodexText.Get("Codex_PkgNotCodex"));
         if (manifest.FormatVersion != PackageManifest.CurrentFormatVersion ||
             manifest.Sessions is null || manifest.Sessions.Count == 0 ||
             manifest.AgentData is null || manifest.AgentVersions is null ||
             string.IsNullOrEmpty(manifest.SourceProjectPath) || !CodexPaths.IsAbsolute(manifest.SourceProjectPath))
-            throw new PorterException("Manifest Codex thiếu dữ liệu hoặc dùng định dạng không được hỗ trợ.");
+            throw new PorterException(CodexText.Get("Codex_PkgManifestBad"));
     }
 
     internal static async Task<CodexPackage> ReadAsync(ImportRequest request, CodexPathMapping mapper, CancellationToken ct)
@@ -62,7 +62,7 @@ internal sealed record CodexPackage(PackageManifest Manifest, string Checksum,
         {
             PackageEntryGuard.SafeRelative(item.FullName, "");
             if (!entries.Add(item.FullName))
-                throw new PorterException("Package Codex chứa tên file bị trùng.");
+                throw new PorterException(CodexText.Get("Codex_PkgDuplicateNames"));
         }
         entries.Remove(PackageReader.ManifestEntry);
         if (entries.Remove(CodexExporter.Index) || manifest.AgentData.ContainsKey("sessionIndexSha256"))
@@ -76,7 +76,7 @@ internal sealed record CodexPackage(PackageManifest Manifest, string Checksum,
             ct.ThrowIfCancellationRequested();
             if (entry is null || !Guid.TryParseExact(entry.SessionId, "D", out var guid) ||
                 entry.Title is null || entry.Files is null || entry.Files.Count != 2)
-                throw new PorterException("Manifest Codex chứa mô tả thread không hợp lệ.");
+                throw new PorterException(CodexText.Get("Codex_PkgThreadInvalid"));
             var id = guid.ToString();
             var metadataPath = CodexExporter.Threads + id + ".json";
             var plainPath = CodexExporter.Rollouts + id + ".jsonl";
@@ -84,7 +84,7 @@ internal sealed record CodexPackage(PackageManifest Manifest, string Checksum,
             if (!entry.Files.Contains(rolloutEntry, StringComparer.Ordinal) ||
                 !entry.Files.Contains(metadataPath, StringComparer.Ordinal) ||
                 !entries.Remove(rolloutEntry) || !entries.Remove(metadataPath))
-                throw new PorterException($"Package Codex có file bị thiếu hoặc dùng sai đường dẫn cho thread {id}.");
+                throw new PorterException(CodexText.Format("Codex_PkgFileMissing", id));
 
             var detailsBytes = await ReadEntryAsync(zip, metadataPath, manifest.AgentData.GetValueOrDefault("metadataSha256/" + id), ct)
                 .ConfigureAwait(false);
@@ -95,7 +95,7 @@ internal sealed record CodexPackage(PackageManifest Manifest, string Checksum,
                 (details.Row is not null && (details.Row.Values is null || !id.Equals(details.Row.Id, StringComparison.OrdinalIgnoreCase))) ||
                 (details.Parent is not null && (details.Parent.ChildId != id ||
                     !Guid.TryParseExact(details.Parent.ParentId, "D", out _))))
-                throw new PorterException($"Metadata Codex của thread {id} không hợp lệ.");
+                throw new PorterException(CodexText.Format("Codex_PkgMetadataInvalid", id));
 
             var stored = await ReadEntryAsync(zip, rolloutEntry, entry.Sha256, ct).ConfigureAwait(false);
             var decoded = await CodexRolloutCodec.DecodeAsync(stored, name.Compressed, ct).ConfigureAwait(false);
@@ -103,16 +103,16 @@ internal sealed record CodexPackage(PackageManifest Manifest, string Checksum,
             if (!CodexPaths.IsAbsolute(metadata.Cwd) || entry.LineCount != SharedFileReader.CountLines(decoded) ||
                 (metadata.ParentId is not null &&
                     !metadata.ParentId.Equals(details.Parent?.ParentId, StringComparison.OrdinalIgnoreCase)))
-                throw new PorterException($"Rollout Codex {id} và metadata không khớp.");
+                throw new PorterException(CodexText.Format("Codex_PkgRolloutMetadataMismatch", id));
             _ = CodexRolloutCodec.CountMergeBytes(decodedBytes, decoded);
             var rewritten = CodexRolloutRewriter.Rewrite(decoded, mapper, ids: null, ct);
             decodedBytes = CodexRolloutCodec.CountMergeBytes(decodedBytes, rewritten.Bytes);
             if (!threads.TryAdd(id, new CodexIncomingThread(entry, details, name, metadata, rewritten)))
-                throw new PorterException($"Package Codex chứa ID thread {id} trùng lặp.");
+                throw new PorterException(CodexText.Format("Codex_PkgDuplicateThreadId", id));
         }
 
         if (entries.Count != 0)
-            throw new PorterException("Package Codex có file ngoài manifest.");
+            throw new PorterException(CodexText.Get("Codex_PkgExtraFiles"));
         var package = new CodexPackage(manifest, packageChecksum, threads, decodedBytes);
         foreach (var id in threads.Keys)
             _ = package.RootOf(id);
@@ -121,13 +121,13 @@ internal sealed record CodexPackage(PackageManifest Manifest, string Checksum,
 
     private static async Task<byte[]> ReadEntryAsync(ZipArchive zip, string name, string? sha, CancellationToken ct)
     {
-        var item = zip.GetEntry(name) ?? throw new PorterException($"Package Codex thiếu file {name}.");
+        var item = zip.GetEntry(name) ?? throw new PorterException(CodexText.Format("Codex_PkgMissingFile", name));
         if (item.Length > CodexRolloutCodec.MaxRolloutBytes)
             throw CodexRolloutCodec.RolloutTooLarge();
         await using var input = item.Open();
         var content = await CodexRolloutCodec.ReadBytesAsync(input, ct).ConfigureAwait(false);
         if (!SharedFileReader.Sha256Hex(content).Equals(sha, StringComparison.OrdinalIgnoreCase))
-            throw new PorterException($"SHA-256 không khớp cho {name} trong package Codex.");
+            throw new PorterException(CodexText.Format("Codex_PkgHashMismatch", name));
         return content;
     }
 }

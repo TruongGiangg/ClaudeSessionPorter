@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Cli_UnknownCommand" xml:space="preserve"><value>Lệnh không hợp lệ: {0}. Gõ &apos;csp help&apos;.</value></data>
+  <data name="Cli_Cancelled" xml:space="preserve"><value>Đã huỷ.</value></data>
+  <data name="Cli_Unexpected" xml:space="preserve"><value>Lỗi không mong đợi: {0}</value></data>
+  <data name="Cli_AgentOnly" xml:space="preserve"><value>--agent chỉ nhận claude hoặc codex.</value></data>
+  <data name="Cli_UnsupportedAgent" xml:space="preserve"><value>Package thuộc agent chưa được hỗ trợ.</value></data>
+  <data name="List_CliOnly" xml:space="preserve"><value>chỉ CLI</value></data>
+  <data name="List_Lines" xml:space="preserve"><value>dòng</value></data>
+  <data name="Cli_MissingProject" xml:space="preserve"><value>Thiếu --project &lt;đường dẫn project&gt;.</value></data>
+  <data name="Cli_MissingOutPackage" xml:space="preserve"><value>Thiếu --out &lt;file .cspkg.zip&gt;.</value></data>
+  <data name="Cli_PackageSecretsNote" xml:space="preserve"><value>Lưu ý: package chứa toàn bộ nội dung chat (có thể có secret đã dán vào chat).</value></data>
+  <data name="Cli_Created" xml:space="preserve"><value>Đã tạo {0}</value></data>
+  <data name="Cli_ExportSummary" xml:space="preserve"><value>{0} · {1} · {2} · sha256 khớp</value></data>
+  <data name="Cli_Warning" xml:space="preserve"><value>Cảnh báo: {0}</value></data>
+  <data name="Cli_MissingPackage" xml:space="preserve"><value>Thiếu --package &lt;file .cspkg.zip&gt;.</value></data>
+  <data name="Cli_AgentMismatch" xml:space="preserve"><value>--agent khác với agent ghi trong package.</value></data>
+  <data name="Cli_ManifestIncomplete" xml:space="preserve"><value>Manifest thiếu thông tin project, session hoặc phiên bản.</value></data>
+  <data name="Cli_BadMap" xml:space="preserve"><value>--map phải có dạng &quot;&lt;cũ&gt;=&gt;&lt;mới&gt;&quot;: {0}</value></data>
+  <data name="Cli_MissingTarget" xml:space="preserve"><value>Thiếu --target &lt;đường dẫn project ở máy này&gt; (hoặc --map).</value></data>
+  <data name="Cli_ForceCodex" xml:space="preserve"><value>--force chỉ dùng cho sandbox Codex: cần --codex-home trỏ vào một thư mục bên dưới TEMP.</value></data>
+  <data name="Cli_ForceClaude" xml:space="preserve"><value>--force chỉ dùng cho sandbox: cả --claude-dir và --desktop-dir phải trỏ vào thư mục riêng bên dưới TEMP.</value></data>
+  <data name="Cli_BadConflict" xml:space="preserve"><value>--conflict chỉ nhận skip hoặc copy (nhận được: {0}).</value></data>
+  <data name="Cli_Target" xml:space="preserve"><value>Đích: {0}</value></data>
+  <data name="Cli_Untouched" xml:space="preserve"><value>Không động tới: {0} chỉ có ở máy này · file sẽ bị thay (có backup): {1}</value></data>
+  <data name="Cli_BlockingError" xml:space="preserve"><value>LỖI CHẶN: {0}</value></data>
+  <data name="Cli_DryRun" xml:space="preserve"><value>Dry-run: chưa ghi gì. Thêm --apply để áp dụng.</value></data>
+  <data name="Cli_Imported" xml:space="preserve"><value>Đã import vào {0}</value></data>
+  <data name="Cli_NoBackupNeeded" xml:space="preserve"><value>(không cần — không có file nào bị thay hoặc tạo)</value></data>
+  <data name="Cli_NewSidebarEntries" xml:space="preserve"><value>Mục sidebar mới: {0} ·</value></data>
+  <data name="Cli_VerifySummary" xml:space="preserve"><value>{0}đường dẫn nguồn còn sót: {1} · session cũ còn nguyên: {2}/{3}</value></data>
+  <data name="Cli_MissingAgent" xml:space="preserve"><value>Thiếu --agent claude|codex.</value></data>
+  <data name="Cli_MissingSession" xml:space="preserve"><value>Thiếu --session &lt;id&gt;.</value></data>
+  <data name="Cli_MissingOutMarkdown" xml:space="preserve"><value>Thiếu --out &lt;file.md&gt;.</value></data>
+  <data name="Cli_BadSummary" xml:space="preserve"><value>--summary cần số nguyên dương (nhận được: {0}).</value></data>
+  <data name="Cli_MarkdownSecretsNote" xml:space="preserve"><value>Lưu ý: file Markdown có thể chứa secret đã dán vào chat; kiểm tra trước khi chia sẻ.</value></data>
+  <data name="Cli_MarkdownSummary" xml:space="preserve"><value>{0} · {1} ký tự</value></data>
+  <data name="Cli_BadPositiveInt" xml:space="preserve"><value>--{0} cần số nguyên dương (nhận được: {1}).</value></data>
+  <data name="Cli_SandboxUnverified" xml:space="preserve"><value>Không xác minh được đường dẫn sandbox dùng với --force.</value></data>
+  <data name="Cli_FlagNoValue" xml:space="preserve"><value>--{0} là cờ và không nhận giá trị.</value></data>
+  <data name="Cli_NeedsValue" xml:space="preserve"><value>--{0} cần một giá trị.</value></data>
+  <data name="Help" xml:space="preserve"><value>Session Porter (csp) — chuyển project và lịch sử Claude Code hoặc Codex giữa các máy.
+
+  csp list   [--agent claude|codex] [--codex-home &lt;path&gt;]
+  csp export [--agent claude|codex] --project &lt;đường dẫn project&gt; --out &lt;file.cspkg.zip&gt;
+             [--sessions id1,id2] [--codex-home &lt;path&gt;]
+  csp import --package &lt;file.cspkg.zip&gt; --target &lt;đường dẫn project ở máy này&gt;
+             [--map "&lt;cũ&gt;=&gt;&lt;mới&gt;"]... [--conflict skip|copy] [--allow-unknown-version]
+             [--codex-home &lt;path&gt;] [--backup-dir &lt;path&gt;] [--apply] [--force]
+
+  csp markdown --agent claude|codex --project &lt;đường dẫn project&gt; --session &lt;id&gt; --out &lt;file.md&gt;
+             [--include-tools] [--max-chars N] [--from-turn N] [--last-turns N]
+             [--include-subagents] [--redact] [--summary [N]]
+             [--claude-dir &lt;path&gt;] [--desktop-dir &lt;path&gt;] [--codex-home &lt;path&gt;]
+
+Mọi lệnh: [--lang en|vi|auto]  (mặc định: theo ngôn ngữ hiển thị của Windows).
+
+Markdown chỉ đọc dữ liệu nguồn, ghi một file .md để dán làm ngữ cảnh sang agent kia (không resume).
+
+List và export mặc định dùng Claude Code. Import chọn agent theo manifest của package.
+Claude Code hỗ trợ --claude-dir, --desktop-dir và khi import có thêm --bucket, --create-desktop-entries.
+Codex dùng --codex-home, rồi CODEX_HOME, rồi %USERPROFILE%\.codex.
+Import mặc định dry-run. Thêm --apply để ghi sau khi backup. --force chỉ dùng trong sandbox.</value></data>
+  <data name="Count_Session" xml:space="preserve"><value>{0} session</value></data>
+  <data name="Count_Thread" xml:space="preserve"><value>{0} thread</value></data>
+  <data name="Count_File" xml:space="preserve"><value>{0} file</value></data>
+  <data name="Count_Turn" xml:space="preserve"><value>{0} lượt</value></data>
+  <data name="Count_ProjectSentence" xml:space="preserve"><value>{0} project.</value></data>
+</root>

@@ -16,7 +16,7 @@ internal sealed record CodexInventory(CodexDiskState Disk, Dictionary<string, Co
         while (Parents.TryGetValue(id, out var edge))
         {
             if (!visited.Add(id))
-                throw new PorterException("Dữ liệu Codex có vòng lặp trong quan hệ cha–con.");
+                throw new PorterException(CodexText.Get("Codex_ScanRelationLoop"));
             id = edge.ParentId;
         }
         return id;
@@ -58,7 +58,7 @@ internal static class CodexScanner
         foreach (var edge in disk.Edges)
         {
             if (!parents.TryAdd(edge.ChildId, edge))
-                throw new PorterException("Dữ liệu Codex có nhiều thread cha cho cùng một thread con.");
+                throw new PorterException(CodexText.Get("Codex_ScanMultipleParents"));
         }
 
         foreach (var id in disk.Threads.Keys.Concat(candidates.Keys).Distinct(StringComparer.OrdinalIgnoreCase))

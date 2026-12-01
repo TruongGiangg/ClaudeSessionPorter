@@ -10,6 +10,7 @@ namespace ClaudeSessionPorter.Tests.Claude;
 /// Merge rules of phase-02 end to end: machine A (<see cref="ClaudeFixture"/>) exports, machine B imports
 /// into <c>D:\Work\demo_project</c>. Both machines live in temp folders.
 /// </summary>
+[Collection("Language")]
 public class ClaudeImportTests : IDisposable
 {
     private const string TargetProject = @"D:\Work\demo_project";

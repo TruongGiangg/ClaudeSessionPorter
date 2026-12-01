@@ -12,7 +12,7 @@ namespace ClaudeSessionPorter.App.ViewModels;
 
 /// <summary>
 /// Import wizard: 1) package + target, 2) dry-run plan, 3) result. Every Core call runs off the UI thread;
-/// apply shows the progress dialog. Nothing is written before step 2's "Áp dụng".
+/// apply shows the progress dialog. Nothing is written before step 2's "Apply".
 /// </summary>
 public sealed partial class ImportViewModel : ObservableObject
 {
@@ -45,9 +45,9 @@ public sealed partial class ImportViewModel : ObservableObject
 
     public IReadOnlyList<StepState> Steps =>
     [
-        new("1", "Package & đường dẫn", Tag(1)),
-        new("2", "Kế hoạch merge", Tag(2)),
-        new("3", "Kết quả", Tag(3)),
+        new("1", AppText.Get("Import_Step1Title"), Tag(1)),
+        new("2", AppText.Get("Import_Step2Title"), Tag(2)),
+        new("3", AppText.Get("Import_Step3Title"), Tag(3)),
     ];
 
     [ObservableProperty]
@@ -82,11 +82,11 @@ public sealed partial class ImportViewModel : ObservableObject
 
     public string AgentText => IsCodexPackage ? "Codex" : "Claude Code";
 
-    public string TargetLabel => IsCodexPackage ? "Đích import Codex" : "Tài khoản Claude Desktop (bucket sidebar)";
+    public string TargetLabel => AppText.Get(IsCodexPackage ? "Import_TargetLabelCodex" : "Import_TargetLabelClaude");
 
     public string ExportedAtText => Manifest is null ? "" : Manifest.ExportedAt.ToLocalTime().ToString("dd/MM/yyyy HH:mm");
 
-    public string SessionCountText => Manifest is null ? "" : $"{Manifest.Sessions.Count} {(IsCodexPackage ? "thread" : "session")}";
+    public string SessionCountText => Manifest is null ? "" : Format.Units(Manifest.Sessions.Count, IsCodexPackage ? "thread" : "session");
 
     public string VersionsText => Manifest is null ? "" : string.Join(", ", Manifest.AgentVersions);
 
@@ -145,28 +145,26 @@ public sealed partial class ImportViewModel : ObservableObject
 
     public bool HasBlockingErrors => BlockingErrors.Count > 0;
 
-    public string RunningTitle => $"{AgentText} đang chạy — chưa thể ghi";
+    public string RunningTitle => AppText.Format("Import_RunningTitle", AgentText);
 
-    public string RunningInstructions => IsCodexPackage
-        ? "Đóng Codex Desktop và các tiến trình Codex đang chạy rồi bấm Kiểm tra lại."
-        : "Đóng Claude Desktop và mọi terminal đang chạy claude rồi bấm Kiểm tra lại.";
+    public string RunningInstructions => AppText.Get(IsCodexPackage ? "Import_RunningInstructionsCodex" : "Import_RunningInstructionsClaude");
 
     public string ApplyHint => AgentRunning
-        ? $"Đóng {AgentText} rồi bấm Kiểm tra lại để mở khoá Áp dụng."
-        : _plan is null ? "" : $"Sẽ backup {_plan.FilesToBackup.Count} file bị thay trước khi ghi.";
+        ? AppText.Format("Import_ApplyHintRunning", AgentText)
+        : _plan is null ? "" : AppText.FormatCount("Import_ApplyHintBackup", _plan.FilesToBackup.Count);
 
     // ---------- step 3 ----------
     [ObservableProperty]
     private ImportResult? _result;
 
-    public string ResultTitle => Result is null ? "" : $"Đã import vào {Result.LocalProjectPath}";
+    public string ResultTitle => Result is null ? "" : AppText.Format("Import_ResultTitle", Result.LocalProjectPath);
 
     public string ResultSummary => Result is null ? "" : string.Join(" · ",
         Enum.GetValues<PlanGroup>()
             .Select(g => (g, n: Result.Sessions.Count(s => new PlanRowViewModel(s).Group == g)))
             .Where(x => x.n > 0)
             .Select(x => $"{ImportLabels.For(x.g)}: {x.n}"))
-        + ". Không có session nào bị xoá.";
+        + ". " + AppText.Get("Import_ResultNoDeleted");
 
     public string VerifyRemaining => Result is null ? "" : Format.Number(Result.Verification.RemainingSourcePaths);
 
@@ -180,20 +178,16 @@ public sealed partial class ImportViewModel : ObservableObject
 
     public string VerifyMalformed => Result is null ? "" : Format.Number(Result.Verification.SkippedMalformedLines);
 
-    public string BackupText => Result?.BackupPath ?? "Không cần backup (không có file nào bị thay).";
+    public string BackupText => Result?.BackupPath ?? AppText.Get("Import_NoBackupNeeded");
 
     public string BackupSize => Result?.BackupPath is null ? "" : Format.Bytes(Result.BackupBytes);
 
-    public string NextStepDesktop => IsCodexPackage
-        ? "1. Mở Codex Desktop, chọn project đích và tìm thread đã import."
-        : "1. Mở Claude Desktop → chọn project → session mới nằm trong sidebar.";
+    public string NextStepDesktop => AppText.Get(IsCodexPackage ? "Import_NextStepDesktopCodex" : "Import_NextStepDesktopClaude");
 
     public string NextStepTerminal => Result is null
-        ? "" : $"cd \"{Result.LocalProjectPath}\" rồi chạy {(IsCodexPackage ? "codex resume" : "claude --resume")}";
+        ? "" : AppText.Format("Import_NextStepTerminal", Result.LocalProjectPath, IsCodexPackage ? "codex resume" : "claude --resume");
 
-    public string NextStepMissing => IsCodexPackage
-        ? "3. Nếu chưa thấy thread, kiểm tra Codex đang dùng đúng CODEX_HOME đã chọn khi import."
-        : "3. Nếu không thấy session, kiểm tra đúng tài khoản Claude Desktop đã chọn ở bước 1.";
+    public string NextStepMissing => AppText.Get(IsCodexPackage ? "Import_NextStepMissingCodex" : "Import_NextStepMissingClaude");
 
     partial void OnResultChanged(ImportResult? value)
     {
@@ -228,7 +222,7 @@ public sealed partial class ImportViewModel : ObservableObject
     [RelayCommand(CanExecute = nameof(IsIdle))]
     private async Task ChoosePackageAsync()
     {
-        var file = _dialogs.OpenFile("Chọn package", "Session Porter package (*.cspkg.zip)|*.cspkg.zip|Zip (*.zip)|*.zip");
+        var file = _dialogs.OpenFile(AppText.Get("Import_ChoosePackageTitle"), "Session Porter package (*.cspkg.zip)|*.cspkg.zip|Zip (*.zip)|*.zip");
         if (file is null)
         {
             return;
@@ -243,8 +237,8 @@ public sealed partial class ImportViewModel : ObservableObject
             if (_host.Get(manifest.Agent) is not { } porter)
             {
                 throw new PorterException(manifest.Agent == AgentKind.Codex
-                    ? _host.CodexConfigurationError ?? "Không mở được cấu hình Codex."
-                    : "Package thuộc agent chưa được hỗ trợ.");
+                    ? _host.CodexConfigurationError ?? AppText.Get("Common_CodexConfigError")
+                    : AppText.Get("Import_PackageAgentUnsupported"));
             }
 
             manifest = await porter.ReadManifestAsync(file, CancellationToken.None);
@@ -268,8 +262,8 @@ public sealed partial class ImportViewModel : ObservableObject
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            ErrorMessage = $"Không đọc được package: {ex.Message}";
-            AppLog.Error($"Đọc manifest {file}", ex);
+            ErrorMessage = AppText.Format("Import_ReadPackageFailed", ex.Message);
+            AppLog.Error($"Read manifest {file}", ex);
         }
         finally
         {
@@ -280,7 +274,7 @@ public sealed partial class ImportViewModel : ObservableObject
     [RelayCommand(CanExecute = nameof(IsIdle))]
     private void BrowseTarget()
     {
-        if (_dialogs.PickFolder("Chọn folder project ở máy này", TargetProjectPath) is { } folder)
+        if (_dialogs.PickFolder(AppText.Get("Import_PickProjectFolderTitle"), TargetProjectPath) is { } folder)
         {
             TargetProjectPath = folder;
         }
@@ -314,7 +308,7 @@ public sealed partial class ImportViewModel : ObservableObject
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException)
         {
-            ErrorMessage = $"Không lập được kế hoạch: {ex.Message}";
+            ErrorMessage = AppText.Format("Import_PlanFailed", ex.Message);
             AppLog.Error("Dry-run import", ex);
         }
         finally
@@ -339,14 +333,14 @@ public sealed partial class ImportViewModel : ObservableObject
         try
         {
             Result = await _dialogs.RunWithProgressAsync(
-                "Đang áp dụng import…",
-                "Có thể huỷ trong lúc backup. Khi đã bắt đầu ghi thì không huỷ được.",
+                AppText.Get("Import_ApplyingTitle"),
+                AppText.Get("Import_ApplyingNote"),
                 (progress, ct) => porter.ApplyImportAsync(plan, progress, ct));
             Step = 3;
         }
         catch (OperationCanceledException)
         {
-            ErrorMessage = "Đã huỷ trước khi ghi. Dữ liệu chưa thay đổi.";
+            ErrorMessage = AppText.Get("Import_CancelledBeforeWrite");
         }
         catch (PorterException ex)
         {
@@ -354,7 +348,7 @@ public sealed partial class ImportViewModel : ObservableObject
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException)
         {
-            ErrorMessage = $"Import thất bại: {ex.Message}. File đã thay có trong backup.";
+            ErrorMessage = AppText.Format("Import_ApplyFailed", ex.Message);
             AppLog.Error("Apply import", ex);
         }
     }
@@ -370,7 +364,7 @@ public sealed partial class ImportViewModel : ObservableObject
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidOperationException or System.ComponentModel.Win32Exception)
         {
-            AppLog.Error("Dò process (Kiểm tra lại)", ex);
+            AppLog.Error("Process probe (Recheck)", ex);
         }
 
         OnPropertyChanged(nameof(ApplyHint));
@@ -411,7 +405,7 @@ public sealed partial class ImportViewModel : ObservableObject
         _plan = plan;
         _filter = null;
         LocalProjectPath = plan.LocalProjectPath;
-        UntouchedText = $"{plan.UntouchedLocalSessions} session chỉ có ở máy này";
+        UntouchedText = AppText.FormatCount("Import_UntouchedText", plan.UntouchedLocalSessions);
         Warnings.Clear();
         foreach (var w in plan.Warnings)
         {
@@ -501,10 +495,10 @@ public sealed partial class ImportViewModel : ObservableObject
         {
             if (loadVersion == _targetLoadVersion)
             {
-                ErrorMessage = $"Không đọc được đích import {AgentText}: {ex.Message}";
+                ErrorMessage = AppText.Format("Import_ReadTargetsFailed", AgentText, ex.Message);
             }
 
-            AppLog.Error("Liệt kê đích import", ex);
+            AppLog.Error("List import targets", ex);
         }
     }
 
@@ -516,8 +510,8 @@ public sealed partial class ImportViewModel : ObservableObject
         }
 
         return Directory.Exists(path)
-            ? "Folder tồn tại ở máy này. Bước tiếp theo sẽ cho biết session nào thêm mới, nối tiếp hay giữ nguyên — không xoá session nào."
-            : "Folder chưa có ở máy này (vẫn import được; hãy lấy source code về đúng đường dẫn này để làm tiếp).";
+            ? AppText.Get("Import_TargetExists")
+            : AppText.Get("Import_TargetMissing");
     }
 
     private string Tag(int step) => step == Step ? "cur" : step < Step ? "done" : "todo";

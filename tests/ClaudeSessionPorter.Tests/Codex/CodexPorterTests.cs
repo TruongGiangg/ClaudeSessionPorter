@@ -3,14 +3,18 @@ using System.Text;
 using System.Text.Json;
 using ClaudeSessionPorter.Core.Codex;
 using ClaudeSessionPorter.Core.Shared.Contracts;
+using ClaudeSessionPorter.Core.Shared.Localization;
 using Microsoft.Data.Sqlite;
 using static ClaudeSessionPorter.Tests.Codex.CodexFixture;
 
 namespace ClaudeSessionPorter.Tests.Codex;
 
+[Collection("Language")]
 public sealed class CodexPorterTests : IDisposable
 {
     private readonly CodexFixture _fixture = new();
+
+    public CodexPorterTests() => AppLanguage.Apply("vi");
 
     public void Dispose() => _fixture.Dispose();
 

@@ -5,7 +5,7 @@ Done already (Claude, 2026-12-01): LICENSE (MIT), English `README.md` + `README.
 
 | # | Phase | Owner | Files | Status |
 |---|---|---|---|---|
-| 08 | English UI + CLI (language setting) | Claude (touches `App/**`, `Cli/**`) | resx, `App/**`, `Cli/**` | planned |
+| 08 | English UI + CLI (language setting) | Claude | resx, `App/**`, `Cli/**`, `Core/Shared+Claude` | done on branch `feat/english-ui` (Core/Codex+Markdown: see prompt-codex-localize-core.md) |
 | 09 | GitHub Actions: CI + release workflow | Codex | `.github/workflows/**` | planned |
 | 10 | Community files + badges | Codex | `CONTRIBUTING.md`, `SECURITY.md`, `CHANGELOG.md`, `.github/ISSUE_TEMPLATE/**`, README badges | planned |
 | 11 | Easier install: portable zip, winget, Scoop | Codex | `packaging/**` | planned |

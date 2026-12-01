@@ -3,6 +3,8 @@ using System.Text;
 using ClaudeSessionPorter.Core.Claude;
 using ClaudeSessionPorter.Core.Shared.Contracts;
 
+using ClaudeSessionPorter.Core.Codex;
+
 namespace ClaudeSessionPorter.Core.Markdown;
 
 internal sealed record MarkdownOutputTurn(MarkdownTurn Turn, string? Preview = null)
@@ -21,12 +23,12 @@ internal sealed record MarkdownDocument(string Header, IReadOnlyList<MarkdownOut
             first = Math.Max(first, writer.Turns.Count - last + 1);
         var selected = writer.Turns.Skip(first - 1).ToArray();
         if (selected.Length == 0)
-            throw new PorterException("Không có lượt hội thoại trong khoảng đã chọn.");
+            throw new PorterException(CodexText.Get("Markdown_NoTurnsInRange"));
 
         var summary = options.Summary ? BuildSummary(selected, options.SummaryTurns, ct) : "";
         var title = writer.Safe(source.Transcripts[0].Parser.Title ?? source.Title ??
-            ClaudeSessionReader.Shorten(MarkdownText.Clip(selected[0].UserPreview ?? "Hội thoại", 80)));
-        var model = writer.Safe(source.Transcripts[0].Parser.Model ?? source.Model ?? "không rõ");
+            ClaudeSessionReader.Shorten(MarkdownText.Clip(selected[0].UserPreview ?? CodexText.Get("Markdown_Conversation"), 80)));
+        var model = writer.Safe(source.Transcripts[0].Parser.Model ?? source.Model ?? CodexText.Get("Markdown_Unknown"));
         var project = writer.Safe(source.ProjectPath);
         var agentName = agent == AgentKind.Codex ? "Codex" : "Claude Code";
         string Header(int count, bool compact = false) =>
@@ -40,14 +42,14 @@ internal sealed record MarkdownDocument(string Header, IReadOnlyList<MarkdownOut
                 0, false, (int)fullLength);
         }
         if (options.MaxChars is not { } maximum)
-            throw new PorterException("Markdown quá lớn. Hãy giảm số lượt hoặc giới hạn ký tự.");
+            throw new PorterException(CodexText.Get("Markdown_TooLarge"));
 
         var compact = maximum - header.Length < 320;
         header = Header(selected.Length, compact);
         var safetyMargin = Omission(selected.Length).Length;
         var remaining = maximum - header.Length - safetyMargin;
         if (remaining < 1)
-            throw new PorterException($"--max-chars {maximum} quá thấp cho phần tiêu đề và hướng dẫn Markdown.");
+            throw new PorterException(CodexText.Format("Markdown_MaxCharsTooLowHeader", maximum));
 
         var output = new List<MarkdownOutputTurn>();
         var firstBudget = selected.Length == 1 ? remaining :
@@ -76,7 +78,7 @@ internal sealed record MarkdownDocument(string Header, IReadOnlyList<MarkdownOut
         if (output.Count == 0 && Pick(selected[^1], remaining) is { } latest)
             output.Add(latest);
         if (output.Count == 0)
-            throw new PorterException($"--max-chars {maximum} quá thấp để giữ một lượt Markdown.");
+            throw new PorterException(CodexText.Format("Markdown_MaxCharsTooLowTurn", maximum));
 
         var omitted = selected.Length - output.Count;
         header = Header(output.Count, compact);
@@ -125,16 +127,16 @@ internal sealed record MarkdownDocument(string Header, IReadOnlyList<MarkdownOut
         if (turn.Characters <= budget)
             return new MarkdownOutputTurn(turn);
 
-        var role = turn.UserPreview is null ? "Trợ lý" : "Người dùng";
-        var heading = $"### [{turn.Number}] {role} (rút gọn)\n\n";
+        var role = turn.UserPreview is null ? CodexText.Get("Markdown_RoleAssistant") : CodexText.Get("Markdown_RoleUser");
+        var heading = CodexText.Format("Markdown_ShortenedHeading", turn.Number, role);
         var available = budget - heading.Length - 2;
         if (available < 1)
             return null;
-        var preview = MarkdownText.EscapeInline(turn.UserPreview ?? turn.AssistantPreview ?? "Lượt công cụ");
+        var preview = MarkdownText.EscapeInline(turn.UserPreview ?? turn.AssistantPreview ?? CodexText.Get("Markdown_ToolTurn"));
         return new MarkdownOutputTurn(turn, heading + MarkdownText.Clip(preview, available) + "\n\n");
     }
 
-    private static string Omission(int count) => $"> Đã lược {count} lượt giữa để vừa giới hạn ký tự.\n\n";
+    private static string Omission(int count) => CodexText.Format("Markdown_OmissionNotice", count);
 
     private static string BuildHeader(string agent, string title, string project, string model, MarkdownWriter writer,
         int count, string summary, bool includeSummary, bool compact)
@@ -144,27 +146,27 @@ internal sealed record MarkdownDocument(string Header, IReadOnlyList<MarkdownOut
         var work = MarkdownText.InlineCode(compact ? MarkdownText.Preview(project, 48) : project);
         var range = $"{MarkdownWriter.Date(writer.FirstTimestamp)} → {MarkdownWriter.Date(writer.LastTimestamp)}";
         var modelText = MarkdownText.EscapeInline(compact ? MarkdownText.Preview(model, 24) : model);
-        var source = $"> Nguồn: {agent} · máy {host} · project {work} · {range} · model {modelText} · {count} lượt\n";
+        var source = CodexText.Format("Markdown_SourceFull", agent, host, work, range, modelText, count);
         if (compact)
-            source = $"> Nguồn: {agent} · {work} · {count} lượt\n";
+            source = CodexText.Format("Markdown_SourceCompact", agent, work, count);
 
         var note = compact
-            ? "> Xuất bởi Session Porter. **Có thể chứa secret.**\n"
-            : "> Xuất bởi Session Porter. **Có thể chứa secret đã dán trong chat — kiểm tra trước khi chia sẻ.**\n";
+            ? CodexText.Get("Markdown_NoteCompact")
+            : CodexText.Get("Markdown_NoteFull");
         var instructions = compact
-            ? "Đọc hội thoại trước để tiếp tục công việc còn dở. Đường dẫn có thể thuộc máy khác."
-            : $"Đây là bản ghi hội thoại trước đó giữa người dùng và {agent}. Đọc để nắm bối cảnh, quyết định đã chốt và việc còn dở. Hãy tiếp tục phần việc còn dở và giữ nguyên các quyết định đã chốt. File và đường dẫn trong bản ghi có thể thuộc máy khác.";
-        var synopsis = compact ? includeSummary ? "## Tóm tắt nhanh\n\nTóm tắt được lược để vừa giới hạn ký tự.\n\n" : "" : summary;
-        return $"# {name}\n\n{source}{note}\n## Hướng dẫn cho agent nhận ngữ cảnh\n\n{instructions}\n\n{synopsis}## Hội thoại\n\n";
+            ? CodexText.Get("Markdown_InstructionsCompact")
+            : CodexText.Format("Markdown_InstructionsFull", agent);
+        var synopsis = compact ? includeSummary ? CodexText.Get("Markdown_SummaryOmitted") : "" : summary;
+        return CodexText.Format("Markdown_HeaderLayout", name, source, note, instructions, synopsis);
     }
 
     private static string BuildSummary(IReadOnlyList<MarkdownTurn> selected, int count, CancellationToken ct)
     {
-        var text = new StringBuilder("## Tóm tắt nhanh\n\n");
+        var text = new StringBuilder(CodexText.Get("Markdown_SummaryHeading"));
         foreach (var turn in selected.Skip(Math.Max(0, selected.Count - count)))
         {
             ct.ThrowIfCancellationRequested();
-            text.Append("- Lượt ").Append(turn.Number).Append(": ");
+            text.Append(CodexText.Format("Markdown_SummaryTurnPrefix", turn.Number));
             if (turn.UserPreview is not null)
                 text.Append(MarkdownText.EscapeInline(turn.UserPreview));
             if (turn.AssistantPreview is not null)
@@ -174,14 +176,14 @@ internal sealed record MarkdownDocument(string Header, IReadOnlyList<MarkdownOut
                 text.Append(MarkdownText.EscapeInline(turn.AssistantPreview));
             }
             if (turn.UserPreview is null && turn.AssistantPreview is null)
-                text.Append("Lượt công cụ");
+                text.Append(CodexText.Get("Markdown_ToolTurn"));
             text.Append('\n');
         }
 
         var files = selected.SelectMany(t => t.ChangedFiles).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
         if (files.Count > 0)
         {
-            text.Append("\nFile đã sửa hoặc tạo (suy ra từ lời gọi công cụ)\n\n");
+            text.Append(CodexText.Get("Markdown_SummaryChangedFiles"));
             foreach (var file in files)
                 text.Append("- ").Append(MarkdownText.InlineCode(file)).Append('\n');
         }

@@ -70,13 +70,13 @@ internal sealed class CodexPaths
     {
         var fullPath = Path.GetFullPath(OrdinaryPath(path));
         if (Under(fullPath, Home) || IsProtected(fullPath) || HasReparsePoint(fullPath))
-            throw new PorterException("Chọn đường dẫn xuất hoặc backup nằm ngoài thư mục dữ liệu agent và đường dẫn chuyển hướng.");
+            throw new PorterException(CodexText.Get("Codex_PathOutsideAgentData"));
     }
 
     internal void EnsureSafeTarget(string path)
     {
         if (!Under(Path.GetFullPath(path), Home) || IsOtherAgentData(path) || HasReparsePoint(path))
-            throw new PorterException("Đường dẫn import Codex nằm ngoài home đã chọn hoặc đi qua một liên kết thư mục.");
+            throw new PorterException(CodexText.Get("Codex_ImportPathOutsideHome"));
     }
 
     internal static bool HasReparsePoint(string path)

@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+    <data name="Codex_AppRunning" xml:space="preserve"><value>Codex is running ({0}). Close Codex and try again.</value></data>
+  <data name="Codex_CacheNote" xml:space="preserve"><value>Refresh the history cache of this thread only (turns, items, projection, realtime).</value></data>
+  <data name="Codex_ChildHasOtherParent" xml:space="preserve"><value>The Codex child thread already belongs to a different parent thread on this machine.</value></data>
+  <data name="Codex_ChildMetadataInvalid" xml:space="preserve"><value>The source metadata of the Codex child thread is invalid.</value></data>
+  <data name="Codex_CopyUuidExists" xml:space="preserve"><value>The copy UUID of thread {0} already exists with different content. That copy will not be overwritten.</value></data>
+  <data name="Codex_DataChangedSinceDryRun" xml:space="preserve"><value>The package or the Codex data changed since the dry-run. Plan the import again.</value></data>
+  <data name="Codex_DataOrPathFailed" xml:space="preserve"><value>Could not process the Codex data or path. Check the files and permissions, then try again.</value></data>
+  <data name="Codex_DesktopOptionClaudeOnly" xml:space="preserve"><value>The option to create Desktop entries only applies to Claude.</value></data>
+  <data name="Codex_EdgeEndpointMissing" xml:space="preserve"><value>Could not save the Codex relation because the parent or child thread is missing in SQLite.</value></data>
+  <data name="Codex_EntryTooLarge" xml:space="preserve"><value>A Codex file exceeded the 512 MiB per-entry limit while reading or decompressing.</value></data>
+  <data name="Codex_HomePathUnreadable" xml:space="preserve"><value>Could not read the Codex home or backup path.</value></data>
+  <data name="Codex_ImportLockFailed" xml:space="preserve"><value>Another import is using this Codex folder, or the sandbox could not be locked.</value></data>
+  <data name="Codex_ImportPathOutsideHome" xml:space="preserve"><value>The Codex import path is outside the selected home or goes through a folder link.</value></data>
+  <data name="Codex_ImportStoppedNotRolledBack" xml:space="preserve"><value>The Codex import stopped and could not roll back every file. Use the backup at {0}.</value></data>
+  <data name="Codex_ImportStoppedRolledBack" xml:space="preserve"><value>The Codex import stopped while writing. The rollouts that were just written have been rolled back. Backup: {0}</value></data>
+  <data name="Codex_LocalTargetName" xml:space="preserve"><value>Codex on this machine</value></data>
+  <data name="Codex_LocalTargetOnly" xml:space="preserve"><value>Codex only supports a local target and valid conflict-handling modes.</value></data>
+  <data name="Codex_LocalThreadRolloutProblem" xml:space="preserve"><value>Local Codex thread {0} has no rollout or more than one rollout. It cannot be merged safely.</value></data>
+  <data name="Codex_MappingMustCoverProject" xml:space="preserve"><value>A mapping that covers the project path in the Codex package is required.</value></data>
+  <data name="Codex_MergeTooLarge" xml:space="preserve"><value>The Codex merge data exceeds 1 GiB in one pass. Export and import in smaller groups of threads.</value></data>
+  <data name="Codex_NeedAbsoluteMapping" xml:space="preserve"><value>Provide an absolute path mapping for the Codex project.</value></data>
+  <data name="Codex_NoteKeepLocalTree" xml:space="preserve"><value>Keeping the local Codex thread tree because the data has diverged.</value></data>
+  <data name="Codex_NoteTreeCopy" xml:space="preserve"><value>Copy of the Codex thread tree ({0}).</value></data>
+  <data name="Codex_PackageHashMismatch" xml:space="preserve"><value>The Codex package that was just created has data that does not match its SHA-256.</value></data>
+  <data name="Codex_ParentNotFound" xml:space="preserve"><value>No valid parent thread was found for the selected Codex project.</value></data>
+  <data name="Codex_PathOutsideAgentData" xml:space="preserve"><value>Choose an export or backup path outside the agent data folders and redirected paths.</value></data>
+  <data name="Codex_PickParentThread" xml:space="preserve"><value>Pick a parent thread that belongs to the Codex project. Child threads are exported together with their parent.</value></data>
+  <data name="Codex_PkgDuplicateNames" xml:space="preserve"><value>The Codex package contains duplicate file names.</value></data>
+  <data name="Codex_PkgDuplicateThreadId" xml:space="preserve"><value>The Codex package contains a duplicate thread ID {0}.</value></data>
+  <data name="Codex_PkgExtraFiles" xml:space="preserve"><value>The Codex package has files that are not in the manifest.</value></data>
+  <data name="Codex_PkgFileMissing" xml:space="preserve"><value>The Codex package has a missing file or a wrong path for thread {0}.</value></data>
+  <data name="Codex_PkgHashMismatch" xml:space="preserve"><value>SHA-256 mismatch for {0} in the Codex package.</value></data>
+  <data name="Codex_PkgManifestBad" xml:space="preserve"><value>The Codex manifest is missing data or uses an unsupported format.</value></data>
+  <data name="Codex_PkgMetadataInvalid" xml:space="preserve"><value>The Codex metadata of thread {0} is invalid.</value></data>
+  <data name="Codex_PkgMissingFile" xml:space="preserve"><value>The Codex package is missing the file {0}.</value></data>
+  <data name="Codex_PkgNotCodex" xml:space="preserve"><value>This package is not a Codex package.</value></data>
+  <data name="Codex_PkgRelationsBad" xml:space="preserve"><value>Parent–child relations in the Codex package are incomplete or contain a loop ({0}).</value></data>
+  <data name="Codex_PkgRolloutMetadataMismatch" xml:space="preserve"><value>Codex rollout {0} and its metadata do not match.</value></data>
+  <data name="Codex_PkgThreadInvalid" xml:space="preserve"><value>The Codex manifest contains an invalid thread description.</value></data>
+  <data name="Codex_PlanBlockingErrors" xml:space="preserve"><value>The Codex import plan still has blocking errors: {0}</value></data>
+  <data name="Codex_PlanNoLongerValid" xml:space="preserve"><value>The Codex import plan is no longer valid. Run the dry-run again.</value></data>
+  <data name="Codex_ProjectNotAbsolute" xml:space="preserve"><value>The Codex project must be an absolute path.</value></data>
+  <data name="Codex_RolloutChangedAfterWrite" xml:space="preserve"><value>The rollout changed after Porter wrote it.</value></data>
+  <data name="Codex_RolloutChangedBeforeMetadata" xml:space="preserve"><value>Codex rollout {0} changed before its metadata was saved.</value></data>
+  <data name="Codex_RolloutChangedDuringPlan" xml:space="preserve"><value>Codex rollout {0} changed while planning. Try again.</value></data>
+  <data name="Codex_RolloutChangedSincePlan" xml:space="preserve"><value>Codex rollout {0} changed since the plan was made.</value></data>
+  <data name="Codex_RolloutCompressFailed" xml:space="preserve"><value>Could not compress the Codex rollout.</value></data>
+  <data name="Codex_RolloutDecompressFailed" xml:space="preserve"><value>Could not decompress the Codex rollout.</value></data>
+  <data name="Codex_RolloutJustAppeared" xml:space="preserve"><value>Another rollout just appeared for Codex thread {0}.</value></data>
+  <data name="Codex_RolloutJustChanged" xml:space="preserve"><value>Codex rollout {0} just changed; stopping to keep the local data.</value></data>
+  <data name="Codex_RolloutMissingOrDuplicate" xml:space="preserve"><value>A selected thread has no rollout or has more than one rollout file. Check the data before exporting.</value></data>
+  <data name="Codex_RolloutNameInvalid" xml:space="preserve"><value>Invalid Codex rollout name for thread {0}.</value></data>
+  <data name="Codex_RolloutPartialTail" xml:space="preserve"><value>Rollout {0} has an unterminated last line. The package keeps the source file&apos;s bytes unchanged.</value></data>
+  <data name="Codex_RolloutSessionMetaBad" xml:space="preserve"><value>Codex rollout {0} has no valid session_meta or its ID does not match.</value></data>
+  <data name="Codex_RolloutSessionMetaUnreadable" xml:space="preserve"><value>Could not read the session_meta of Codex rollout {0}.</value></data>
+  <data name="Codex_ScanMultipleParents" xml:space="preserve"><value>The Codex data has several parent threads for the same child thread.</value></data>
+  <data name="Codex_ScanRelationLoop" xml:space="preserve"><value>The Codex data has a loop in its parent–child relations.</value></data>
+  <data name="Codex_SkipProcessCheckRealSandbox" xml:space="preserve"><value>The running-process check can only be skipped for a real sandbox under the TEMP folder.</value></data>
+  <data name="Codex_SkipProcessCheckSandboxOnly" xml:space="preserve"><value>The running-process check can only be skipped in a Codex sandbox under TEMP.</value></data>
+  <data name="Codex_SnapshotOutsideTemp" xml:space="preserve"><value>The Codex SQLite snapshot folder is outside the safe temporary area.</value></data>
+  <data name="Codex_SourcePartialTail" xml:space="preserve"><value>Source rollout {0} has an unterminated last line. Close Codex or wait until it finishes writing, then export again.</value></data>
+  <data name="Codex_SqliteChangedBeforeBackup" xml:space="preserve"><value>The Codex SQLite data changed before the backup. Plan the import again.</value></data>
+  <data name="Codex_SqliteChangedDuringBackup" xml:space="preserve"><value>The Codex SQLite data changed during the backup. Plan the import again.</value></data>
+  <data name="Codex_SqliteChangedDuringPlan" xml:space="preserve"><value>The Codex SQLite data changed while planning. Try again.</value></data>
+  <data name="Codex_SqliteChangedWhileReading" xml:space="preserve"><value>The Codex SQLite file ({0}) changed while reading. Try again.</value></data>
+  <data name="Codex_SqliteThreadIdBad" xml:space="preserve"><value>The Codex SQLite data has a thread with a missing or duplicate ID.</value></data>
+  <data name="Codex_SqliteUnreadable" xml:space="preserve"><value>Could not read the Codex SQLite file ({0}).</value></data>
+  <data name="Codex_Step_Backup" xml:space="preserve"><value>Back up Codex data</value></data>
+  <data name="Codex_Step_Compare" xml:space="preserve"><value>Compare rollouts and parent–child relations</value></data>
+  <data name="Codex_Step_PackRollouts" xml:space="preserve"><value>Package Codex rollouts</value></data>
+  <data name="Codex_Step_PackageVerified" xml:space="preserve"><value>Codex package verified</value></data>
+  <data name="Codex_Step_Planned" xml:space="preserve"><value>Codex import planned</value></data>
+  <data name="Codex_Step_ReadPackage" xml:space="preserve"><value>Read the package and Codex data</value></data>
+  <data name="Codex_Step_Verified" xml:space="preserve"><value>Codex data verified after import</value></data>
+  <data name="Codex_Step_Verify" xml:space="preserve"><value>Verify Codex data after import</value></data>
+  <data name="Codex_Step_Write" xml:space="preserve"><value>Write Codex rollouts and metadata</value></data>
+  <data name="Codex_TableSchemaUnsupported" xml:space="preserve"><value>The structure of the Codex table {0} is not supported.</value></data>
+  <data name="Codex_ThreadBadJsonNoCopy" xml:space="preserve"><value>Thread {0} has a malformed JSON line. Its ID cannot be fully rewritten when copying a conflict.</value></data>
+  <data name="Codex_ThreadMalformedLines" xml:space="preserve"><value>Thread {0} has {1} malformed JSON lines that were kept byte-for-byte.</value></data>
+  <data name="Codex_ThreadUnmappedPaths" xml:space="preserve"><value>Thread {0} has {1} workspace paths outside the mappings.</value></data>
+  <data name="Codex_ThreadWrittenAsRollout" xml:space="preserve"><value>Thread {0} is written as a rollout. Codex will index it because the parent thread&apos;s metadata is not there yet.</value></data>
+  <data name="Codex_Unknown" xml:space="preserve"><value>unknown</value></data>
+  <data name="Codex_UnverifiedVersions" xml:space="preserve"><value>Unverified Codex versions: {0}</value></data>
+  <data name="Codex_UnverifiedVersionsHint" xml:space="preserve"><value>. Only apply this after checking, and with the option to allow untested versions enabled.</value></data>
+  <data name="Codex_VersionUnverifiedNote" xml:space="preserve"><value>Some Codex versions are unverified. Check the warnings before applying the import.</value></data>
+  <data name="Codex_Version_CliUnknown" xml:space="preserve"><value>unknown cli_version</value></data>
+  <data name="Codex_Version_SourceHistory" xml:space="preserve"><value>source history SQLite {0}</value></data>
+  <data name="Codex_Version_SourceState" xml:space="preserve"><value>source state SQLite {0}</value></data>
+  <data name="Codex_Version_TargetHistory" xml:space="preserve"><value>target history SQLite {0}</value></data>
+  <data name="Codex_Version_TargetState" xml:space="preserve"><value>target state SQLite {0}</value></data>
+  <data name="Codex_WrittenRolloutMismatch" xml:space="preserve"><value>The written Codex rollout does not match the approved content. Check the backup.</value></data>
+  <data name="Markdown_Attachment" xml:space="preserve"><value>attachment</value></data>
+  <data name="Markdown_ClaudeCwdMismatch" xml:space="preserve"><value>The Claude transcript has no cwd or relocatedCwd that matches the selected project.</value></data>
+  <data name="Markdown_ClaudeDuplicateTranscript" xml:space="preserve"><value>Several Claude transcripts share the same ID. Choose the correct original project path.</value></data>
+  <data name="Markdown_ClaudeRecordNoContent" xml:space="preserve"><value>The {0} record has no message.content as a string or an array.</value></data>
+  <data name="Markdown_ClaudeSessionIdInvalid" xml:space="preserve"><value>The Claude session ID is invalid.</value></data>
+  <data name="Markdown_ClaudeTranscriptLink" xml:space="preserve"><value>The Claude transcript goes through a file or folder link.</value></data>
+  <data name="Markdown_ClaudeTranscriptNotFound" xml:space="preserve"><value>No transcript was found for Claude session {0}.</value></data>
+  <data name="Markdown_CodexNeedThreadAndProject" xml:space="preserve"><value>A valid Codex thread ID and an absolute project path are required.</value></data>
+  <data name="Markdown_CodexPathUnreadable" xml:space="preserve"><value>Could not read the Codex data path.</value></data>
+  <data name="Markdown_CodexPickParentForSubagents" xml:space="preserve"><value>Pick the parent thread and enable the option to include subagents in the Markdown.</value></data>
+  <data name="Markdown_CodexRolloutProblem" xml:space="preserve"><value>The Codex thread has no rollout or has several rollouts with the same ID.</value></data>
+  <data name="Markdown_CodexThreadNotFound" xml:space="preserve"><value>No Codex thread was found in the selected project.</value></data>
+  <data name="Markdown_Conversation" xml:space="preserve"><value>Conversation</value></data>
+  <data name="Markdown_ExportFailed" xml:space="preserve"><value>Could not export the Markdown conversation. Check the transcript, the destination folder, or whether the file already exists.</value></data>
+  <data name="Markdown_FileExists" xml:space="preserve"><value>The Markdown file already exists. Choose a different name.</value></data>
+  <data name="Markdown_HeaderLayout" xml:space="preserve"><value># {0}
+
+{1}{2}
+## Instructions for the agent receiving this context
+
+{3}
+
+{4}## Conversation
+
+</value></data>
+  <data name="Markdown_ImagePlaceholder" xml:space="preserve"><value>[image: {0}]</value></data>
+  <data name="Markdown_InstructionsCompact" xml:space="preserve"><value>Read the earlier conversation to continue the unfinished work. Paths may belong to another machine.</value></data>
+  <data name="Markdown_InstructionsFull" xml:space="preserve"><value>This is a transcript of an earlier conversation between the user and {0}. Read it to understand the context, the decisions already made and the unfinished work. Continue the unfinished work and keep the decisions already made. Files and paths in the transcript may belong to another machine.</value></data>
+  <data name="Markdown_JsonLineError" xml:space="preserve"><value>{0}, line {1}: {2}</value></data>
+  <data name="Markdown_LimitsPositive" xml:space="preserve"><value>The character limit and the number of turns must be greater than 0.</value></data>
+  <data name="Markdown_MaxCharsTooLowHeader" xml:space="preserve"><value>--max-chars {0} is too low for the Markdown title and instructions.</value></data>
+  <data name="Markdown_MaxCharsTooLowTurn" xml:space="preserve"><value>--max-chars {0} is too low to keep a single Markdown turn.</value></data>
+  <data name="Markdown_NameTrailingDot" xml:space="preserve"><value>The destination file or folder name must not end with a space or a dot.</value></data>
+  <data name="Markdown_NeedProjectAndSession" xml:space="preserve"><value>An absolute project path and a session ID are required.</value></data>
+  <data name="Markdown_NoRecognizedTurns" xml:space="preserve"><value>The transcript contains no recognizable conversation turns.</value></data>
+  <data name="Markdown_NoTranscript" xml:space="preserve"><value>The selected session has no transcript to export.</value></data>
+  <data name="Markdown_NoTurnsInRange" xml:space="preserve"><value>There are no conversation turns in the selected range.</value></data>
+  <data name="Markdown_NoteCompact" xml:space="preserve"><value>&gt; Exported by Session Porter. **May contain secrets.**
+</value></data>
+  <data name="Markdown_NoteFull" xml:space="preserve"><value>&gt; Exported by Session Porter. **May contain secrets pasted into the chat — check before sharing.**
+</value></data>
+  <data name="Markdown_OmissionNotice" xml:space="preserve"><value>&gt; Omitted {0} turns in the middle to fit the character limit.
+
+</value></data>
+  <data name="Markdown_OutputMustBeMd" xml:space="preserve"><value>Choose an output file with the .md extension.</value></data>
+  <data name="Markdown_OutputPathLink" xml:space="preserve"><value>The Markdown export path must not go through a file or folder link.</value></data>
+  <data name="Markdown_OutsideAgentData" xml:space="preserve"><value>Export the Markdown outside the Claude and Codex data folders.</value></data>
+  <data name="Markdown_RoleAssistant" xml:space="preserve"><value>Assistant</value></data>
+  <data name="Markdown_RoleUser" xml:space="preserve"><value>User</value></data>
+  <data name="Markdown_ShortenedHeading" xml:space="preserve"><value>### [{0}] {1} (shortened)
+
+</value></data>
+  <data name="Markdown_SourceCompact" xml:space="preserve"><value>&gt; Source: {0} · {1} · {2} turns
+</value></data>
+  <data name="Markdown_SourceFull" xml:space="preserve"><value>&gt; Source: {0} · machine {1} · project {2} · {3} · model {4} · {5} turns
+</value></data>
+  <data name="Markdown_Step_Exported" xml:space="preserve"><value>Markdown exported</value></data>
+  <data name="Markdown_Step_Find" xml:space="preserve"><value>Find the conversation</value></data>
+  <data name="Markdown_Step_Read" xml:space="preserve"><value>Read the conversation</value></data>
+  <data name="Markdown_SummaryChangedFiles" xml:space="preserve"><value>
+Files edited or created (inferred from tool calls)
+
+</value></data>
+  <data name="Markdown_SummaryHeading" xml:space="preserve"><value>## Quick summary
+
+</value></data>
+  <data name="Markdown_SummaryOmitted" xml:space="preserve"><value>## Quick summary
+
+The summary was omitted to fit the character limit.
+
+</value></data>
+  <data name="Markdown_SummaryTurnPrefix" xml:space="preserve"><value>- Turn {0}: </value></data>
+  <data name="Markdown_TempFileExists" xml:space="preserve"><value>The temporary Markdown file already exists. Choose a different export name.</value></data>
+  <data name="Markdown_TooLarge" xml:space="preserve"><value>The Markdown is too large. Reduce the number of turns or the character limit.</value></data>
+  <data name="Markdown_ToolCallPrefix" xml:space="preserve"><value>- Tool: </value></data>
+  <data name="Markdown_ToolResultOpen" xml:space="preserve"><value>&lt;details&gt;&lt;summary&gt;Tool result</value></data>
+  <data name="Markdown_ToolTurn" xml:space="preserve"><value>Tool turn</value></data>
+  <data name="Markdown_Unknown" xml:space="preserve"><value>unknown</value></data>
+  <data name="Markdown_WarnMalformed" xml:space="preserve"><value>Skipped {0} malformed JSON lines.</value></data>
+  <data name="Markdown_WarnOmitted" xml:space="preserve"><value>Omitted {0} turns because of the character limit.</value></data>
+  <data name="Markdown_WarnPartialTails" xml:space="preserve"><value>Skipped {0} unterminated last lines.</value></data>
+  <data name="Markdown_WarnRedacted" xml:space="preserve"><value>Masked key/token patterns, values after common labels and home paths. Pattern-based rules can miss sensitive data.</value></data>
+  <data name="Markdown_WarnShortened" xml:space="preserve"><value>Some content was shortened to fit the character limit.</value></data>
+</root>

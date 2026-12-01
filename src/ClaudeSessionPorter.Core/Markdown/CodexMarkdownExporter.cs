@@ -16,7 +16,7 @@ public sealed class CodexMarkdownExporter : IConversationMarkdownExporter
         }
         catch (Exception ex) when (ex is ArgumentException or IOException or UnauthorizedAccessException or NotSupportedException)
         {
-            throw new PorterException("Không đọc được đường dẫn dữ liệu Codex.", ex);
+            throw new PorterException(CodexText.Get("Markdown_CodexPathUnreadable"), ex);
         }
     }
 
@@ -31,19 +31,19 @@ public sealed class CodexMarkdownExporter : IConversationMarkdownExporter
     {
         if (!Guid.TryParseExact(request.SessionId, "D", out var id) || !CodexPaths.IsAbsolute(request.ProjectPath))
         {
-            throw new PorterException("Cần ID thread Codex hợp lệ và đường dẫn project tuyệt đối.");
+            throw new PorterException(CodexText.Get("Markdown_CodexNeedThreadAndProject"));
         }
 
         var inventory = await CodexScanner.ReadAsync(_paths, includeVersions: false, ct).ConfigureAwait(false);
         if (!inventory.Threads.TryGetValue(id.ToString(), out var selected) ||
             !CodexPaths.Same(selected.Cwd, request.ProjectPath))
         {
-            throw new PorterException("Không tìm thấy thread Codex trong project đã chọn.");
+            throw new PorterException(CodexText.Get("Markdown_CodexThreadNotFound"));
         }
 
         if (inventory.Parents.ContainsKey(selected.Id))
         {
-            throw new PorterException("Hãy chọn thread cha và bật tùy chọn đưa subagent vào Markdown.");
+            throw new PorterException(CodexText.Get("Markdown_CodexPickParentForSubagents"));
         }
 
         var transcripts = new List<MarkdownTranscript> { await GetTranscriptAsync(selected, null, ct).ConfigureAwait(false) };
@@ -70,7 +70,7 @@ public sealed class CodexMarkdownExporter : IConversationMarkdownExporter
     {
         if (thread.Ambiguous || thread.RolloutPath is not { } path)
         {
-            throw new PorterException("Thread Codex thiếu rollout hoặc có nhiều rollout cùng ID.");
+            throw new PorterException(CodexText.Get("Markdown_CodexRolloutProblem"));
         }
 
         await CodexRolloutCodec.ReadMetadataAsync(path, thread.Id, ct).ConfigureAwait(false);

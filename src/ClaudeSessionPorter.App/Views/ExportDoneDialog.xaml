@@ -1,24 +1,25 @@
 <Window x:Class="ClaudeSessionPorter.App.Views.ExportDoneDialog"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:svc="clr-namespace:ClaudeSessionPorter.App.Services"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:vm="clr-namespace:ClaudeSessionPorter.App.ViewModels"
         mc:Ignorable="d" d:DataContext="{d:DesignInstance vm:ExportDoneViewModel}"
-        Title="Đã tạo package" Width="{StaticResource DialogWidth}" SizeToContent="Height"
+        Title="{svc:Loc ExportDone_Title}" Width="{StaticResource DialogWidth}" SizeToContent="Height"
         ResizeMode="NoResize" WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
         Style="{StaticResource AppWindow}">
   <DockPanel>
     <Border DockPanel.Dock="Bottom" Style="{StaticResource FooterBand}">
       <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-        <Button Style="{StaticResource FlatButton}" Content="Mở thư mục" Command="{Binding OpenFolderCommand}" Margin="{StaticResource InlineGap}"/>
-        <Button Style="{StaticResource AccentButton}" Content="Xong" Command="{Binding CloseCommand}" IsDefault="True"/>
+        <Button Style="{StaticResource FlatButton}" Content="{svc:Loc Common_OpenFolder}" Command="{Binding OpenFolderCommand}" Margin="{StaticResource InlineGap}"/>
+        <Button Style="{StaticResource AccentButton}" Content="{svc:Loc Common_Done}" Command="{Binding CloseCommand}" IsDefault="True"/>
       </StackPanel>
     </Border>
     <StackPanel>
       <StackPanel Orientation="Horizontal" Margin="{StaticResource DialogHeaderPadding}">
         <Path Style="{StaticResource Icon}" Data="{StaticResource IconCheckCircle}" Stroke="{StaticResource SuccessBrush}" Margin="{StaticResource IconGap}"/>
-        <TextBlock Style="{StaticResource Text.EmptyTitle}" Text="Đã tạo package"/>
+        <TextBlock Style="{StaticResource Text.EmptyTitle}" Text="{svc:Loc ExportDone_Title}"/>
       </StackPanel>
       <StackPanel Margin="{StaticResource DialogBodyPadding}">
         <TextBox Style="{StaticResource MonoTextBox}" IsReadOnly="True" Text="{Binding PackagePath, Mode=OneWay}" Margin="{StaticResource FieldGap}"/>
@@ -32,12 +33,12 @@
             <RowDefinition/>
             <RowDefinition/>
           </Grid.RowDefinitions>
-          <TextBlock Style="{StaticResource Text.Secondary}" Text="Nội dung"/>
+          <TextBlock Style="{StaticResource Text.Secondary}" Text="{svc:Loc ExportDone_Content}"/>
           <TextBlock Grid.Column="1" Style="{StaticResource Text.Body}" Text="{Binding ContentText}"/>
-          <TextBlock Grid.Row="1" Style="{StaticResource Text.Secondary}" Text="Dung lượng" Margin="{StaticResource SmallTopGap}"/>
+          <TextBlock Grid.Row="1" Style="{StaticResource Text.Secondary}" Text="{svc:Loc ExportDone_Size}" Margin="{StaticResource SmallTopGap}"/>
           <TextBlock Grid.Row="1" Grid.Column="1" Style="{StaticResource Text.Body}" Text="{Binding SizeText}" Margin="{StaticResource SmallTopGap}"/>
-          <TextBlock Grid.Row="2" Style="{StaticResource Text.Secondary}" Text="Kiểm tra" Margin="{StaticResource SmallTopGap}"/>
-          <ContentControl Grid.Row="2" Grid.Column="1" Style="{StaticResource Pill}" Tag="added" Content="sha256 khớp nguồn" Margin="{StaticResource SmallTopGap}"/>
+          <TextBlock Grid.Row="2" Style="{StaticResource Text.Secondary}" Text="{svc:Loc ExportDone_Verify}" Margin="{StaticResource SmallTopGap}"/>
+          <ContentControl Grid.Row="2" Grid.Column="1" Style="{StaticResource Pill}" Tag="added" Content="{svc:Loc ExportDone_Sha}" Margin="{StaticResource SmallTopGap}"/>
         </Grid>
         <ContentControl Style="{StaticResource Alert}" Tag="warn" Margin="{StaticResource TopGap}"
                         Visibility="{Binding HasWarnings, Converter={StaticResource BoolToVisibility}}">
@@ -53,7 +54,7 @@
           </DockPanel>
         </ContentControl>
         <TextBlock Style="{StaticResource Text.Hint}" TextWrapping="Wrap" Margin="{StaticResource TopGap}"
-                   Text="Mang file sang máy kia (USB, OneDrive…) rồi mở Session Porter → Import."/>
+                   Text="{svc:Loc ExportDone_Hint}"/>
       </StackPanel>
     </StackPanel>
   </DockPanel>

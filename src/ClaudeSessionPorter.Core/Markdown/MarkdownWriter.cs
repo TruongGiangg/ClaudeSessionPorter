@@ -2,6 +2,8 @@
 using System.Globalization;
 using System.Text;
 
+using ClaudeSessionPorter.Core.Codex;
+
 namespace ClaudeSessionPorter.Core.Markdown;
 
 internal sealed record MarkdownTurn(int Number, long Offset, int Bytes, int Characters,
@@ -49,7 +51,7 @@ internal sealed class MarkdownWriter(Stream spool, MarkdownOptions options)
 
             if (entry.Role == ConversationRole.User)
             {
-                turn.WriteHeading("Người dùng", entry.Timestamp);
+                turn.WriteHeading(CodexText.Get("Markdown_RoleUser"), entry.Timestamp);
                 turn.UserPreview = MarkdownText.Preview(text, 170);
                 MarkdownText.AppendBody(turn.Body, text);
                 continue;
@@ -57,7 +59,7 @@ internal sealed class MarkdownWriter(Stream spool, MarkdownOptions options)
 
             if (!turn.HasAssistant)
             {
-                turn.WriteHeading("Trợ lý", entry.Timestamp);
+                turn.WriteHeading(CodexText.Get("Markdown_RoleAssistant"), entry.Timestamp);
                 turn.HasAssistant = true;
             }
 
@@ -68,9 +70,9 @@ internal sealed class MarkdownWriter(Stream spool, MarkdownOptions options)
             }
             else if (entry.Role == ConversationRole.ToolCall)
             {
-                var name = Safe(entry.ToolName ?? "không rõ");
+                var name = Safe(entry.ToolName ?? CodexText.Get("Markdown_Unknown"));
                 var detail = MarkdownText.Preview(Safe(entry.ToolDetail ?? ""), 200);
-                turn.Body.Append("- Công cụ: ").Append(MarkdownText.EscapeInline(name));
+                turn.Body.Append(CodexText.Get("Markdown_ToolCallPrefix")).Append(MarkdownText.EscapeInline(name));
                 if (detail.Length > 0)
                     turn.Body.Append(' ').Append(MarkdownText.InlineCode(detail));
                 turn.Body.Append("\n\n");
@@ -80,7 +82,7 @@ internal sealed class MarkdownWriter(Stream spool, MarkdownOptions options)
             else
             {
                 var name = MarkdownText.HtmlInline(Safe(entry.ToolName ?? ""));
-                turn.Body.Append("<details><summary>Kết quả công cụ");
+                turn.Body.Append(CodexText.Get("Markdown_ToolResultOpen"));
                 if (name.Length > 0)
                     turn.Body.Append(": ").Append(name);
                 turn.Body.Append("</summary>\n\n");
@@ -105,7 +107,7 @@ internal sealed class MarkdownWriter(Stream spool, MarkdownOptions options)
     internal string Safe(string value) => options.Redact ? MarkdownText.Redact(value) : value;
 
     internal static string Date(DateTimeOffset? value) =>
-        value?.ToLocalTime().ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture) ?? "không rõ";
+        value?.ToLocalTime().ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture) ?? CodexText.Get("Markdown_Unknown");
 
     private sealed class Turn(int number, string? subagent)
     {

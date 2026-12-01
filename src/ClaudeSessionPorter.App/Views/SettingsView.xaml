@@ -1,6 +1,7 @@
 <UserControl x:Class="ClaudeSessionPorter.App.Views.SettingsView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:svc="clr-namespace:ClaudeSessionPorter.App.Services"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:vm="clr-namespace:ClaudeSessionPorter.App.ViewModels"
@@ -9,8 +10,8 @@
     <Border DockPanel.Dock="Bottom" Style="{StaticResource FooterBand}">
       <DockPanel>
         <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
-          <Button Style="{StaticResource FlatButton}" Content="Khôi phục mặc định" Command="{Binding ResetCommand}" Margin="{StaticResource InlineGap}"/>
-          <Button Style="{StaticResource AccentButton}" Content="Lưu" Command="{Binding SaveCommand}"/>
+          <Button Style="{StaticResource FlatButton}" Content="{svc:Loc Settings_Reset}" Command="{Binding ResetCommand}" Margin="{StaticResource InlineGap}"/>
+          <Button Style="{StaticResource AccentButton}" Content="{svc:Loc Common_Save}" Command="{Binding SaveCommand}"/>
         </StackPanel>
         <TextBlock Style="{StaticResource Text.Secondary}" VerticalAlignment="Center" Text="{Binding Message}"/>
       </DockPanel>
@@ -26,15 +27,15 @@
             </Border>
             <Border Style="{StaticResource CardBody}">
               <StackPanel>
-                <TextBlock Style="{StaticResource Text.FieldLabel}" Text="Thư mục CLI (CLAUDE_CONFIG_DIR, mặc định %USERPROFILE%\.claude)"/>
+                <TextBlock Style="{StaticResource Text.FieldLabel}" Text="{svc:Loc Settings_CliDirLabel}"/>
                 <DockPanel Margin="{StaticResource FieldGap}">
-                  <Button DockPanel.Dock="Right" Style="{StaticResource FlatButton}" Content="Chọn…" Command="{Binding BrowseCliCommand}" Margin="{StaticResource LeftGap}"/>
+                  <Button DockPanel.Dock="Right" Style="{StaticResource FlatButton}" Content="{svc:Loc Common_Browse}" Command="{Binding BrowseCliCommand}" Margin="{StaticResource LeftGap}"/>
                   <ContentControl DockPanel.Dock="Right" Style="{StaticResource Pill}" Tag="{Binding CliStatusTag}" Content="{Binding CliStatus}" Margin="{StaticResource LeftGap}"/>
                   <TextBox Style="{StaticResource MonoTextBox}" Text="{Binding ClaudeCliDir, UpdateSourceTrigger=PropertyChanged}"/>
                 </DockPanel>
-                <TextBlock Style="{StaticResource Text.FieldLabel}" Text="Dữ liệu sidebar Claude Desktop (claude-code-sessions)"/>
+                <TextBlock Style="{StaticResource Text.FieldLabel}" Text="{svc:Loc Settings_DesktopDirLabel}"/>
                 <DockPanel>
-                  <Button DockPanel.Dock="Right" Style="{StaticResource FlatButton}" Content="Chọn…" Command="{Binding BrowseDesktopCommand}" Margin="{StaticResource LeftGap}"/>
+                  <Button DockPanel.Dock="Right" Style="{StaticResource FlatButton}" Content="{svc:Loc Common_Browse}" Command="{Binding BrowseDesktopCommand}" Margin="{StaticResource LeftGap}"/>
                   <ContentControl DockPanel.Dock="Right" Style="{StaticResource Pill}" Tag="{Binding DesktopStatusTag}" Content="{Binding DesktopStatus}" Margin="{StaticResource LeftGap}"/>
                   <TextBox Style="{StaticResource MonoTextBox}" Text="{Binding ClaudeDesktopDir, UpdateSourceTrigger=PropertyChanged}"/>
                 </DockPanel>
@@ -51,9 +52,9 @@
             </Border>
             <Border Style="{StaticResource CardBody}">
               <StackPanel>
-                <TextBlock Style="{StaticResource Text.FieldLabel}" Text="CODEX_HOME (mặc định %USERPROFILE%\.codex)"/>
+                <TextBlock Style="{StaticResource Text.FieldLabel}" Text="{svc:Loc Settings_CodexHomeLabel}"/>
                 <DockPanel>
-                  <Button DockPanel.Dock="Right" Style="{StaticResource FlatButton}" Content="Chọn…" Command="{Binding BrowseCodexCommand}" Margin="{StaticResource LeftGap}"/>
+                  <Button DockPanel.Dock="Right" Style="{StaticResource FlatButton}" Content="{svc:Loc Common_Browse}" Command="{Binding BrowseCodexCommand}" Margin="{StaticResource LeftGap}"/>
                   <ContentControl DockPanel.Dock="Right" Style="{StaticResource Pill}" Tag="{Binding CodexStatusTag}" Content="{Binding CodexStatus}" ToolTip="{Binding CodexStatusDetail}" Margin="{StaticResource LeftGap}"/>
                   <TextBox Style="{StaticResource MonoTextBox}" Text="{Binding CodexHome, UpdateSourceTrigger=PropertyChanged}"/>
                 </DockPanel>
@@ -71,12 +72,35 @@
             </Border>
             <Border Style="{StaticResource CardBody}">
               <StackPanel>
-                <TextBlock Style="{StaticResource Text.FieldLabel}" Text="Thư mục backup (file bị thay khi import được zip vào đây)"/>
+                <TextBlock Style="{StaticResource Text.FieldLabel}" Text="{svc:Loc Settings_BackupDirLabel}"/>
                 <DockPanel>
-                  <Button DockPanel.Dock="Right" Style="{StaticResource FlatButton}" Content="Mở" Command="{Binding OpenBackupCommand}" Margin="{StaticResource LeftGap}"/>
-                  <Button DockPanel.Dock="Right" Style="{StaticResource FlatButton}" Content="Chọn…" Command="{Binding BrowseBackupCommand}" Margin="{StaticResource LeftGap}"/>
+                  <Button DockPanel.Dock="Right" Style="{StaticResource FlatButton}" Content="{svc:Loc Common_Open}" Command="{Binding OpenBackupCommand}" Margin="{StaticResource LeftGap}"/>
+                  <Button DockPanel.Dock="Right" Style="{StaticResource FlatButton}" Content="{svc:Loc Common_Browse}" Command="{Binding BrowseBackupCommand}" Margin="{StaticResource LeftGap}"/>
                   <TextBox Style="{StaticResource MonoTextBox}" Text="{Binding BackupDir, UpdateSourceTrigger=PropertyChanged}"/>
                 </DockPanel>
+              </StackPanel>
+            </Border>
+          </DockPanel>
+        </Border>
+
+        <!-- Language -->
+        <Border Style="{StaticResource Card}" Margin="{StaticResource CardGap}">
+          <DockPanel>
+            <Border DockPanel.Dock="Top" Style="{StaticResource CardHeader}">
+              <TextBlock Style="{StaticResource Text.CardHeader}" Text="{svc:Loc Settings_LanguageHeader}"/>
+            </Border>
+            <Border Style="{StaticResource CardBody}">
+              <StackPanel>
+                <TextBlock Style="{StaticResource Text.FieldLabel}" Text="{svc:Loc Settings_LanguageLabel}"/>
+                <ComboBox ItemsSource="{Binding Languages}" SelectedItem="{Binding SelectedLanguage}">
+                  <ComboBox.ItemTemplate>
+                    <DataTemplate>
+                      <TextBlock Text="{Binding Name}"/>
+                    </DataTemplate>
+                  </ComboBox.ItemTemplate>
+                </ComboBox>
+                <TextBlock Style="{StaticResource Text.Hint}" TextWrapping="Wrap" Margin="{StaticResource SmallTopGap}"
+                           Text="{svc:Loc Settings_LanguageHint}"/>
               </StackPanel>
             </Border>
           </DockPanel>
@@ -86,7 +110,7 @@
         <Border Style="{StaticResource Card}">
           <DockPanel>
             <Border DockPanel.Dock="Top" Style="{StaticResource CardHeader}">
-              <TextBlock Style="{StaticResource Text.CardHeader}" Text="Phiên bản"/>
+              <TextBlock Style="{StaticResource Text.CardHeader}" Text="{svc:Loc Settings_VersionsHeader}"/>
             </Border>
             <Border Style="{StaticResource CardBody}">
               <Grid>
@@ -101,9 +125,9 @@
                 <TextBlock Grid.Column="1" Style="{StaticResource Text.Body}" Text="{Binding AppVersion, StringFormat=v{0}}"/>
                 <TextBlock Grid.Row="1" Style="{StaticResource Text.Secondary}" Text="Package format" Margin="{StaticResource SmallTopGap}"/>
                 <TextBlock Grid.Row="1" Grid.Column="1" Style="{StaticResource Text.Body}" Text="{Binding PackageFormat}" Margin="{StaticResource SmallTopGap}"/>
-                <TextBlock Grid.Row="2" Style="{StaticResource Text.Secondary}" Text="Claude Code đã test" Margin="{StaticResource SmallTopGap}"/>
+                <TextBlock Grid.Row="2" Style="{StaticResource Text.Secondary}" Text="{svc:Loc Settings_ClaudeTested}" Margin="{StaticResource SmallTopGap}"/>
                 <TextBlock Grid.Row="2" Grid.Column="1" Style="{StaticResource Text.Body}" Text="{Binding ClaudeTested}" Margin="{StaticResource SmallTopGap}"/>
-                <TextBlock Grid.Row="3" Style="{StaticResource Text.Secondary}" Text="Claude trên máy" Margin="{StaticResource SmallTopGap}"/>
+                <TextBlock Grid.Row="3" Style="{StaticResource Text.Secondary}" Text="{svc:Loc Settings_ClaudeObserved}" Margin="{StaticResource SmallTopGap}"/>
                 <StackPanel Grid.Row="3" Grid.Column="1" Orientation="Horizontal" Margin="{StaticResource SmallTopGap}">
                   <TextBlock Style="{StaticResource Text.Body}" Text="{Binding ClaudeObserved}" Margin="{StaticResource InlineGap}" VerticalAlignment="Center"/>
                   <ContentControl Style="{StaticResource Pill}" Tag="{Binding ClaudeImportTag}" Content="{Binding ClaudeImportText}"/>

@@ -26,7 +26,7 @@ public sealed partial class MainViewModel : ObservableObject
     {
         _host = host;
         Projects = new ProjectsViewModel(host, dialogs, BeginBusy);
-        // "Kiểm tra lại" probes the processes right now instead of reading the last timer value.
+        // "Recheck" probes the processes right now instead of reading the last timer value.
         Import = new ImportViewModel(host, dialogs, BeginBusy, RefreshImportAgent);
         Settings = new SettingsViewModel(host, dialogs, ReloadAfterSettingsAsync);
         _processTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(3) };
@@ -98,11 +98,11 @@ public sealed partial class MainViewModel : ObservableObject
 
     public string ClaudeChipTag => ClaudeRunning ? "on" : "off";
 
-    public string ClaudeChipText => ClaudeRunning ? "đang chạy" : "đã tắt";
+    public string ClaudeChipText => AppText.Get(ClaudeRunning ? "Chip_Running" : "Chip_Stopped");
 
     public string CodexChipTag => CodexRunning ? "on" : "off";
 
-    public string CodexChipText => CodexRunning ? "đang chạy" : "đã tắt";
+    public string CodexChipText => AppText.Get(CodexRunning ? "Chip_Running" : "Chip_Stopped");
 
     /// <summary>True while an export/import runs: navigation is locked.</summary>
     [ObservableProperty]
@@ -141,7 +141,7 @@ public sealed partial class MainViewModel : ObservableObject
         catch (Exception ex) when (ex is InvalidOperationException or System.ComponentModel.Win32Exception
             or System.IO.IOException or UnauthorizedAccessException)
         {
-            AppLog.Error("Dò process", ex); // a failed probe must never pop a dialog every 3 s
+            AppLog.Error("Process probe", ex); // a failed probe must never pop a dialog every 3 s
         }
         finally
         {

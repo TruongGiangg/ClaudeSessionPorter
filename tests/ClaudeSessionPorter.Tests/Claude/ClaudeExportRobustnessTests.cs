@@ -1,3 +1,4 @@
+using ClaudeSessionPorter.Core.Shared.Localization;
 using System.IO.Compression;
 using System.Security.Cryptography;
 using ClaudeSessionPorter.Core.Claude;
@@ -7,6 +8,7 @@ using ClaudeSessionPorter.Core.Shared.Packaging;
 namespace ClaudeSessionPorter.Tests.Claude;
 
 /// <summary>Regression tests for review findings I1–I5 (plans/reports/review-251130-phase01-export.md).</summary>
+[Collection("Language")]
 public class ClaudeExportRobustnessTests : IDisposable
 {
     private readonly ClaudeFixture _fx = new();
@@ -29,12 +31,13 @@ public class ClaudeExportRobustnessTests : IDisposable
     [InlineData("claude-code-sessions")]
     public async Task Export_RefusesOutputInsideClaudeData(string folder)
     {
+        AppLanguage.Apply("en");
         var output = Path.Combine(_fx.Root, folder, "x.cspkg.zip");
 
         var ex = await Assert.ThrowsAsync<PorterException>(() => new ClaudePorter(_fx.Paths).ExportAsync(
             new ExportRequest(ClaudeFixture.ProjectPath, null, output), null, CancellationToken.None));
 
-        Assert.Contains("thư mục dữ liệu của Claude", ex.Message, StringComparison.Ordinal);
+        Assert.Contains("data folder", ex.Message, StringComparison.Ordinal);
         Assert.False(File.Exists(output));
     }
 

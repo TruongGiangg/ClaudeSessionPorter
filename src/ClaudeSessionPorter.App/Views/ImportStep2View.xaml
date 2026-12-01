@@ -1,6 +1,7 @@
 <UserControl x:Class="ClaudeSessionPorter.App.Views.ImportStep2View"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:svc="clr-namespace:ClaudeSessionPorter.App.Services"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:vm="clr-namespace:ClaudeSessionPorter.App.ViewModels"
@@ -10,7 +11,7 @@
     <ContentControl Style="{StaticResource Alert}" Tag="error" Visibility="{Binding AgentRunning, Converter={StaticResource BoolToVisibility}}">
       <DockPanel>
         <Path Style="{StaticResource AlertIcon}" Data="{StaticResource IconError}"/>
-        <Button DockPanel.Dock="Right" Style="{StaticResource FlatButton}" Content="Kiểm tra lại" Command="{Binding RefreshRunningCommand}" VerticalAlignment="Top"/>
+        <Button DockPanel.Dock="Right" Style="{StaticResource FlatButton}" Content="{svc:Loc Import_Recheck}" Command="{Binding RefreshRunningCommand}" VerticalAlignment="Top"/>
         <StackPanel Margin="{StaticResource ColumnGap}">
           <TextBlock Style="{StaticResource Text.Strong}" Text="{Binding RunningTitle}"/>
           <TextBlock Style="{StaticResource Text.EmptyBody}" FontSize="{StaticResource FontSize11}" Margin="{StaticResource SmallTopGap}"
@@ -23,7 +24,7 @@
       <DockPanel>
         <Path Style="{StaticResource AlertIcon}" Data="{StaticResource IconError}"/>
         <StackPanel>
-          <TextBlock Style="{StaticResource Text.Strong}" Text="Không thể áp dụng kế hoạch này"/>
+          <TextBlock Style="{StaticResource Text.Strong}" Text="{svc:Loc Import_CannotApply}"/>
           <ItemsControl ItemsSource="{Binding BlockingErrors}">
             <ItemsControl.ItemTemplate>
               <DataTemplate>
@@ -44,7 +45,7 @@
       </ItemsControl.ItemsPanel>
       <ItemsControl.ItemTemplate>
         <DataTemplate DataType="{x:Type vm:PlanFilterViewModel}">
-          <Button Style="{StaticResource KpiFilterButton}" Command="{Binding ToggleCommand}" Margin="{StaticResource InlineGap}" ToolTip="Bấm để lọc bảng">
+          <Button Style="{StaticResource KpiFilterButton}" Command="{Binding ToggleCommand}" Margin="{StaticResource InlineGap}" ToolTip="{svc:Loc Import_FilterTip}">
             <StackPanel>
               <TextBlock Style="{StaticResource Text.Secondary}" Text="{Binding Label}"/>
               <TextBlock Style="{StaticResource Text.Kpi}" Text="{Binding Value}"/>
@@ -58,7 +59,7 @@
     <Border Style="{StaticResource GridFrame}" Margin="{StaticResource CardGap}">
       <DataGrid Style="{StaticResource ModernDataGrid}" ItemsSource="{Binding Rows}" MaxHeight="360">
         <DataGrid.Columns>
-          <DataGridTemplateColumn Header="Tên" Width="2*">
+          <DataGridTemplateColumn Header="{svc:Loc Import_ColName}" Width="2*">
             <DataGridTemplateColumn.CellTemplate>
               <DataTemplate DataType="{x:Type vm:PlanRowViewModel}">
                 <StackPanel>
@@ -73,7 +74,7 @@
               </DataTemplate>
             </DataGridTemplateColumn.CellTemplate>
           </DataGridTemplateColumn>
-          <DataGridTemplateColumn Header="Hành động" Width="190">
+          <DataGridTemplateColumn Header="{svc:Loc Import_ColAction}" Width="190">
             <DataGridTemplateColumn.CellTemplate>
               <DataTemplate DataType="{x:Type vm:PlanRowViewModel}">
                 <StackPanel Orientation="Horizontal">
@@ -83,14 +84,14 @@
               </DataTemplate>
             </DataGridTemplateColumn.CellTemplate>
           </DataGridTemplateColumn>
-          <DataGridTemplateColumn Header="Dòng (máy này → package)" Width="170">
+          <DataGridTemplateColumn Header="{svc:Loc Import_ColLines}" Width="170">
             <DataGridTemplateColumn.CellTemplate>
               <DataTemplate DataType="{x:Type vm:PlanRowViewModel}">
                 <TextBlock Style="{StaticResource Text.Body}" Text="{Binding LinesText}" HorizontalAlignment="Right" Typography.NumeralAlignment="Tabular"/>
               </DataTemplate>
             </DataGridTemplateColumn.CellTemplate>
           </DataGridTemplateColumn>
-          <DataGridTemplateColumn Header="Chi tiết" Width="3*">
+          <DataGridTemplateColumn Header="{svc:Loc Import_ColDetail}" Width="3*">
             <DataGridTemplateColumn.CellTemplate>
               <DataTemplate DataType="{x:Type vm:PlanRowViewModel}">
                 <TextBlock Style="{StaticResource Text.Secondary}" Text="{Binding Note}" ToolTip="{Binding Note}"/>
@@ -122,9 +123,9 @@
       <Grid.RowDefinitions>
         <RowDefinition/><RowDefinition/><RowDefinition/>
       </Grid.RowDefinitions>
-      <TextBlock Style="{StaticResource Text.Secondary}" Text="Đích"/>
+      <TextBlock Style="{StaticResource Text.Secondary}" Text="{svc:Loc Import_Destination}"/>
       <TextBlock Grid.Column="1" Style="{StaticResource Text.Mono}" Text="{Binding LocalProjectPath}"/>
-      <TextBlock Grid.Row="1" Style="{StaticResource Text.Secondary}" Text="Không động tới" Margin="{StaticResource SmallTopGap}"/>
+      <TextBlock Grid.Row="1" Style="{StaticResource Text.Secondary}" Text="{svc:Loc Import_Untouched}" Margin="{StaticResource SmallTopGap}"/>
       <TextBlock Grid.Row="1" Grid.Column="1" Style="{StaticResource Text.Secondary}" Text="{Binding UntouchedText}" Margin="{StaticResource SmallTopGap}"/>
       <TextBlock Grid.Row="2" Style="{StaticResource Text.Secondary}" Text="Backup" Margin="{StaticResource SmallTopGap}"/>
       <TextBlock Grid.Row="2" Grid.Column="1" Style="{StaticResource Text.Mono}" Text="{Binding BackupDir}" Margin="{StaticResource SmallTopGap}"/>
