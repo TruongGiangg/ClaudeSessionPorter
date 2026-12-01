@@ -3,6 +3,7 @@ using System.Windows.Threading;
 using ClaudeSessionPorter.App.Services;
 using ClaudeSessionPorter.App.ViewModels;
 using ClaudeSessionPorter.App.Views;
+using ClaudeSessionPorter.Core.Shared.Localization;
 
 namespace ClaudeSessionPorter.App;
 
@@ -14,7 +15,9 @@ public partial class App : Application
         base.OnStartup(e);
         DispatcherUnhandledException += OnUnhandled;
 
-        var host = new PorterHost(AppSettings.Load());
+        var settings = AppSettings.Load();
+        AppLanguage.Apply(settings.Language);
+        var host = new PorterHost(settings);
         var main = new MainViewModel(host, new DialogService());
         var window = new MainWindow { DataContext = main };
         MainWindow = window;

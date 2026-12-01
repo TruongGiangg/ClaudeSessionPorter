@@ -16,6 +16,9 @@ public sealed class AppSettings
 
     public string? BackupDir { get; set; }
 
+    /// <summary>"auto" (follow Windows), "en" or "vi". Null = auto. Applied at startup.</summary>
+    public string? Language { get; set; }
+
     public static string AppDataDir =>
         Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "ClaudeSessionPorter");
 
