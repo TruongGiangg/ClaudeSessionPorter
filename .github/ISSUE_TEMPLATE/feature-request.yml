@@ -1,0 +1,19 @@
+name: Feature request
+description: Propose an improvement to Session Porter.
+title: '[Feature] '
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: Describe the workflow and where it gets stuck. Use fake data in examples.
+    validations:
+      required: true
+  - type: textarea
+    id: improvement
+    attributes:
+      label: What would help?
+      description: Describe the result you need and any workaround you use today.
+    validations:
+      required: true

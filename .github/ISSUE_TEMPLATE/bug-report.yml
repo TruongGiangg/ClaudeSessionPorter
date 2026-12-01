@@ -1,0 +1,43 @@
+name: Bug report
+description: Report unexpected behavior in Session Porter.
+title: '[Bug] '
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not attach chat files, session packages, backups, raw logs or Markdown exports. Use anonymized fixtures and sanitized excerpts.
+        For vulnerabilities, follow the repository's security policy.
+  - type: input
+    id: porter-version
+    attributes:
+      label: Session Porter version
+    validations:
+      required: true
+  - type: input
+    id: agent-version
+    attributes:
+      label: Claude Code, Claude Desktop or Codex version
+      description: Provide the product and version for each agent involved.
+    validations:
+      required: true
+  - type: input
+    id: windows-version
+    attributes:
+      label: Windows version and build
+      description: Run winver to find the version and build number.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction and expected behavior
+      description: Give the steps, the actual result and the expected result. Mention desktop app or CLI and dry run or apply where relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Sanitized log excerpt
+      description: App logs may be available under %LOCALAPPDATA%\ClaudeSessionPorter\logs. Paste only relevant lines with private paths, project names, tokens and chat content removed.
+      render: text

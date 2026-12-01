@@ -1,0 +1,28 @@
+name: Compatibility report
+description: Report a storage format change in Claude Code, Claude Desktop or Codex.
+title: '[Compatibility] '
+body:
+  - type: markdown
+    attributes:
+      value: Share only anonymized structure. Do not attach chat files, raw databases, backups or exports.
+  - type: input
+    id: versions
+    attributes:
+      label: Agent and versions
+      description: Give the affected agent version, Session Porter version and last working agent version if known.
+      placeholder: Claude Code X.Y changed the format in Session Porter Z.
+    validations:
+      required: true
+  - type: textarea
+    id: format-change
+    attributes:
+      label: Format or behavior change
+      description: Describe the affected operation and the observed schema, record or path change. Use invented values and paths.
+    validations:
+      required: true
+  - type: textarea
+    id: sample
+    attributes:
+      label: Minimal anonymized example
+      description: Paste only the structure needed to reproduce the change.
+      render: text

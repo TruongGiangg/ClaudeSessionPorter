@@ -2,6 +2,11 @@
 
 **English** · [Tiếng Việt](README.vi.md)
 
+[![CI](https://github.com/TruongGiangg/ClaudeSessionPorter/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/TruongGiangg/ClaudeSessionPorter/actions/workflows/ci.yml)
+[![Latest release](https://img.shields.io/github/v/release/TruongGiangg/ClaudeSessionPorter)](https://github.com/TruongGiangg/ClaudeSessionPorter/releases/latest)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Portable ZIP guide](https://img.shields.io/badge/portable_ZIP-install_guide-blue.svg)](packaging/README.md#portable-zip)
+
 A Windows tool (C# / .NET 8) that **moves Claude Code and Codex projects together with all their sessions** between machines and between accounts. After the move, the sessions show up in Claude Desktop / the CLI (and Codex) on the target machine as if you had worked there all along.
 
 Typical use: you work on a company PC, go home, and find your Claude/Codex history missing. Export on one machine, import on the other.

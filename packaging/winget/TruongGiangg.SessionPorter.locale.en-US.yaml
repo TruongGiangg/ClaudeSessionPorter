@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.28.0.schema.json
+
+PackageIdentifier: TruongGiangg.SessionPorter
+PackageVersion: 0.1.3
+PackageLocale: en-US
+Publisher: Session Porter
+PublisherUrl: https://github.com/TruongGiangg
+PublisherSupportUrl: https://github.com/TruongGiangg/ClaudeSessionPorter/issues
+PackageName: Session Porter
+PackageUrl: https://github.com/TruongGiangg/ClaudeSessionPorter
+License: MIT
+LicenseUrl: https://github.com/TruongGiangg/ClaudeSessionPorter/blob/main/LICENSE
+ShortDescription: Move local Claude Code and Codex sessions between Windows machines.
+ManifestType: defaultLocale
+ManifestVersion: 1.28.0

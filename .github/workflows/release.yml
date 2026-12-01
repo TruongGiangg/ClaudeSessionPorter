@@ -1,0 +1,91 @@
+name: Release portable ZIP
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: portable-release-${{ github.ref }}
+
+jobs:
+  package:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    outputs:
+      archive: ${{ steps.package.outputs.archive }}
+      artifact-id: ${{ steps.upload.outputs.artifact-id }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
+        with:
+          global-json-file: global.json
+      - name: Publish App and CLI and create ZIP
+        id: package
+        shell: pwsh
+        run: |
+          if ($env:GITHUB_REF_NAME -cnotmatch '^v(?<version>(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*))$') {
+            throw 'Expected a release tag in the form vMAJOR.MINOR.PATCH.'
+          }
+          $version = $Matches.version
+          $stage = Join-Path $env:RUNNER_TEMP ('session-porter-' + [guid]::NewGuid())
+          $app = Join-Path $stage 'app'
+          $cli = Join-Path $app 'cli'
+          $publishArgs = @('-c', 'Release', '-r', 'win-x64', '--self-contained', 'true', "-p:Version=$version", '-p:DebugType=None', '-p:DebugSymbols=false')
+          dotnet publish src/ClaudeSessionPorter.App/ClaudeSessionPorter.App.csproj -o $app @publishArgs
+          if ($LASTEXITCODE -ne 0) { throw 'App publish failed.' }
+          dotnet publish src/ClaudeSessionPorter.Cli/ClaudeSessionPorter.Cli.csproj -o $cli @publishArgs
+          if ($LASTEXITCODE -ne 0) { throw 'CLI publish failed.' }
+
+          # Keep each self-contained publish intact so their runtime files and resources stay together.
+          Rename-Item -LiteralPath (Join-Path $cli 'ClaudeSessionPorter.Cli.exe') -NewName 'csp.exe'
+          Copy-Item -LiteralPath LICENSE -Destination $app
+
+          $archive = "SessionPorter-$version-win-x64-portable.zip"
+          $archivePath = Join-Path $env:RUNNER_TEMP $archive
+          Compress-Archive -Path (Join-Path $app '*') -DestinationPath $archivePath
+          Write-Output "archive=$archive" >> $env:GITHUB_OUTPUT
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        id: upload
+        with:
+          name: portable-zip-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/${{ steps.package.outputs.archive }}
+          if-no-files-found: error
+
+  publish-release:
+    needs: package
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          artifact-ids: ${{ needs.package.outputs.artifact-id }}
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+          ARCHIVE: ${{ needs.package.outputs.archive }}
+        run: |
+          if release=$(gh release view "$TAG" --json isDraft,assets 2>"$RUNNER_TEMP/release-view-error"); then
+            if jq -e '.isDraft' <<<"$release" > /dev/null; then
+              echo "A draft already exists for $TAG. Review the draft and its assets before publishing." >&2
+              exit 1
+            fi
+            if jq -e --arg archive "$ARCHIVE" '.assets | any(.name == $archive and .state == "uploaded")' <<<"$release" > /dev/null; then
+              echo "$ARCHIVE is already attached to $TAG."
+            else
+              gh release upload "$TAG" "$ARCHIVE"
+            fi
+          elif grep -Fxq 'release not found' "$RUNNER_TEMP/release-view-error"; then
+            gh release create "$TAG" "$ARCHIVE" --verify-tag --generate-notes
+          else
+            cat "$RUNNER_TEMP/release-view-error" >&2
+            exit 1
+          fi
