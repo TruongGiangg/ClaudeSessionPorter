@@ -27,7 +27,7 @@ Download `SessionPorter-<version>-win-x64.msi` from [Releases](https://github.co
 
 Requires Windows 10/11 x64.
 
-> The app UI is currently in Vietnamese; an English UI is planned.
+> The app and the CLI are available in English and Vietnamese. The language follows your Windows display language by default; change it in **Settings → Language** (apps) or with `--lang en|vi` (CLI).
 
 ## Using the app
 
@@ -64,7 +64,6 @@ csp import --package MyProject.cspkg.zip --target D:\Dev\MyProject
 csp import --package MyProject.cspkg.zip --target D:\Dev\MyProject --apply
 ```
 
-CLI messages are currently in Vietnamese.
 
 ## Supported versions
 

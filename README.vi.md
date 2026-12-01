@@ -4,7 +4,7 @@
 
 Công cụ Windows (C# / .NET 8) để **chuyển project và toàn bộ session của Claude Code / Codex** giữa các máy và giữa các tài khoản. Chuyển xong, session hiện trong Claude Desktop / CLI (và Codex) ở máy đích như đã làm tại chỗ.
 
-![Cửa sổ chính](docs/images/main-window.png)
+![Cửa sổ chính](docs/images/main-window.vi.png)
 
 - **Không bao giờ xoá session có sẵn.** Import chỉ thêm hoặc nối dài session; session local mới hơn luôn được giữ.
 - **Dry-run mặc định**, backup trước khi ghi, ghi nguyên tử (`.tmp` + move), từ chối chạy khi Claude/Codex đang mở.
