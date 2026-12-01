@@ -92,7 +92,13 @@
             <Border Style="{StaticResource CardBody}">
               <StackPanel>
                 <TextBlock Style="{StaticResource Text.FieldLabel}" Text="{svc:Loc Settings_LanguageLabel}"/>
-                <ComboBox ItemsSource="{Binding Languages}" SelectedItem="{Binding SelectedLanguage}" DisplayMemberPath="Name"/>
+                <ComboBox ItemsSource="{Binding Languages}" SelectedItem="{Binding SelectedLanguage}">
+                  <ComboBox.ItemTemplate>
+                    <DataTemplate>
+                      <TextBlock Text="{Binding Name}"/>
+                    </DataTemplate>
+                  </ComboBox.ItemTemplate>
+                </ComboBox>
                 <TextBlock Style="{StaticResource Text.Hint}" TextWrapping="Wrap" Margin="{StaticResource SmallTopGap}"
                            Text="{svc:Loc Settings_LanguageHint}"/>
               </StackPanel>

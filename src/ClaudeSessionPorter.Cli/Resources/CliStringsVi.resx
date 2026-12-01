@@ -15,7 +15,7 @@
   <data name="Cli_MissingOutPackage" xml:space="preserve"><value>Thiếu --out &lt;file .cspkg.zip&gt;.</value></data>
   <data name="Cli_PackageSecretsNote" xml:space="preserve"><value>Lưu ý: package chứa toàn bộ nội dung chat (có thể có secret đã dán vào chat).</value></data>
   <data name="Cli_Created" xml:space="preserve"><value>Đã tạo {0}</value></data>
-  <data name="Cli_ExportSummary" xml:space="preserve"><value>{0} session · {1} file · {2} · sha256 khớp</value></data>
+  <data name="Cli_ExportSummary" xml:space="preserve"><value>{0} · {1} · {2} · sha256 khớp</value></data>
   <data name="Cli_Warning" xml:space="preserve"><value>Cảnh báo: {0}</value></data>
   <data name="Cli_MissingPackage" xml:space="preserve"><value>Thiếu --package &lt;file .cspkg.zip&gt;.</value></data>
   <data name="Cli_AgentMismatch" xml:space="preserve"><value>--agent khác với agent ghi trong package.</value></data>
@@ -26,7 +26,7 @@
   <data name="Cli_ForceClaude" xml:space="preserve"><value>--force chỉ dùng cho sandbox: cả --claude-dir và --desktop-dir phải trỏ vào thư mục riêng bên dưới TEMP.</value></data>
   <data name="Cli_BadConflict" xml:space="preserve"><value>--conflict chỉ nhận skip hoặc copy (nhận được: {0}).</value></data>
   <data name="Cli_Target" xml:space="preserve"><value>Đích: {0}</value></data>
-  <data name="Cli_Untouched" xml:space="preserve"><value>Không động tới: {0} session chỉ có ở máy này · file sẽ bị thay (có backup): {1}</value></data>
+  <data name="Cli_Untouched" xml:space="preserve"><value>Không động tới: {0} chỉ có ở máy này · file sẽ bị thay (có backup): {1}</value></data>
   <data name="Cli_BlockingError" xml:space="preserve"><value>LỖI CHẶN: {0}</value></data>
   <data name="Cli_DryRun" xml:space="preserve"><value>Dry-run: chưa ghi gì. Thêm --apply để áp dụng.</value></data>
   <data name="Cli_Imported" xml:space="preserve"><value>Đã import vào {0}</value></data>
@@ -38,7 +38,7 @@
   <data name="Cli_MissingOutMarkdown" xml:space="preserve"><value>Thiếu --out &lt;file.md&gt;.</value></data>
   <data name="Cli_BadSummary" xml:space="preserve"><value>--summary cần số nguyên dương (nhận được: {0}).</value></data>
   <data name="Cli_MarkdownSecretsNote" xml:space="preserve"><value>Lưu ý: file Markdown có thể chứa secret đã dán vào chat; kiểm tra trước khi chia sẻ.</value></data>
-  <data name="Cli_MarkdownSummary" xml:space="preserve"><value>{0} lượt · {1} ký tự</value></data>
+  <data name="Cli_MarkdownSummary" xml:space="preserve"><value>{0} · {1} ký tự</value></data>
   <data name="Cli_BadPositiveInt" xml:space="preserve"><value>--{0} cần số nguyên dương (nhận được: {1}).</value></data>
   <data name="Cli_SandboxUnverified" xml:space="preserve"><value>Không xác minh được đường dẫn sandbox dùng với --force.</value></data>
   <data name="Cli_FlagNoValue" xml:space="preserve"><value>--{0} là cờ và không nhận giá trị.</value></data>
@@ -65,4 +65,9 @@ List và export mặc định dùng Claude Code. Import chọn agent theo manife
 Claude Code hỗ trợ --claude-dir, --desktop-dir và khi import có thêm --bucket, --create-desktop-entries.
 Codex dùng --codex-home, rồi CODEX_HOME, rồi %USERPROFILE%\.codex.
 Import mặc định dry-run. Thêm --apply để ghi sau khi backup. --force chỉ dùng trong sandbox.</value></data>
+  <data name="Count_Session" xml:space="preserve"><value>{0} session</value></data>
+  <data name="Count_Thread" xml:space="preserve"><value>{0} thread</value></data>
+  <data name="Count_File" xml:space="preserve"><value>{0} file</value></data>
+  <data name="Count_Turn" xml:space="preserve"><value>{0} lượt</value></data>
+  <data name="Count_ProjectSentence" xml:space="preserve"><value>{0} project.</value></data>
 </root>

@@ -101,7 +101,7 @@ public sealed partial class SettingsViewModel : ObservableObject
                     ? Directory.EnumerateDirectories(paths.ProjectsDir).Count(d => Directory.EnumerateFiles(d, "*.jsonl").Any())
                     : -1,
                 ClaudeDesktopStore.ListBuckets(paths).Count));
-            CliStatus = projectCount < 0 ? AppText.Get("Settings_NotFound") : AppText.Format("Settings_FoundProjects", projectCount);
+            CliStatus = projectCount < 0 ? AppText.Get("Settings_NotFound") : AppText.FormatCount("Settings_FoundProjects", projectCount);
             CliStatusTag = projectCount < 0 ? "error" : "added";
             DesktopStatus = buckets == 0 ? AppText.Get("Settings_NoBuckets") : AppText.Format("Settings_Accounts", buckets);
             DesktopStatusTag = buckets == 0 ? "conflict" : "added";

@@ -15,7 +15,7 @@
   <data name="Cli_MissingOutPackage" xml:space="preserve"><value>Missing --out &lt;file .cspkg.zip&gt;.</value></data>
   <data name="Cli_PackageSecretsNote" xml:space="preserve"><value>Note: the package contains the full chat content (it may include secrets pasted into the chat).</value></data>
   <data name="Cli_Created" xml:space="preserve"><value>Created {0}</value></data>
-  <data name="Cli_ExportSummary" xml:space="preserve"><value>{0} sessions · {1} files · {2} · sha256 verified</value></data>
+  <data name="Cli_ExportSummary" xml:space="preserve"><value>{0} · {1} · {2} · sha256 verified</value></data>
   <data name="Cli_Warning" xml:space="preserve"><value>Warning: {0}</value></data>
   <data name="Cli_MissingPackage" xml:space="preserve"><value>Missing --package &lt;file .cspkg.zip&gt;.</value></data>
   <data name="Cli_AgentMismatch" xml:space="preserve"><value>--agent differs from the agent recorded in the package.</value></data>
@@ -26,7 +26,7 @@
   <data name="Cli_ForceClaude" xml:space="preserve"><value>--force is only for sandboxes: both --claude-dir and --desktop-dir must point to their own folders under TEMP.</value></data>
   <data name="Cli_BadConflict" xml:space="preserve"><value>--conflict accepts only skip or copy (got: {0}).</value></data>
   <data name="Cli_Target" xml:space="preserve"><value>Target: {0}</value></data>
-  <data name="Cli_Untouched" xml:space="preserve"><value>Untouched: {0} sessions that exist only on this machine · files to be replaced (backed up): {1}</value></data>
+  <data name="Cli_Untouched" xml:space="preserve"><value>Untouched: {0} that exist only on this machine · files to be replaced (backed up): {1}</value></data>
   <data name="Cli_BlockingError" xml:space="preserve"><value>BLOCKING ERROR: {0}</value></data>
   <data name="Cli_DryRun" xml:space="preserve"><value>Dry-run: nothing was written. Add --apply to apply.</value></data>
   <data name="Cli_Imported" xml:space="preserve"><value>Imported into {0}</value></data>
@@ -38,7 +38,7 @@
   <data name="Cli_MissingOutMarkdown" xml:space="preserve"><value>Missing --out &lt;file.md&gt;.</value></data>
   <data name="Cli_BadSummary" xml:space="preserve"><value>--summary needs a positive integer (got: {0}).</value></data>
   <data name="Cli_MarkdownSecretsNote" xml:space="preserve"><value>Note: the Markdown file may contain secrets pasted into the chat; review it before sharing.</value></data>
-  <data name="Cli_MarkdownSummary" xml:space="preserve"><value>{0} turns · {1} characters</value></data>
+  <data name="Cli_MarkdownSummary" xml:space="preserve"><value>{0} · {1} characters</value></data>
   <data name="Cli_BadPositiveInt" xml:space="preserve"><value>--{0} needs a positive integer (got: {1}).</value></data>
   <data name="Cli_SandboxUnverified" xml:space="preserve"><value>Could not verify the sandbox path used with --force.</value></data>
   <data name="Cli_FlagNoValue" xml:space="preserve"><value>--{0} is a flag and takes no value.</value></data>
@@ -65,4 +65,14 @@ List and export use Claude Code by default. Import picks the agent from the pack
 Claude Code supports --claude-dir, --desktop-dir and, for import, --bucket and --create-desktop-entries.
 Codex uses --codex-home, then CODEX_HOME, then %USERPROFILE%\.codex.
 Import is a dry-run by default. Add --apply to write, after a backup is taken. --force is for sandboxes only.</value></data>
+  <data name="Count_Session" xml:space="preserve"><value>{0} sessions</value></data>
+  <data name="Count_Session_One" xml:space="preserve"><value>{0} session</value></data>
+  <data name="Count_Thread" xml:space="preserve"><value>{0} threads</value></data>
+  <data name="Count_Thread_One" xml:space="preserve"><value>{0} thread</value></data>
+  <data name="Count_File" xml:space="preserve"><value>{0} files</value></data>
+  <data name="Count_File_One" xml:space="preserve"><value>{0} file</value></data>
+  <data name="Count_Turn" xml:space="preserve"><value>{0} turns</value></data>
+  <data name="Count_Turn_One" xml:space="preserve"><value>{0} turn</value></data>
+  <data name="Count_ProjectSentence" xml:space="preserve"><value>{0} projects.</value></data>
+  <data name="Count_ProjectSentence_One" xml:space="preserve"><value>{0} project.</value></data>
 </root>

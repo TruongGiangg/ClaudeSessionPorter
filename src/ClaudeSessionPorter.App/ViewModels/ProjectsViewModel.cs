@@ -20,7 +20,7 @@ public sealed class ProjectItemViewModel(ProjectInfo info, string unit)
 
     public string Path => Info.ProjectPath;
 
-    public string Meta => $"{Info.Sessions.Count} {unit} · {Format.Ago(Info.LastActivity)}";
+    public string Meta => $"{Format.Units(Info.Sessions.Count, unit)} · {Format.Ago(Info.LastActivity)}";
 }
 
 /// <summary>Session row with its export checkbox.</summary>
@@ -204,7 +204,7 @@ public sealed partial class ProjectsViewModel : ObservableObject
                 Projects.Add(new ProjectItemViewModel(p, Unit));
             }
 
-            ListFooter = AppText.Format("Projects_ListFooter", projects.Count, dataPath);
+            ListFooter = AppText.FormatCount("Projects_ListFooter", projects.Count, dataPath);
             if (projects.Count == 0)
             {
                 EmptyMessage = Directory.Exists(dataPath)
@@ -323,7 +323,7 @@ public sealed partial class ProjectsViewModel : ObservableObject
                 AppText.Get("Projects_MdExportingNote"),
                 (progress, ct) => exporter.ExportAsync(request, progress, ct));
             _noticePath = result.OutputPath;
-            NoticeMessage = AppText.Format("Projects_MdDone", result.OutputPath, result.Turns, Format.Number(result.Characters))
+            NoticeMessage = AppText.Format("Projects_MdDone", result.OutputPath, AppText.FormatCount("Count_Turn", result.Turns), Format.Number(result.Characters))
                 + (result.Warnings.Count > 0 ? "\n" + string.Join("\n", result.Warnings) : "");
         }
         catch (OperationCanceledException)
@@ -389,7 +389,7 @@ public sealed partial class ProjectsViewModel : ObservableObject
     private void RefreshSelectionState()
     {
         var picked = Sessions.Where(s => s.IsChecked).ToList();
-        ExportText = picked.Count == 0 ? "Export…" : $"Export {picked.Count} {Unit}…";
+        ExportText = picked.Count == 0 ? "Export…" : $"Export {Format.Units(picked.Count, Unit)}…";
         OnPropertyChanged(nameof(AllChecked));
         ExportCommand.NotifyCanExecuteChanged();
 

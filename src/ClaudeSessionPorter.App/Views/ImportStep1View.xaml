@@ -78,7 +78,7 @@
                 <ComboBox.ItemTemplate>
                   <DataTemplate>
                     <TextBlock>
-                      <Run Text="{Binding DisplayName, Mode=OneWay}"/> · <Run Text="{Binding SessionCount, Mode=OneWay}"/> session · <Run Text="{Binding LastActivity, Mode=OneWay, Converter={StaticResource RelativeTime}}"/>
+                      <Run Text="{Binding DisplayName, Mode=OneWay}"/> · <Run Text="{Binding SessionCount, Mode=OneWay, Converter={StaticResource SessionCount}}"/> · <Run Text="{Binding LastActivity, Mode=OneWay, Converter={StaticResource RelativeTime}}"/>
                     </TextBlock>
                   </DataTemplate>
                 </ComboBox.ItemTemplate>

@@ -8,4 +8,6 @@ public static class CoreText
     public static string Get(string key) => Text.Get(key);
 
     public static string Format(string key, params object?[] args) => Text.Format(key, args);
+
+    public static string FormatCount(string key, long count, params object?[] extraArgs) => Text.FormatCount(key, count, extraArgs);
 }

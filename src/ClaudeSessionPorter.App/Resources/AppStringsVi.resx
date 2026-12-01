@@ -44,7 +44,7 @@
   <data name="Projects_SaveMarkdownTitle" xml:space="preserve"><value>Lưu file Markdown</value></data>
   <data name="Projects_MdExportingTitle" xml:space="preserve"><value>Đang xuất Markdown…</value></data>
   <data name="Projects_MdExportingNote" xml:space="preserve"><value>Chỉ đọc dữ liệu nguồn. Huỷ sẽ xoá file đang tạo dở.</value></data>
-  <data name="Projects_MdDone" xml:space="preserve"><value>Đã tạo {0} · {1} lượt · {2} ký tự</value></data>
+  <data name="Projects_MdDone" xml:space="preserve"><value>Đã tạo {0} · {1} · {2} ký tự</value></data>
   <data name="Projects_MdFailed" xml:space="preserve"><value>Xuất Markdown thất bại: {0}</value></data>
   <data name="Projects_KpiSelected" xml:space="preserve"><value>Đã chọn</value></data>
   <data name="Projects_KpiTotalLines" xml:space="preserve"><value>Tổng dòng đã chọn</value></data>
@@ -169,7 +169,7 @@
   <data name="ExportDone_Verify" xml:space="preserve"><value>Kiểm tra</value></data>
   <data name="ExportDone_Sha" xml:space="preserve"><value>sha256 khớp nguồn</value></data>
   <data name="ExportDone_Hint" xml:space="preserve"><value>Mang file sang máy kia (USB, OneDrive…) rồi mở Session Porter → Import.</value></data>
-  <data name="ExportDone_ContentText" xml:space="preserve"><value>{0} {1} · {2} file</value></data>
+  <data name="ExportDone_ContentText" xml:space="preserve"><value>{0} · {1}</value></data>
   <data name="Markdown_Title" xml:space="preserve"><value>Xuất Markdown</value></data>
   <data name="Markdown_Header" xml:space="preserve"><value>Xuất hội thoại ra Markdown</value></data>
   <data name="Markdown_ChooseSave" xml:space="preserve"><value>Chọn nơi lưu…</value></data>
@@ -201,4 +201,8 @@
   <data name="Time_DaysAgo" xml:space="preserve"><value>{0} ngày trước</value></data>
   <data name="Time_OneWeekAgo" xml:space="preserve"><value>1 tuần trước</value></data>
   <data name="Time_WeeksAgo" xml:space="preserve"><value>{0} tuần trước</value></data>
+  <data name="Count_Session" xml:space="preserve"><value>{0} session</value></data>
+  <data name="Count_Thread" xml:space="preserve"><value>{0} thread</value></data>
+  <data name="Count_File" xml:space="preserve"><value>{0} file</value></data>
+  <data name="Count_Turn" xml:space="preserve"><value>{0} lượt</value></data>
 </root>

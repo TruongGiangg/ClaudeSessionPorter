@@ -74,7 +74,7 @@ static async Task<int> ListAsync(IAgentPorter porter, CancellationToken ct)
     foreach (var p in projects)
     {
         Console.WriteLine();
-        Console.WriteLine($"{p.Name}  ({p.Sessions.Count} {(isCodex ? "thread" : "session")}, {FormatBytes(p.TotalBytes)})");
+        Console.WriteLine($"{p.Name}  ({Units(p.Sessions.Count, isCodex)}, {FormatBytes(p.TotalBytes)})");
         Console.WriteLine($"  {p.ProjectPath}");
         foreach (var s in p.Sessions)
         {
@@ -85,7 +85,7 @@ static async Task<int> ListAsync(IAgentPorter porter, CancellationToken ct)
     }
 
     Console.WriteLine();
-    Console.WriteLine($"{projects.Count} project.");
+    Console.WriteLine(CliText.FormatCount("Count_ProjectSentence", projects.Count));
     return 0;
 }
 
@@ -101,7 +101,7 @@ static async Task<int> ExportAsync(IAgentPorter porter, CliArgs cli, Cancellatio
     progress.Finish();
 
     Console.WriteLine(CliText.Format("Cli_Created", result.PackagePath));
-    Console.WriteLine("  " + CliText.Format("Cli_ExportSummary", result.SessionCount, result.FileCount, FormatBytes(result.PackageBytes)));
+    Console.WriteLine("  " + CliText.Format("Cli_ExportSummary", CliText.FormatCount("Count_Session", result.SessionCount), CliText.FormatCount("Count_File", result.FileCount), FormatBytes(result.PackageBytes)));
     foreach (var warning in result.Warnings ?? [])
     {
         Console.WriteLine("  " + CliText.Format("Cli_Warning", warning));
@@ -175,7 +175,7 @@ static async Task<int> ImportAsync(CliArgs cli, CancellationToken ct)
         IgnoreRunningProcesses: force);
 
     var agentName = isCodex ? "Codex" : "Claude Code";
-    Console.WriteLine($"Package: {manifest.SourceMachine} · {manifest.SourceProjectPath} · {manifest.Sessions.Count} {(isCodex ? "thread" : "session")} · {agentName} {string.Join(", ", manifest.AgentVersions)}");
+    Console.WriteLine($"Package: {manifest.SourceMachine} · {manifest.SourceProjectPath} · {Units(manifest.Sessions.Count, isCodex)} · {agentName} {string.Join(", ", manifest.AgentVersions)}");
     var plan = await porter.PlanImportAsync(request, null, ct);
     Console.WriteLine(CliText.Format("Cli_Target", plan.LocalProjectPath));
     Console.WriteLine();
@@ -186,7 +186,7 @@ static async Task<int> ImportAsync(CliArgs cli, CancellationToken ct)
     }
 
     Console.WriteLine();
-    Console.WriteLine(CliText.Format("Cli_Untouched", plan.UntouchedLocalSessions, plan.FilesToBackup.Count));
+    Console.WriteLine(CliText.Format("Cli_Untouched", CliText.FormatCount("Count_Session", plan.UntouchedLocalSessions), plan.FilesToBackup.Count));
     foreach (var w in plan.Warnings)
     {
         Console.WriteLine("  " + CliText.Format("Cli_Warning", w));
@@ -249,7 +249,7 @@ static async Task<int> MarkdownAsync(CliArgs cli, CancellationToken ct)
     var result = await exporter.ExportAsync(new MarkdownExportRequest(project, session, output, options), progress, ct);
     progress.Finish();
     Console.WriteLine(CliText.Format("Cli_Created", result.OutputPath));
-    Console.WriteLine("  " + CliText.Format("Cli_MarkdownSummary", result.Turns, result.Characters.ToString("N0", AppLanguage.Culture)));
+    Console.WriteLine("  " + CliText.Format("Cli_MarkdownSummary", CliText.FormatCount("Count_Turn", result.Turns), result.Characters.ToString("N0", AppLanguage.Culture)));
     foreach (var warning in result.Warnings)
     {
         Console.WriteLine("  " + CliText.Format("Cli_Warning", warning));
@@ -305,6 +305,8 @@ static bool IsTempSandbox(string path)
         throw new PorterException(CliText.Get("Cli_SandboxUnverified"), ex);
     }
 }
+
+static string Units(int count, bool isCodex) => CliText.FormatCount(isCodex ? "Count_Thread" : "Count_Session", count);
 
 static string FormatBytes(long bytes) => bytes switch
 {

@@ -58,6 +58,9 @@ public static class Format
             : t.Value.ToLocalTime().ToString("dd/MM/yyyy", Culture);
     }
 
+    /// <summary>"3 sessions" / "1 session" (English plural; Vietnamese has none). <paramref name="unit"/> is "session" or "thread".</summary>
+    public static string Units(long n, string unit) => AppText.FormatCount(unit == "thread" ? "Count_Thread" : "Count_Session", n);
+
     public static string ShortId(string id) => id.Length > 8 ? id[..8] : id;
 
     private static string Count(int n, string oneKey, string manyKey) =>

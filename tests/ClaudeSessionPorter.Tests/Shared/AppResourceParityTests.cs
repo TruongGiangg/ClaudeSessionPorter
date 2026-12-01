@@ -33,7 +33,8 @@ public sealed class AppResourceParityTests
         var vi = Load("AppStringsVi.resx");
 
         Assert.NotEmpty(en);
-        Assert.Empty(en.Keys.Except(vi.Keys));
+        // "_One" keys are English singular forms (see ResourceText.FormatCount); Vietnamese has no plural.
+        Assert.Empty(en.Keys.Where(k => !k.EndsWith("_One", StringComparison.Ordinal)).Except(vi.Keys));
         Assert.Empty(vi.Keys.Except(en.Keys));
     }
 

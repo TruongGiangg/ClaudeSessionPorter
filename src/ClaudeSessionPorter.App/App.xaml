@@ -15,6 +15,7 @@
       <views:NullToCollapsedConverter x:Key="NullToCollapsed"/>
       <views:InverseBoolConverter x:Key="InverseBool"/>
       <views:RelativeTimeConverter x:Key="RelativeTime"/>
+      <views:SessionCountConverter x:Key="SessionCount"/>
 
       <!-- Page ViewModel → View -->
       <DataTemplate DataType="{x:Type vm:ProjectsViewModel}">

@@ -32,4 +32,15 @@ public sealed class ResourceText
 
     /// <summary>Formats a string with <c>{0}</c> placeholders using the current language's culture.</summary>
     public string Format(string key, params object?[] args) => string.Format(AppLanguage.Culture, Get(key), args);
+
+    /// <summary>
+    /// Like <see cref="Format"/> but for strings whose first argument is a count: when the count is 1 and the
+    /// current language defines <c>{key}_One</c>, that singular form is used (English only; Vietnamese has no plural).
+    /// </summary>
+    public string FormatCount(string key, long count, params object?[] extraArgs)
+    {
+        var manager = AppLanguage.Current == AppLanguage.Vietnamese ? _vi : _en;
+        var template = count == 1 ? manager.GetString(key + "_One", CultureInfo.InvariantCulture) : null;
+        return string.Format(AppLanguage.Culture, template ?? Get(key), [count, .. extraArgs]);
+    }
 }

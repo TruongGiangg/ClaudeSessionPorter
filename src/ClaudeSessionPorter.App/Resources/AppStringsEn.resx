@@ -44,7 +44,7 @@
   <data name="Projects_SaveMarkdownTitle" xml:space="preserve"><value>Save Markdown file</value></data>
   <data name="Projects_MdExportingTitle" xml:space="preserve"><value>Exporting Markdown…</value></data>
   <data name="Projects_MdExportingNote" xml:space="preserve"><value>Source data is read-only. Cancelling deletes the half-written file.</value></data>
-  <data name="Projects_MdDone" xml:space="preserve"><value>Created {0} · {1} turns · {2} characters</value></data>
+  <data name="Projects_MdDone" xml:space="preserve"><value>Created {0} · {1} · {2} characters</value></data>
   <data name="Projects_MdFailed" xml:space="preserve"><value>Markdown export failed: {0}</value></data>
   <data name="Projects_KpiSelected" xml:space="preserve"><value>Selected</value></data>
   <data name="Projects_KpiTotalLines" xml:space="preserve"><value>Total selected lines</value></data>
@@ -169,7 +169,7 @@
   <data name="ExportDone_Verify" xml:space="preserve"><value>Verification</value></data>
   <data name="ExportDone_Sha" xml:space="preserve"><value>sha256 matches source</value></data>
   <data name="ExportDone_Hint" xml:space="preserve"><value>Take the file to the other machine (USB, OneDrive…), then open Session Porter → Import.</value></data>
-  <data name="ExportDone_ContentText" xml:space="preserve"><value>{0} {1} · {2} files</value></data>
+  <data name="ExportDone_ContentText" xml:space="preserve"><value>{0} · {1}</value></data>
   <data name="Markdown_Title" xml:space="preserve"><value>Export Markdown</value></data>
   <data name="Markdown_Header" xml:space="preserve"><value>Export conversation to Markdown</value></data>
   <data name="Markdown_ChooseSave" xml:space="preserve"><value>Choose where to save…</value></data>
@@ -201,4 +201,16 @@
   <data name="Time_DaysAgo" xml:space="preserve"><value>{0} days ago</value></data>
   <data name="Time_OneWeekAgo" xml:space="preserve"><value>1 week ago</value></data>
   <data name="Time_WeeksAgo" xml:space="preserve"><value>{0} weeks ago</value></data>
+  <data name="Count_Session" xml:space="preserve"><value>{0} sessions</value></data>
+  <data name="Count_Session_One" xml:space="preserve"><value>{0} session</value></data>
+  <data name="Count_Thread" xml:space="preserve"><value>{0} threads</value></data>
+  <data name="Count_Thread_One" xml:space="preserve"><value>{0} thread</value></data>
+  <data name="Count_File" xml:space="preserve"><value>{0} files</value></data>
+  <data name="Count_File_One" xml:space="preserve"><value>{0} file</value></data>
+  <data name="Count_Turn" xml:space="preserve"><value>{0} turns</value></data>
+  <data name="Count_Turn_One" xml:space="preserve"><value>{0} turn</value></data>
+  <data name="Projects_ListFooter_One" xml:space="preserve"><value>{0} project · read from {1}</value></data>
+  <data name="Settings_FoundProjects_One" xml:space="preserve"><value>found · {0} project</value></data>
+  <data name="Import_UntouchedText_One" xml:space="preserve"><value>{0} session exists only on this machine</value></data>
+  <data name="Import_ApplyHintBackup_One" xml:space="preserve"><value>{0} file that will be replaced gets backed up before writing.</value></data>
 </root>

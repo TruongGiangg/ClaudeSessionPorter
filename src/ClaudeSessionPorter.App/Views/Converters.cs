@@ -41,3 +41,13 @@ public sealed class NullToCollapsedConverter : IValueConverter
     public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) =>
         throw new NotSupportedException();
 }
+
+/// <summary>Session count → "3 sessions" / "1 session" (localized plural).</summary>
+public sealed class SessionCountConverter : IValueConverter
+{
+    public object Convert(object? value, Type targetType, object parameter, CultureInfo culture) =>
+        Services.Format.Units(System.Convert.ToInt64(value ?? 0, CultureInfo.InvariantCulture), "session");
+
+    public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) =>
+        throw new NotSupportedException();
+}

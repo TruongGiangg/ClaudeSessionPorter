@@ -10,7 +10,7 @@ public sealed partial class ExportDoneViewModel
     public ExportDoneViewModel(ExportResult result, string unit)
     {
         PackagePath = result.PackagePath;
-        ContentText = AppText.Format("ExportDone_ContentText", result.SessionCount, unit, result.FileCount);
+        ContentText = AppText.Format("ExportDone_ContentText", Format.Units(result.SessionCount, unit), AppText.FormatCount("Count_File", result.FileCount));
         SizeText = Format.Bytes(result.PackageBytes);
         Warnings = result.Warnings ?? [];
     }

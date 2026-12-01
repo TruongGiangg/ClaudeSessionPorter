@@ -86,7 +86,7 @@ public sealed partial class ImportViewModel : ObservableObject
 
     public string ExportedAtText => Manifest is null ? "" : Manifest.ExportedAt.ToLocalTime().ToString("dd/MM/yyyy HH:mm");
 
-    public string SessionCountText => Manifest is null ? "" : $"{Manifest.Sessions.Count} {(IsCodexPackage ? "thread" : "session")}";
+    public string SessionCountText => Manifest is null ? "" : Format.Units(Manifest.Sessions.Count, IsCodexPackage ? "thread" : "session");
 
     public string VersionsText => Manifest is null ? "" : string.Join(", ", Manifest.AgentVersions);
 
@@ -151,7 +151,7 @@ public sealed partial class ImportViewModel : ObservableObject
 
     public string ApplyHint => AgentRunning
         ? AppText.Format("Import_ApplyHintRunning", AgentText)
-        : _plan is null ? "" : AppText.Format("Import_ApplyHintBackup", _plan.FilesToBackup.Count);
+        : _plan is null ? "" : AppText.FormatCount("Import_ApplyHintBackup", _plan.FilesToBackup.Count);
 
     // ---------- step 3 ----------
     [ObservableProperty]
@@ -405,7 +405,7 @@ public sealed partial class ImportViewModel : ObservableObject
         _plan = plan;
         _filter = null;
         LocalProjectPath = plan.LocalProjectPath;
-        UntouchedText = AppText.Format("Import_UntouchedText", plan.UntouchedLocalSessions);
+        UntouchedText = AppText.FormatCount("Import_UntouchedText", plan.UntouchedLocalSessions);
         Warnings.Clear();
         foreach (var w in plan.Warnings)
         {
