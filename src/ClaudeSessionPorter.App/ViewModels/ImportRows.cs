@@ -5,7 +5,7 @@ using CommunityToolkit.Mvvm.Input;
 
 namespace ClaudeSessionPorter.App.ViewModels;
 
-/// <summary>Merge actions grouped the way the UI shows them (copied and skipped conflicts share "Rẽ nhánh").</summary>
+/// <summary>Merge actions grouped the way the UI shows them (copied and skipped conflicts share "Diverged").</summary>
 public enum PlanGroup
 {
     Added,
@@ -47,8 +47,8 @@ public sealed class PlanRowViewModel(PlannedSessionAction action)
 
     public string? ConflictOutcome => Action.Action switch
     {
-        MergeAction.ConflictSkipped => "→ bỏ qua",
-        MergeAction.ConflictCopied => "→ session mới",
+        MergeAction.ConflictSkipped => AppText.Get("Plan_ConflictSkipped"),
+        MergeAction.ConflictCopied => AppText.Get("Plan_ConflictCopied"),
         _ => null,
     };
 
@@ -91,15 +91,15 @@ public sealed partial class MappingRowViewModel(Action<MappingRowViewModel> remo
 /// <summary>Import step indicator state.</summary>
 public sealed record StepState(string Number, string Label, string Tag);
 
-/// <summary>Vietnamese labels of the merge groups.</summary>
+/// <summary>Localized labels of the merge groups.</summary>
 public static class ImportLabels
 {
     public static string For(PlanGroup g) => g switch
     {
-        PlanGroup.Added => "Thêm mới",
-        PlanGroup.Extended => "Nối tiếp",
-        PlanGroup.Unchanged => "Không đổi",
-        PlanGroup.Kept => "Giữ bản máy này",
-        _ => "Rẽ nhánh",
+        PlanGroup.Added => AppText.Get("Plan_Added"),
+        PlanGroup.Extended => AppText.Get("Plan_Extended"),
+        PlanGroup.Unchanged => AppText.Get("Plan_Unchanged"),
+        PlanGroup.Kept => AppText.Get("Plan_Kept"),
+        _ => AppText.Get("Plan_Conflict"),
     };
 }

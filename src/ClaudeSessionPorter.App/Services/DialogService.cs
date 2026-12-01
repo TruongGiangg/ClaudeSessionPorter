@@ -97,7 +97,7 @@ public sealed class DialogService
         }
         catch (Exception ex) when (ex is System.ComponentModel.Win32Exception or InvalidOperationException)
         {
-            AppLog.Error($"Không mở được Explorer cho {path}", ex);
+            AppLog.Error($"Cannot open Explorer for {path}", ex);
         }
     }
 

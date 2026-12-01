@@ -1,6 +1,7 @@
 <UserControl x:Class="ClaudeSessionPorter.App.Views.ImportView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:svc="clr-namespace:ClaudeSessionPorter.App.Services"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:vm="clr-namespace:ClaudeSessionPorter.App.ViewModels"
@@ -11,25 +12,25 @@
     <Border DockPanel.Dock="Bottom" Style="{StaticResource FooterBand}" Visibility="{Binding IsStep1, Converter={StaticResource BoolToVisibility}}">
       <DockPanel>
         <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
-          <Button Style="{StaticResource FlatButton}" Content="Làm lại" Command="{Binding ResetCommand}" Margin="{StaticResource InlineGap}"/>
-          <Button Style="{StaticResource AccentButton}" Content="Xem kế hoạch" Command="{Binding PlanCommand}"/>
+          <Button Style="{StaticResource FlatButton}" Content="{svc:Loc Import_StartOver}" Command="{Binding ResetCommand}" Margin="{StaticResource InlineGap}"/>
+          <Button Style="{StaticResource AccentButton}" Content="{svc:Loc Import_ViewPlan}" Command="{Binding PlanCommand}"/>
         </StackPanel>
-        <TextBlock Style="{StaticResource Text.Secondary}" VerticalAlignment="Center" Text="Chưa ghi gì — bước tiếp theo chỉ lập kế hoạch (dry-run)."/>
+        <TextBlock Style="{StaticResource Text.Secondary}" VerticalAlignment="Center" Text="{svc:Loc Import_Step1Footer}"/>
       </DockPanel>
     </Border>
     <Border DockPanel.Dock="Bottom" Style="{StaticResource FooterBand}" Visibility="{Binding IsStep2, Converter={StaticResource BoolToVisibility}}">
       <DockPanel>
         <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
-          <Button Style="{StaticResource FlatButton}" Content="Quay lại" Command="{Binding BackCommand}" Margin="{StaticResource InlineGap}"/>
-          <Button Style="{StaticResource AccentButton}" Content="Áp dụng" Command="{Binding ApplyCommand}"/>
+          <Button Style="{StaticResource FlatButton}" Content="{svc:Loc Common_Back}" Command="{Binding BackCommand}" Margin="{StaticResource InlineGap}"/>
+          <Button Style="{StaticResource AccentButton}" Content="{svc:Loc Import_Apply}" Command="{Binding ApplyCommand}"/>
         </StackPanel>
         <TextBlock Style="{StaticResource Text.Secondary}" VerticalAlignment="Center" Text="{Binding ApplyHint}"/>
       </DockPanel>
     </Border>
     <Border DockPanel.Dock="Bottom" Style="{StaticResource FooterBand}" Visibility="{Binding IsStep3, Converter={StaticResource BoolToVisibility}}">
       <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-        <Button Style="{StaticResource FlatButton}" Content="Import package khác" Command="{Binding ResetCommand}" Margin="{StaticResource InlineGap}"/>
-        <Button Style="{StaticResource AccentButton}" Content="Xong" Command="{Binding ResetCommand}"/>
+        <Button Style="{StaticResource FlatButton}" Content="{svc:Loc Import_AnotherPackage}" Command="{Binding ResetCommand}" Margin="{StaticResource InlineGap}"/>
+        <Button Style="{StaticResource AccentButton}" Content="{svc:Loc Common_Done}" Command="{Binding ResetCommand}"/>
       </StackPanel>
     </Border>
 
@@ -66,7 +67,7 @@
         </ContentControl>
 
         <StackPanel Visibility="{Binding IsWorking, Converter={StaticResource BoolToVisibility}}" Margin="{StaticResource CardGap}">
-          <TextBlock Style="{StaticResource Text.Secondary}" Text="Đang đọc package và so sánh với máy này…" Margin="{StaticResource LabelGap}"/>
+          <TextBlock Style="{StaticResource Text.Secondary}" Text="{svc:Loc Import_Working}" Margin="{StaticResource LabelGap}"/>
           <ProgressBar IsIndeterminate="{Binding IsWorking}"/>
         </StackPanel>
 

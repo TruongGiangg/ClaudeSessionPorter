@@ -4,4 +4,201 @@
   <resheader name="version"><value>2.0</value></resheader>
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Common_Cancel" xml:space="preserve"><value>Huỷ</value></data>
+  <data name="Common_Save" xml:space="preserve"><value>Lưu</value></data>
+  <data name="Common_Back" xml:space="preserve"><value>Quay lại</value></data>
+  <data name="Common_Done" xml:space="preserve"><value>Xong</value></data>
+  <data name="Common_Open" xml:space="preserve"><value>Mở</value></data>
+  <data name="Common_Browse" xml:space="preserve"><value>Chọn…</value></data>
+  <data name="Common_OpenFolder" xml:space="preserve"><value>Mở thư mục</value></data>
+  <data name="Common_Dismiss" xml:space="preserve"><value>Ẩn</value></data>
+  <data name="Common_CodexConfigError" xml:space="preserve"><value>Không mở được cấu hình Codex.</value></data>
+  <data name="Header_Subtitle" xml:space="preserve"><value>Chuyển project &amp; session Claude Code / Codex giữa các máy và tài khoản</value></data>
+  <data name="Header_ThisMachine" xml:space="preserve"><value>Máy này:</value></data>
+  <data name="Header_RecheckProcesses" xml:space="preserve"><value>Kiểm tra lại process</value></data>
+  <data name="Nav_Settings" xml:space="preserve"><value>Cài đặt</value></data>
+  <data name="Chip_Running" xml:space="preserve"><value>đang chạy</value></data>
+  <data name="Chip_Stopped" xml:space="preserve"><value>đã tắt</value></data>
+  <data name="Projects_ExportMarkdown" xml:space="preserve"><value>Xuất Markdown…</value></data>
+  <data name="Projects_ExportMarkdownTip" xml:space="preserve"><value>Chọn một dòng trong bảng, rồi xuất hội thoại ra file .md để dán sang agent kia</value></data>
+  <data name="Projects_PackageWarning" xml:space="preserve"><value>Package chứa toàn bộ nội dung chat (có thể có secret bạn đã dán). Không gửi lên dịch vụ công khai.</value></data>
+  <data name="Projects_SearchTip" xml:space="preserve"><value>Tìm theo tên hoặc đường dẫn</value></data>
+  <data name="Projects_Loading" xml:space="preserve"><value>Đang đọc dữ liệu trên máy…</value></data>
+  <data name="Projects_EmptyTitle" xml:space="preserve"><value>Không có project để hiển thị</value></data>
+  <data name="Projects_ListHint" xml:space="preserve"><value>Tích chọn để Export · bấm vào một dòng rồi “Xuất Markdown…” để lấy ngữ cảnh chat</value></data>
+  <data name="Projects_SelectAllTip" xml:space="preserve"><value>Chọn / bỏ chọn tất cả</value></data>
+  <data name="Projects_ColTitle" xml:space="preserve"><value>Tiêu đề</value></data>
+  <data name="Projects_ColUpdated" xml:space="preserve"><value>Cập nhật</value></data>
+  <data name="Projects_ColLines" xml:space="preserve"><value>Dòng</value></data>
+  <data name="Projects_ChildThreads" xml:space="preserve"><value>Thread con</value></data>
+  <data name="Projects_SidebarYes" xml:space="preserve"><value>có</value></data>
+  <data name="Projects_CliOnly" xml:space="preserve"><value>chỉ CLI</value></data>
+  <data name="Projects_AgentUnsupported" xml:space="preserve"><value>Agent này chưa được hỗ trợ.</value></data>
+  <data name="Projects_ListFooter" xml:space="preserve"><value>{0} project · đọc từ {1}</value></data>
+  <data name="Projects_EmptyNoProjects" xml:space="preserve"><value>Chưa có project nào trong dữ liệu {0} trên máy này.</value></data>
+  <data name="Projects_EmptyNoFolder" xml:space="preserve"><value>Chưa thấy thư mục {0}. Kiểm tra đường dẫn trong Cài đặt hoặc dùng Import.</value></data>
+  <data name="Projects_SavePackageTitle" xml:space="preserve"><value>Lưu package</value></data>
+  <data name="Projects_ExportingTitle" xml:space="preserve"><value>Đang export…</value></data>
+  <data name="Projects_ExportingNote" xml:space="preserve"><value>Huỷ sẽ xoá file package đang tạo dở.</value></data>
+  <data name="Projects_ExportFailed" xml:space="preserve"><value>Export thất bại: {0}</value></data>
+  <data name="Projects_SaveMarkdownTitle" xml:space="preserve"><value>Lưu file Markdown</value></data>
+  <data name="Projects_MdExportingTitle" xml:space="preserve"><value>Đang xuất Markdown…</value></data>
+  <data name="Projects_MdExportingNote" xml:space="preserve"><value>Chỉ đọc dữ liệu nguồn. Huỷ sẽ xoá file đang tạo dở.</value></data>
+  <data name="Projects_MdDone" xml:space="preserve"><value>Đã tạo {0} · {1} lượt · {2} ký tự</value></data>
+  <data name="Projects_MdFailed" xml:space="preserve"><value>Xuất Markdown thất bại: {0}</value></data>
+  <data name="Projects_KpiSelected" xml:space="preserve"><value>Đã chọn</value></data>
+  <data name="Projects_KpiTotalLines" xml:space="preserve"><value>Tổng dòng đã chọn</value></data>
+  <data name="Projects_KpiSize" xml:space="preserve"><value>Dung lượng ước tính</value></data>
+  <data name="Settings_Reset" xml:space="preserve"><value>Khôi phục mặc định</value></data>
+  <data name="Settings_CliDirLabel" xml:space="preserve"><value>Thư mục CLI (CLAUDE_CONFIG_DIR, mặc định %USERPROFILE%\.claude)</value></data>
+  <data name="Settings_DesktopDirLabel" xml:space="preserve"><value>Dữ liệu sidebar Claude Desktop (claude-code-sessions)</value></data>
+  <data name="Settings_CodexHomeLabel" xml:space="preserve"><value>CODEX_HOME (mặc định %USERPROFILE%\.codex)</value></data>
+  <data name="Settings_BackupDirLabel" xml:space="preserve"><value>Thư mục backup (file bị thay khi import được zip vào đây)</value></data>
+  <data name="Settings_VersionsHeader" xml:space="preserve"><value>Phiên bản</value></data>
+  <data name="Settings_ClaudeTested" xml:space="preserve"><value>Claude Code đã test</value></data>
+  <data name="Settings_ClaudeObserved" xml:space="preserve"><value>Claude trên máy</value></data>
+  <data name="Settings_LanguageHeader" xml:space="preserve"><value>Ngôn ngữ</value></data>
+  <data name="Settings_LanguageLabel" xml:space="preserve"><value>Ngôn ngữ giao diện</value></data>
+  <data name="Settings_LanguageHint" xml:space="preserve"><value>Có hiệu lực sau khi khởi động lại ứng dụng.</value></data>
+  <data name="Settings_LanguageAuto" xml:space="preserve"><value>Tự động (theo Windows)</value></data>
+  <data name="Settings_NotFound" xml:space="preserve"><value>không tìm thấy</value></data>
+  <data name="Settings_FoundProjects" xml:space="preserve"><value>tìm thấy · {0} project</value></data>
+  <data name="Settings_NoBuckets" xml:space="preserve"><value>không có bucket</value></data>
+  <data name="Settings_Accounts" xml:space="preserve"><value>{0} tài khoản</value></data>
+  <data name="Settings_Unreadable" xml:space="preserve"><value>không đọc được</value></data>
+  <data name="Settings_TestedImportAllowed" xml:space="preserve"><value>đã test · cho phép import</value></data>
+  <data name="Settings_NotTested" xml:space="preserve"><value>chưa test</value></data>
+  <data name="Settings_InvalidConfig" xml:space="preserve"><value>cấu hình không hợp lệ</value></data>
+  <data name="Settings_NoData" xml:space="preserve"><value>chưa có dữ liệu</value></data>
+  <data name="Settings_Ready" xml:space="preserve"><value>sẵn sàng</value></data>
+  <data name="Settings_CheckVersion" xml:space="preserve"><value>cần kiểm tra phiên bản</value></data>
+  <data name="Settings_PickCliTitle" xml:space="preserve"><value>Thư mục Claude Code (.claude)</value></data>
+  <data name="Settings_PickDesktopTitle" xml:space="preserve"><value>Thư mục claude-code-sessions của Claude Desktop</value></data>
+  <data name="Settings_PickBackupTitle" xml:space="preserve"><value>Thư mục backup</value></data>
+  <data name="Settings_OpenBackupFailed" xml:space="preserve"><value>Không mở được thư mục backup: {0}</value></data>
+  <data name="Settings_Saved" xml:space="preserve"><value>Đã lưu. Danh sách project được tải lại.</value></data>
+  <data name="Settings_SaveFailed" xml:space="preserve"><value>Không lưu được cài đặt: {0}</value></data>
+  <data name="Import_StartOver" xml:space="preserve"><value>Làm lại</value></data>
+  <data name="Import_ViewPlan" xml:space="preserve"><value>Xem kế hoạch</value></data>
+  <data name="Import_Step1Footer" xml:space="preserve"><value>Chưa ghi gì — bước tiếp theo chỉ lập kế hoạch (dry-run).</value></data>
+  <data name="Import_Apply" xml:space="preserve"><value>Áp dụng</value></data>
+  <data name="Import_AnotherPackage" xml:space="preserve"><value>Import package khác</value></data>
+  <data name="Import_Working" xml:space="preserve"><value>Đang đọc package và so sánh với máy này…</value></data>
+  <data name="Import_Step1Title" xml:space="preserve"><value>Package &amp; đường dẫn</value></data>
+  <data name="Import_Step2Title" xml:space="preserve"><value>Kế hoạch merge</value></data>
+  <data name="Import_Step3Title" xml:space="preserve"><value>Kết quả</value></data>
+  <data name="Import_ChooseFile" xml:space="preserve"><value>Chọn file…</value></data>
+  <data name="Import_ChooseFileHint" xml:space="preserve"><value>Chọn file .cspkg.zip được export từ máy khác.</value></data>
+  <data name="Import_SourceMachine" xml:space="preserve"><value>Máy nguồn</value></data>
+  <data name="Import_SourceProject" xml:space="preserve"><value>Project nguồn</value></data>
+  <data name="Import_ExportedAt" xml:space="preserve"><value>Xuất lúc</value></data>
+  <data name="Import_Count" xml:space="preserve"><value>Số lượng</value></data>
+  <data name="Import_AllowUntested" xml:space="preserve"><value>Cho phép phiên bản chưa được kiểm thử</value></data>
+  <data name="Import_TargetHeader" xml:space="preserve"><value>Đích trên máy này</value></data>
+  <data name="Import_TargetLabelCodex" xml:space="preserve"><value>Đích import Codex</value></data>
+  <data name="Import_TargetLabelClaude" xml:space="preserve"><value>Tài khoản Claude Desktop (bucket sidebar)</value></data>
+  <data name="Import_SwitchAccountHint" xml:space="preserve"><value>Đổi tài khoản trên cùng máy: chọn bucket của tài khoản kia, giữ nguyên đường dẫn.</value></data>
+  <data name="Import_ConflictLabel" xml:space="preserve"><value>Khi một session đã làm tiếp ở cả hai máy (rẽ nhánh)</value></data>
+  <data name="Import_KeepLocal" xml:space="preserve"><value>Giữ bản máy này</value></data>
+  <data name="Import_KeepLocalDesc" xml:space="preserve"><value>Bỏ qua bản trong package</value></data>
+  <data name="Import_AddAsNew" xml:space="preserve"><value>Thêm thành session mới</value></data>
+  <data name="Import_AddAsNewDesc" xml:space="preserve"><value>ID mới, tiêu đề “(imported …)”</value></data>
+  <data name="Import_CreateSidebar" xml:space="preserve"><value>Tạo mục sidebar cho session chỉ có ở CLI</value></data>
+  <data name="Import_Experimental" xml:space="preserve"><value>thử nghiệm</value></data>
+  <data name="Import_MapHint" xml:space="preserve"><value>Chỉ đổi trường metadata (cwd, gitAnchors…), không đổi nội dung chat</value></data>
+  <data name="Import_MapHeader" xml:space="preserve"><value>Map đường dẫn</value></data>
+  <data name="Import_MapSource" xml:space="preserve"><value>Đường dẫn ở máy nguồn</value></data>
+  <data name="Import_MapTarget" xml:space="preserve"><value>Đường dẫn ở máy này</value></data>
+  <data name="Import_PickFolderTip" xml:space="preserve"><value>Chọn folder</value></data>
+  <data name="Import_RemoveMapTip" xml:space="preserve"><value>Bỏ map này</value></data>
+  <data name="Import_AddMap" xml:space="preserve"><value>+ Thêm map (submodule, worktree ở ổ khác…)</value></data>
+  <data name="Import_Recheck" xml:space="preserve"><value>Kiểm tra lại</value></data>
+  <data name="Import_CannotApply" xml:space="preserve"><value>Không thể áp dụng kế hoạch này</value></data>
+  <data name="Import_FilterTip" xml:space="preserve"><value>Bấm để lọc bảng</value></data>
+  <data name="Import_ColName" xml:space="preserve"><value>Tên</value></data>
+  <data name="Import_ColAction" xml:space="preserve"><value>Hành động</value></data>
+  <data name="Import_ColLines" xml:space="preserve"><value>Dòng (máy này → package)</value></data>
+  <data name="Import_ColDetail" xml:space="preserve"><value>Chi tiết</value></data>
+  <data name="Import_Destination" xml:space="preserve"><value>Đích</value></data>
+  <data name="Import_Untouched" xml:space="preserve"><value>Không động tới</value></data>
+  <data name="Import_VerifyHeader" xml:space="preserve"><value>Kiểm tra sau import</value></data>
+  <data name="Import_VerifyRemaining" xml:space="preserve"><value>Đường dẫn cũ còn sót</value></data>
+  <data name="Import_VerifyIntact" xml:space="preserve"><value>Session cũ còn nguyên</value></data>
+  <data name="Import_VerifyDesktop" xml:space="preserve"><value>Mục sidebar mới</value></data>
+  <data name="Import_VerifyMalformed" xml:space="preserve"><value>Dòng lỗi giữ nguyên</value></data>
+  <data name="Import_BackupHeader" xml:space="preserve"><value>Backup trước khi ghi</value></data>
+  <data name="Import_OpenBackup" xml:space="preserve"><value>Mở thư mục backup</value></data>
+  <data name="Import_NextSteps" xml:space="preserve"><value>Bước tiếp theo</value></data>
+  <data name="Import_NextStepTerminalLabel" xml:space="preserve"><value>2. Hoặc ở terminal:</value></data>
+  <data name="Import_RunningTitle" xml:space="preserve"><value>{0} đang chạy — chưa thể ghi</value></data>
+  <data name="Import_RunningInstructionsCodex" xml:space="preserve"><value>Đóng Codex Desktop và các tiến trình Codex đang chạy rồi bấm Kiểm tra lại.</value></data>
+  <data name="Import_RunningInstructionsClaude" xml:space="preserve"><value>Đóng Claude Desktop và mọi terminal đang chạy claude rồi bấm Kiểm tra lại.</value></data>
+  <data name="Import_ApplyHintRunning" xml:space="preserve"><value>Đóng {0} rồi bấm Kiểm tra lại để mở khoá Áp dụng.</value></data>
+  <data name="Import_ApplyHintBackup" xml:space="preserve"><value>Sẽ backup {0} file bị thay trước khi ghi.</value></data>
+  <data name="Import_ResultTitle" xml:space="preserve"><value>Đã import vào {0}</value></data>
+  <data name="Import_ResultNoDeleted" xml:space="preserve"><value>Không có session nào bị xoá.</value></data>
+  <data name="Import_NoBackupNeeded" xml:space="preserve"><value>Không cần backup (không có file nào bị thay).</value></data>
+  <data name="Import_NextStepDesktopCodex" xml:space="preserve"><value>1. Mở Codex Desktop, chọn project đích và tìm thread đã import.</value></data>
+  <data name="Import_NextStepDesktopClaude" xml:space="preserve"><value>1. Mở Claude Desktop → chọn project → session mới nằm trong sidebar.</value></data>
+  <data name="Import_NextStepTerminal" xml:space="preserve"><value>cd "{0}" rồi chạy {1}</value></data>
+  <data name="Import_NextStepMissingCodex" xml:space="preserve"><value>3. Nếu chưa thấy thread, kiểm tra Codex đang dùng đúng CODEX_HOME đã chọn khi import.</value></data>
+  <data name="Import_NextStepMissingClaude" xml:space="preserve"><value>3. Nếu không thấy session, kiểm tra đúng tài khoản Claude Desktop đã chọn ở bước 1.</value></data>
+  <data name="Import_ChoosePackageTitle" xml:space="preserve"><value>Chọn package</value></data>
+  <data name="Import_PackageAgentUnsupported" xml:space="preserve"><value>Package thuộc agent chưa được hỗ trợ.</value></data>
+  <data name="Import_ReadPackageFailed" xml:space="preserve"><value>Không đọc được package: {0}</value></data>
+  <data name="Import_PickProjectFolderTitle" xml:space="preserve"><value>Chọn folder project ở máy này</value></data>
+  <data name="Import_PlanFailed" xml:space="preserve"><value>Không lập được kế hoạch: {0}</value></data>
+  <data name="Import_ApplyingTitle" xml:space="preserve"><value>Đang áp dụng import…</value></data>
+  <data name="Import_ApplyingNote" xml:space="preserve"><value>Có thể huỷ trong lúc backup. Khi đã bắt đầu ghi thì không huỷ được.</value></data>
+  <data name="Import_CancelledBeforeWrite" xml:space="preserve"><value>Đã huỷ trước khi ghi. Dữ liệu chưa thay đổi.</value></data>
+  <data name="Import_ApplyFailed" xml:space="preserve"><value>Import thất bại: {0}. File đã thay có trong backup.</value></data>
+  <data name="Import_UntouchedText" xml:space="preserve"><value>{0} session chỉ có ở máy này</value></data>
+  <data name="Import_ReadTargetsFailed" xml:space="preserve"><value>Không đọc được đích import {0}: {1}</value></data>
+  <data name="Import_TargetExists" xml:space="preserve"><value>Folder tồn tại ở máy này. Bước tiếp theo sẽ cho biết session nào thêm mới, nối tiếp hay giữ nguyên — không xoá session nào.</value></data>
+  <data name="Import_TargetMissing" xml:space="preserve"><value>Folder chưa có ở máy này (vẫn import được; hãy lấy source code về đúng đường dẫn này để làm tiếp).</value></data>
+  <data name="Plan_Added" xml:space="preserve"><value>Thêm mới</value></data>
+  <data name="Plan_Extended" xml:space="preserve"><value>Nối tiếp</value></data>
+  <data name="Plan_Unchanged" xml:space="preserve"><value>Không đổi</value></data>
+  <data name="Plan_Kept" xml:space="preserve"><value>Giữ bản máy này</value></data>
+  <data name="Plan_Conflict" xml:space="preserve"><value>Rẽ nhánh</value></data>
+  <data name="Plan_ConflictSkipped" xml:space="preserve"><value>→ bỏ qua</value></data>
+  <data name="Plan_ConflictCopied" xml:space="preserve"><value>→ session mới</value></data>
+  <data name="ExportDone_Title" xml:space="preserve"><value>Đã tạo package</value></data>
+  <data name="ExportDone_Content" xml:space="preserve"><value>Nội dung</value></data>
+  <data name="ExportDone_Size" xml:space="preserve"><value>Dung lượng</value></data>
+  <data name="ExportDone_Verify" xml:space="preserve"><value>Kiểm tra</value></data>
+  <data name="ExportDone_Sha" xml:space="preserve"><value>sha256 khớp nguồn</value></data>
+  <data name="ExportDone_Hint" xml:space="preserve"><value>Mang file sang máy kia (USB, OneDrive…) rồi mở Session Porter → Import.</value></data>
+  <data name="ExportDone_ContentText" xml:space="preserve"><value>{0} {1} · {2} file</value></data>
+  <data name="Markdown_Title" xml:space="preserve"><value>Xuất Markdown</value></data>
+  <data name="Markdown_Header" xml:space="preserve"><value>Xuất hội thoại ra Markdown</value></data>
+  <data name="Markdown_ChooseSave" xml:space="preserve"><value>Chọn nơi lưu…</value></data>
+  <data name="Markdown_IntroBefore" xml:space="preserve"><value>Tạo file .md để dán hoặc đính kèm vào</value></data>
+  <data name="Markdown_IntroAfter" xml:space="preserve"><value>làm ngữ cảnh khởi đầu. Không phải chuyển session để resume, và không ghi gì vào dữ liệu của app nào.</value></data>
+  <data name="Markdown_Redact" xml:space="preserve"><value>Che khoá API / token / đường dẫn thư mục home</value></data>
+  <data name="Markdown_Summary" xml:space="preserve"><value>Thêm tóm tắt nhanh ở đầu file</value></data>
+  <data name="Markdown_IncludeTools" xml:space="preserve"><value>Giữ kết quả công cụ đầy đủ (mặc định rút gọn)</value></data>
+  <data name="Markdown_LastTurns" xml:space="preserve"><value>Chỉ lấy N lượt cuối</value></data>
+  <data name="Markdown_MaxChars" xml:space="preserve"><value>Giới hạn tổng số ký tự</value></data>
+  <data name="Markdown_Footer" xml:space="preserve"><value>File có thể chứa secret bạn từng dán vào chat. Việc che chỉ theo mẫu nên có thể sót; hãy đọc lại trước khi chia sẻ.</value></data>
+  <data name="Markdown_ErrLastTurns" xml:space="preserve"><value>Số lượt cuối phải là số nguyên dương.</value></data>
+  <data name="Markdown_ErrMaxChars" xml:space="preserve"><value>Giới hạn ký tự phải là số nguyên dương.</value></data>
+  <data name="Progress_Preparing" xml:space="preserve"><value>Đang chuẩn bị…</value></data>
+  <data name="Progress_StepN" xml:space="preserve"><value>Bước {0}/{1}</value></data>
+  <data name="Progress_FileCount" xml:space="preserve"><value>{0}/{1} file</value></data>
+  <data name="Progress_Cancelling" xml:space="preserve"><value>Đang huỷ…</value></data>
+  <data name="App_UnexpectedError" xml:space="preserve"><value>Có lỗi không mong đợi. Chi tiết đã được ghi vào log:
+{0}
+
+{1}</value></data>
+  <data name="Time_Never" xml:space="preserve"><value>chưa có hoạt động</value></data>
+  <data name="Time_JustNow" xml:space="preserve"><value>vừa xong</value></data>
+  <data name="Time_OneMinuteAgo" xml:space="preserve"><value>1 phút trước</value></data>
+  <data name="Time_MinutesAgo" xml:space="preserve"><value>{0} phút trước</value></data>
+  <data name="Time_OneHourAgo" xml:space="preserve"><value>1 giờ trước</value></data>
+  <data name="Time_HoursAgo" xml:space="preserve"><value>{0} giờ trước</value></data>
+  <data name="Time_Yesterday" xml:space="preserve"><value>hôm qua</value></data>
+  <data name="Time_DaysAgo" xml:space="preserve"><value>{0} ngày trước</value></data>
+  <data name="Time_OneWeekAgo" xml:space="preserve"><value>1 tuần trước</value></data>
+  <data name="Time_WeeksAgo" xml:space="preserve"><value>{0} tuần trước</value></data>
 </root>

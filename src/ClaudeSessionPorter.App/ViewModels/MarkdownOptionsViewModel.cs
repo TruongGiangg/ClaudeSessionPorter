@@ -1,3 +1,4 @@
+using ClaudeSessionPorter.App.Services;
 using ClaudeSessionPorter.Core.Markdown;
 using ClaudeSessionPorter.Core.Shared.Contracts;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -5,7 +6,7 @@ using CommunityToolkit.Mvvm.Input;
 
 namespace ClaudeSessionPorter.App.ViewModels;
 
-/// <summary>Options dialog of "Xuất Markdown". <see cref="Accepted"/> is set when the user continues.</summary>
+/// <summary>Options dialog of "Export Markdown". <see cref="Accepted"/> is set when the user continues.</summary>
 public sealed partial class MarkdownOptionsViewModel : ObservableObject
 {
     public MarkdownOptionsViewModel(string sessionTitle, AgentKind source)
@@ -49,8 +50,8 @@ public sealed partial class MarkdownOptionsViewModel : ObservableObject
     public bool IsValid => ValidationMessage is null;
 
     public string? ValidationMessage =>
-        LimitToLastTurns && !IsPositive(LastTurnsText) ? "Số lượt cuối phải là số nguyên dương."
-        : LimitLength && !IsPositive(MaxCharsText) ? "Giới hạn ký tự phải là số nguyên dương."
+        LimitToLastTurns && !IsPositive(LastTurnsText) ? AppText.Get("Markdown_ErrLastTurns")
+        : LimitLength && !IsPositive(MaxCharsText) ? AppText.Get("Markdown_ErrMaxChars")
         : null;
 
     partial void OnLimitToLastTurnsChanged(bool value) => OnPropertyChanged(nameof(ValidationMessage));

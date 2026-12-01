@@ -14,7 +14,7 @@ public sealed class InverseBoolToVisibilityConverter : IValueConverter
         value is Visibility.Collapsed;
 }
 
-/// <summary>DateTimeOffset? → "2 giờ trước" / "hôm qua" (Vietnamese relative time).</summary>
+/// <summary>DateTimeOffset? → "2 hours ago" / "yesterday" (localized relative time).</summary>
 public sealed class RelativeTimeConverter : IValueConverter
 {
     public object Convert(object? value, Type targetType, object parameter, CultureInfo culture) =>

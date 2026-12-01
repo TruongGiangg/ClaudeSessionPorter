@@ -4,4 +4,201 @@
   <resheader name="version"><value>2.0</value></resheader>
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Common_Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Common_Save" xml:space="preserve"><value>Save</value></data>
+  <data name="Common_Back" xml:space="preserve"><value>Back</value></data>
+  <data name="Common_Done" xml:space="preserve"><value>Done</value></data>
+  <data name="Common_Open" xml:space="preserve"><value>Open</value></data>
+  <data name="Common_Browse" xml:space="preserve"><value>Browse…</value></data>
+  <data name="Common_OpenFolder" xml:space="preserve"><value>Open folder</value></data>
+  <data name="Common_Dismiss" xml:space="preserve"><value>Dismiss</value></data>
+  <data name="Common_CodexConfigError" xml:space="preserve"><value>Cannot open the Codex configuration.</value></data>
+  <data name="Header_Subtitle" xml:space="preserve"><value>Move Claude Code / Codex projects &amp; sessions between machines and accounts</value></data>
+  <data name="Header_ThisMachine" xml:space="preserve"><value>This machine:</value></data>
+  <data name="Header_RecheckProcesses" xml:space="preserve"><value>Recheck processes</value></data>
+  <data name="Nav_Settings" xml:space="preserve"><value>Settings</value></data>
+  <data name="Chip_Running" xml:space="preserve"><value>running</value></data>
+  <data name="Chip_Stopped" xml:space="preserve"><value>not running</value></data>
+  <data name="Projects_ExportMarkdown" xml:space="preserve"><value>Export Markdown…</value></data>
+  <data name="Projects_ExportMarkdownTip" xml:space="preserve"><value>Select a row in the table, then export the conversation to a .md file to paste into the other agent</value></data>
+  <data name="Projects_PackageWarning" xml:space="preserve"><value>A package contains the full chat content (it may include secrets you pasted). Do not upload it to public services.</value></data>
+  <data name="Projects_SearchTip" xml:space="preserve"><value>Search by name or path</value></data>
+  <data name="Projects_Loading" xml:space="preserve"><value>Reading data on this machine…</value></data>
+  <data name="Projects_EmptyTitle" xml:space="preserve"><value>No projects to show</value></data>
+  <data name="Projects_ListHint" xml:space="preserve"><value>Tick sessions to Export · click a row, then “Export Markdown…” to get the chat context</value></data>
+  <data name="Projects_SelectAllTip" xml:space="preserve"><value>Select / deselect all</value></data>
+  <data name="Projects_ColTitle" xml:space="preserve"><value>Title</value></data>
+  <data name="Projects_ColUpdated" xml:space="preserve"><value>Updated</value></data>
+  <data name="Projects_ColLines" xml:space="preserve"><value>Lines</value></data>
+  <data name="Projects_ChildThreads" xml:space="preserve"><value>Child threads</value></data>
+  <data name="Projects_SidebarYes" xml:space="preserve"><value>yes</value></data>
+  <data name="Projects_CliOnly" xml:space="preserve"><value>CLI only</value></data>
+  <data name="Projects_AgentUnsupported" xml:space="preserve"><value>This agent is not supported yet.</value></data>
+  <data name="Projects_ListFooter" xml:space="preserve"><value>{0} projects · read from {1}</value></data>
+  <data name="Projects_EmptyNoProjects" xml:space="preserve"><value>No projects in the {0} data on this machine yet.</value></data>
+  <data name="Projects_EmptyNoFolder" xml:space="preserve"><value>Folder {0} not found. Check the path in Settings or use Import.</value></data>
+  <data name="Projects_SavePackageTitle" xml:space="preserve"><value>Save package</value></data>
+  <data name="Projects_ExportingTitle" xml:space="preserve"><value>Exporting…</value></data>
+  <data name="Projects_ExportingNote" xml:space="preserve"><value>Cancelling deletes the half-written package file.</value></data>
+  <data name="Projects_ExportFailed" xml:space="preserve"><value>Export failed: {0}</value></data>
+  <data name="Projects_SaveMarkdownTitle" xml:space="preserve"><value>Save Markdown file</value></data>
+  <data name="Projects_MdExportingTitle" xml:space="preserve"><value>Exporting Markdown…</value></data>
+  <data name="Projects_MdExportingNote" xml:space="preserve"><value>Source data is read-only. Cancelling deletes the half-written file.</value></data>
+  <data name="Projects_MdDone" xml:space="preserve"><value>Created {0} · {1} turns · {2} characters</value></data>
+  <data name="Projects_MdFailed" xml:space="preserve"><value>Markdown export failed: {0}</value></data>
+  <data name="Projects_KpiSelected" xml:space="preserve"><value>Selected</value></data>
+  <data name="Projects_KpiTotalLines" xml:space="preserve"><value>Total selected lines</value></data>
+  <data name="Projects_KpiSize" xml:space="preserve"><value>Estimated size</value></data>
+  <data name="Settings_Reset" xml:space="preserve"><value>Restore defaults</value></data>
+  <data name="Settings_CliDirLabel" xml:space="preserve"><value>CLI folder (CLAUDE_CONFIG_DIR, default %USERPROFILE%\.claude)</value></data>
+  <data name="Settings_DesktopDirLabel" xml:space="preserve"><value>Claude Desktop sidebar data (claude-code-sessions)</value></data>
+  <data name="Settings_CodexHomeLabel" xml:space="preserve"><value>CODEX_HOME (default %USERPROFILE%\.codex)</value></data>
+  <data name="Settings_BackupDirLabel" xml:space="preserve"><value>Backup folder (files replaced during import are zipped here)</value></data>
+  <data name="Settings_VersionsHeader" xml:space="preserve"><value>Versions</value></data>
+  <data name="Settings_ClaudeTested" xml:space="preserve"><value>Claude Code tested</value></data>
+  <data name="Settings_ClaudeObserved" xml:space="preserve"><value>Claude on this machine</value></data>
+  <data name="Settings_LanguageHeader" xml:space="preserve"><value>Language</value></data>
+  <data name="Settings_LanguageLabel" xml:space="preserve"><value>Interface language</value></data>
+  <data name="Settings_LanguageHint" xml:space="preserve"><value>Takes effect after restarting the app.</value></data>
+  <data name="Settings_LanguageAuto" xml:space="preserve"><value>Auto (follow Windows)</value></data>
+  <data name="Settings_NotFound" xml:space="preserve"><value>not found</value></data>
+  <data name="Settings_FoundProjects" xml:space="preserve"><value>found · {0} projects</value></data>
+  <data name="Settings_NoBuckets" xml:space="preserve"><value>no buckets</value></data>
+  <data name="Settings_Accounts" xml:space="preserve"><value>{0} accounts</value></data>
+  <data name="Settings_Unreadable" xml:space="preserve"><value>unreadable</value></data>
+  <data name="Settings_TestedImportAllowed" xml:space="preserve"><value>tested · import allowed</value></data>
+  <data name="Settings_NotTested" xml:space="preserve"><value>not tested</value></data>
+  <data name="Settings_InvalidConfig" xml:space="preserve"><value>invalid configuration</value></data>
+  <data name="Settings_NoData" xml:space="preserve"><value>no data yet</value></data>
+  <data name="Settings_Ready" xml:space="preserve"><value>ready</value></data>
+  <data name="Settings_CheckVersion" xml:space="preserve"><value>version check needed</value></data>
+  <data name="Settings_PickCliTitle" xml:space="preserve"><value>Claude Code folder (.claude)</value></data>
+  <data name="Settings_PickDesktopTitle" xml:space="preserve"><value>Claude Desktop claude-code-sessions folder</value></data>
+  <data name="Settings_PickBackupTitle" xml:space="preserve"><value>Backup folder</value></data>
+  <data name="Settings_OpenBackupFailed" xml:space="preserve"><value>Cannot open the backup folder: {0}</value></data>
+  <data name="Settings_Saved" xml:space="preserve"><value>Saved. The project list was reloaded.</value></data>
+  <data name="Settings_SaveFailed" xml:space="preserve"><value>Could not save settings: {0}</value></data>
+  <data name="Import_StartOver" xml:space="preserve"><value>Start over</value></data>
+  <data name="Import_ViewPlan" xml:space="preserve"><value>View plan</value></data>
+  <data name="Import_Step1Footer" xml:space="preserve"><value>Nothing is written yet — the next step only builds a plan (dry-run).</value></data>
+  <data name="Import_Apply" xml:space="preserve"><value>Apply</value></data>
+  <data name="Import_AnotherPackage" xml:space="preserve"><value>Import another package</value></data>
+  <data name="Import_Working" xml:space="preserve"><value>Reading the package and comparing with this machine…</value></data>
+  <data name="Import_Step1Title" xml:space="preserve"><value>Package &amp; paths</value></data>
+  <data name="Import_Step2Title" xml:space="preserve"><value>Merge plan</value></data>
+  <data name="Import_Step3Title" xml:space="preserve"><value>Result</value></data>
+  <data name="Import_ChooseFile" xml:space="preserve"><value>Choose file…</value></data>
+  <data name="Import_ChooseFileHint" xml:space="preserve"><value>Choose a .cspkg.zip file exported from another machine.</value></data>
+  <data name="Import_SourceMachine" xml:space="preserve"><value>Source machine</value></data>
+  <data name="Import_SourceProject" xml:space="preserve"><value>Source project</value></data>
+  <data name="Import_ExportedAt" xml:space="preserve"><value>Exported at</value></data>
+  <data name="Import_Count" xml:space="preserve"><value>Count</value></data>
+  <data name="Import_AllowUntested" xml:space="preserve"><value>Allow untested versions</value></data>
+  <data name="Import_TargetHeader" xml:space="preserve"><value>Target on this machine</value></data>
+  <data name="Import_TargetLabelCodex" xml:space="preserve"><value>Codex import target</value></data>
+  <data name="Import_TargetLabelClaude" xml:space="preserve"><value>Claude Desktop account (sidebar bucket)</value></data>
+  <data name="Import_SwitchAccountHint" xml:space="preserve"><value>Switching accounts on the same machine: pick the other account's bucket and keep the path unchanged.</value></data>
+  <data name="Import_ConflictLabel" xml:space="preserve"><value>When a session was continued on both machines (diverged)</value></data>
+  <data name="Import_KeepLocal" xml:space="preserve"><value>Keep this machine's version</value></data>
+  <data name="Import_KeepLocalDesc" xml:space="preserve"><value>Skip the version in the package</value></data>
+  <data name="Import_AddAsNew" xml:space="preserve"><value>Add as a new session</value></data>
+  <data name="Import_AddAsNewDesc" xml:space="preserve"><value>New ID, title “(imported …)”</value></data>
+  <data name="Import_CreateSidebar" xml:space="preserve"><value>Create sidebar entries for CLI-only sessions</value></data>
+  <data name="Import_Experimental" xml:space="preserve"><value>experimental</value></data>
+  <data name="Import_MapHint" xml:space="preserve"><value>Only metadata fields change (cwd, gitAnchors…), never the chat content</value></data>
+  <data name="Import_MapHeader" xml:space="preserve"><value>Path mapping</value></data>
+  <data name="Import_MapSource" xml:space="preserve"><value>Path on the source machine</value></data>
+  <data name="Import_MapTarget" xml:space="preserve"><value>Path on this machine</value></data>
+  <data name="Import_PickFolderTip" xml:space="preserve"><value>Choose folder</value></data>
+  <data name="Import_RemoveMapTip" xml:space="preserve"><value>Remove this mapping</value></data>
+  <data name="Import_AddMap" xml:space="preserve"><value>+ Add mapping (submodule, worktree on another drive…)</value></data>
+  <data name="Import_Recheck" xml:space="preserve"><value>Recheck</value></data>
+  <data name="Import_CannotApply" xml:space="preserve"><value>This plan cannot be applied</value></data>
+  <data name="Import_FilterTip" xml:space="preserve"><value>Click to filter the table</value></data>
+  <data name="Import_ColName" xml:space="preserve"><value>Name</value></data>
+  <data name="Import_ColAction" xml:space="preserve"><value>Action</value></data>
+  <data name="Import_ColLines" xml:space="preserve"><value>Lines (this machine → package)</value></data>
+  <data name="Import_ColDetail" xml:space="preserve"><value>Details</value></data>
+  <data name="Import_Destination" xml:space="preserve"><value>Destination</value></data>
+  <data name="Import_Untouched" xml:space="preserve"><value>Left untouched</value></data>
+  <data name="Import_VerifyHeader" xml:space="preserve"><value>Post-import checks</value></data>
+  <data name="Import_VerifyRemaining" xml:space="preserve"><value>Old paths remaining</value></data>
+  <data name="Import_VerifyIntact" xml:space="preserve"><value>Existing sessions intact</value></data>
+  <data name="Import_VerifyDesktop" xml:space="preserve"><value>New sidebar entries</value></data>
+  <data name="Import_VerifyMalformed" xml:space="preserve"><value>Malformed lines preserved</value></data>
+  <data name="Import_BackupHeader" xml:space="preserve"><value>Backup before writing</value></data>
+  <data name="Import_OpenBackup" xml:space="preserve"><value>Open backup folder</value></data>
+  <data name="Import_NextSteps" xml:space="preserve"><value>Next steps</value></data>
+  <data name="Import_NextStepTerminalLabel" xml:space="preserve"><value>2. Or in a terminal:</value></data>
+  <data name="Import_RunningTitle" xml:space="preserve"><value>{0} is running — cannot write yet</value></data>
+  <data name="Import_RunningInstructionsCodex" xml:space="preserve"><value>Close Codex Desktop and any running Codex processes, then click Recheck.</value></data>
+  <data name="Import_RunningInstructionsClaude" xml:space="preserve"><value>Close Claude Desktop and every terminal running claude, then click Recheck.</value></data>
+  <data name="Import_ApplyHintRunning" xml:space="preserve"><value>Close {0}, then click Recheck to unlock Apply.</value></data>
+  <data name="Import_ApplyHintBackup" xml:space="preserve"><value>{0} files that will be replaced get backed up before writing.</value></data>
+  <data name="Import_ResultTitle" xml:space="preserve"><value>Imported into {0}</value></data>
+  <data name="Import_ResultNoDeleted" xml:space="preserve"><value>No sessions were deleted.</value></data>
+  <data name="Import_NoBackupNeeded" xml:space="preserve"><value>No backup needed (no files were replaced).</value></data>
+  <data name="Import_NextStepDesktopCodex" xml:space="preserve"><value>1. Open Codex Desktop, pick the target project and find the imported threads.</value></data>
+  <data name="Import_NextStepDesktopClaude" xml:space="preserve"><value>1. Open Claude Desktop → pick the project → the new sessions are in the sidebar.</value></data>
+  <data name="Import_NextStepTerminal" xml:space="preserve"><value>cd "{0}" then run {1}</value></data>
+  <data name="Import_NextStepMissingCodex" xml:space="preserve"><value>3. If you do not see the threads, check that Codex uses the same CODEX_HOME you picked for the import.</value></data>
+  <data name="Import_NextStepMissingClaude" xml:space="preserve"><value>3. If you do not see the sessions, check that you picked the right Claude Desktop account in step 1.</value></data>
+  <data name="Import_ChoosePackageTitle" xml:space="preserve"><value>Choose package</value></data>
+  <data name="Import_PackageAgentUnsupported" xml:space="preserve"><value>The package belongs to an agent that is not supported yet.</value></data>
+  <data name="Import_ReadPackageFailed" xml:space="preserve"><value>Could not read the package: {0}</value></data>
+  <data name="Import_PickProjectFolderTitle" xml:space="preserve"><value>Choose the project folder on this machine</value></data>
+  <data name="Import_PlanFailed" xml:space="preserve"><value>Could not build the plan: {0}</value></data>
+  <data name="Import_ApplyingTitle" xml:space="preserve"><value>Applying import…</value></data>
+  <data name="Import_ApplyingNote" xml:space="preserve"><value>You can cancel during backup. Once writing has started it cannot be cancelled.</value></data>
+  <data name="Import_CancelledBeforeWrite" xml:space="preserve"><value>Cancelled before writing. Your data is unchanged.</value></data>
+  <data name="Import_ApplyFailed" xml:space="preserve"><value>Import failed: {0}. Replaced files are in the backup.</value></data>
+  <data name="Import_UntouchedText" xml:space="preserve"><value>{0} sessions exist only on this machine</value></data>
+  <data name="Import_ReadTargetsFailed" xml:space="preserve"><value>Could not read the import target for {0}: {1}</value></data>
+  <data name="Import_TargetExists" xml:space="preserve"><value>The folder exists on this machine. The next step shows which sessions are added, extended or kept — no session is deleted.</value></data>
+  <data name="Import_TargetMissing" xml:space="preserve"><value>The folder does not exist on this machine (you can still import; get the source code onto this exact path to continue working).</value></data>
+  <data name="Plan_Added" xml:space="preserve"><value>Added</value></data>
+  <data name="Plan_Extended" xml:space="preserve"><value>Extended</value></data>
+  <data name="Plan_Unchanged" xml:space="preserve"><value>Unchanged</value></data>
+  <data name="Plan_Kept" xml:space="preserve"><value>Keep local</value></data>
+  <data name="Plan_Conflict" xml:space="preserve"><value>Diverged</value></data>
+  <data name="Plan_ConflictSkipped" xml:space="preserve"><value>→ skipped</value></data>
+  <data name="Plan_ConflictCopied" xml:space="preserve"><value>→ new session</value></data>
+  <data name="ExportDone_Title" xml:space="preserve"><value>Package created</value></data>
+  <data name="ExportDone_Content" xml:space="preserve"><value>Contents</value></data>
+  <data name="ExportDone_Size" xml:space="preserve"><value>Size</value></data>
+  <data name="ExportDone_Verify" xml:space="preserve"><value>Verification</value></data>
+  <data name="ExportDone_Sha" xml:space="preserve"><value>sha256 matches source</value></data>
+  <data name="ExportDone_Hint" xml:space="preserve"><value>Take the file to the other machine (USB, OneDrive…), then open Session Porter → Import.</value></data>
+  <data name="ExportDone_ContentText" xml:space="preserve"><value>{0} {1} · {2} files</value></data>
+  <data name="Markdown_Title" xml:space="preserve"><value>Export Markdown</value></data>
+  <data name="Markdown_Header" xml:space="preserve"><value>Export conversation to Markdown</value></data>
+  <data name="Markdown_ChooseSave" xml:space="preserve"><value>Choose where to save…</value></data>
+  <data name="Markdown_IntroBefore" xml:space="preserve"><value>Creates a .md file to paste or attach to</value></data>
+  <data name="Markdown_IntroAfter" xml:space="preserve"><value>as starting context. This is not a session transfer to resume, and nothing is written to any app's data.</value></data>
+  <data name="Markdown_Redact" xml:space="preserve"><value>Redact API keys / tokens / home-folder paths</value></data>
+  <data name="Markdown_Summary" xml:space="preserve"><value>Add a quick summary at the top</value></data>
+  <data name="Markdown_IncludeTools" xml:space="preserve"><value>Keep full tool results (shortened by default)</value></data>
+  <data name="Markdown_LastTurns" xml:space="preserve"><value>Only the last N turns</value></data>
+  <data name="Markdown_MaxChars" xml:space="preserve"><value>Limit total characters</value></data>
+  <data name="Markdown_Footer" xml:space="preserve"><value>The file may contain secrets you once pasted into the chat. Redaction is pattern-based and may miss some; review the file before sharing it.</value></data>
+  <data name="Markdown_ErrLastTurns" xml:space="preserve"><value>The last-turns count must be a positive integer.</value></data>
+  <data name="Markdown_ErrMaxChars" xml:space="preserve"><value>The character limit must be a positive integer.</value></data>
+  <data name="Progress_Preparing" xml:space="preserve"><value>Preparing…</value></data>
+  <data name="Progress_StepN" xml:space="preserve"><value>Step {0}/{1}</value></data>
+  <data name="Progress_FileCount" xml:space="preserve"><value>{0}/{1} files</value></data>
+  <data name="Progress_Cancelling" xml:space="preserve"><value>Cancelling…</value></data>
+  <data name="App_UnexpectedError" xml:space="preserve"><value>An unexpected error occurred. Details were written to the log:
+{0}
+
+{1}</value></data>
+  <data name="Time_Never" xml:space="preserve"><value>no activity yet</value></data>
+  <data name="Time_JustNow" xml:space="preserve"><value>just now</value></data>
+  <data name="Time_OneMinuteAgo" xml:space="preserve"><value>1 minute ago</value></data>
+  <data name="Time_MinutesAgo" xml:space="preserve"><value>{0} minutes ago</value></data>
+  <data name="Time_OneHourAgo" xml:space="preserve"><value>1 hour ago</value></data>
+  <data name="Time_HoursAgo" xml:space="preserve"><value>{0} hours ago</value></data>
+  <data name="Time_Yesterday" xml:space="preserve"><value>yesterday</value></data>
+  <data name="Time_DaysAgo" xml:space="preserve"><value>{0} days ago</value></data>
+  <data name="Time_OneWeekAgo" xml:space="preserve"><value>1 week ago</value></data>
+  <data name="Time_WeeksAgo" xml:space="preserve"><value>{0} weeks ago</value></data>
 </root>
