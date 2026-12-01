@@ -7,7 +7,7 @@ Plan: `plans/261130-claude-session-porter/plan.md`. Design: `docs/DESIGN.md`. Ap
 ## Two agents, one repo — file ownership (hard rule)
 | Agent | May edit |
 |---|---|
-| **Codex** | `src/ClaudeSessionPorter.Core/Codex/**`, `src/ClaudeSessionPorter.Core/Markdown/**` (Markdown handoff feature, both directions), `tests/ClaudeSessionPorter.Tests/Codex/**`, `tests/ClaudeSessionPorter.Tests/Markdown/**`, `tests/fixtures/codex/**`, `tests/fixtures/markdown/**`, `plans/reports/codex-*.md`, checkboxes/Status in `phase-04-*.md`, `phase-05-*.md` and `phase-07-*.md` |
+| **Codex** | `src/ClaudeSessionPorter.Core/Codex/**`, `src/ClaudeSessionPorter.Core/Markdown/**` (Markdown handoff feature, both directions), `tests/ClaudeSessionPorter.Tests/Codex/**`, `tests/ClaudeSessionPorter.Tests/Markdown/**`, `tests/fixtures/codex/**`, `tests/fixtures/markdown/**`, `plans/reports/codex-*.md`, `.github/**`, `CONTRIBUTING.md`, `SECURITY.md`, `CHANGELOG.md`, `packaging/**`, `docs/community/**`, checkboxes/Status in `phase-04-*.md`, `phase-05-*.md` and `phase-07-*.md` |
 | **Claude** | everything else (`Core/Shared/**` incl. `Shared/Contracts`, `Core/Claude/**`, `Cli/**`, `App/**`, other tests, `docs/**`, `*.sln`, `*.csproj`, `Directory.Build.props`, `plans/**`) |
 
 - Shared contract = `src/ClaudeSessionPorter.Core/Shared/Contracts/*`. Codex implements `CodexPorter : IAgentPorter`; CLI and WPF only talk to `IAgentPorter`.

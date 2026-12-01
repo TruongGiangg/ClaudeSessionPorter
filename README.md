@@ -1,79 +1,102 @@
 # Session Porter
 
-Công cụ Windows (C# / .NET 8) để **chuyển project và toàn bộ session của Claude Code / Codex** giữa các máy và giữa các tài khoản. Chuyển xong, session hiện trong Claude Desktop / CLI (và Codex) ở máy đích như đã làm tại chỗ.
+**English** · [Tiếng Việt](README.vi.md)
 
-- **Không bao giờ xoá session có sẵn.** Import chỉ thêm hoặc nối dài session; session local mới hơn luôn được giữ.
-- **Dry-run mặc định**, backup trước khi ghi, ghi nguyên tử (`.tmp` + move), từ chối chạy khi Claude/Codex đang mở.
-- Chỉ chuyển dữ liệu chat/metadata. **Không** chuyển source code, artifact, remote session hay connector (nằm trên server).
-- Nội dung chat không bị sửa đường dẫn; chỉ metadata (đường dẫn project, sidebar) được map sang máy mới.
+A Windows tool (C# / .NET 8) that **moves Claude Code and Codex projects together with all their sessions** between machines and between accounts. After the move, the sessions show up in Claude Desktop / the CLI (and Codex) on the target machine as if you had worked there all along.
 
-## Cài đặt
+Typical use: you work on a company PC, go home, and find your Claude/Codex history missing. Export on one machine, import on the other.
 
-Tải `SessionPorter-<version>-win-x64.msi` ở trang [Releases](https://github.com/TruongGiangg/ClaudeSessionPorter/releases) (self-contained, không cần cài .NET). Bộ cài có:
+![Session Porter main window](docs/images/main-window.png)
 
-| File | Vai trò |
+## Safety guarantees
+
+- **Never deletes existing sessions.** Import only adds sessions or extends them; a newer local session is always kept.
+- **Dry-run by default**, backup before writing, atomic writes (`.tmp` + move), and it refuses to run while Claude/Codex is open.
+- Only chat data and metadata move. Source code, artifacts, remote sessions and connectors (they live on the server) are **not** transferred.
+- Chat content is never rewritten; only metadata (project paths, sidebar entries) is mapped to the new machine.
+- Nothing is sent over the network. Everything stays on your disk.
+
+## Install
+
+Download `SessionPorter-<version>-win-x64.msi` from [Releases](https://github.com/TruongGiangg/ClaudeSessionPorter/releases) (self-contained, no .NET install needed). It installs:
+
+| File | Purpose |
 |---|---|
-| `SessionPorter.exe` | Ứng dụng WPF |
-| `csp.exe` | Công cụ dòng lệnh |
+| `SessionPorter.exe` | WPF desktop app |
+| `csp.exe` | Command-line tool |
 
-## Dùng giao diện
+Requires Windows 10/11 x64.
 
-1. **Project & Export**: chọn tab Claude Code hoặc Codex, chọn project, tích các session muốn mang đi, bấm **Export** để tạo package `.cspkg.zip`.
-2. **Import** (3 bước): chọn package, map đường dẫn project sang máy này và chọn tài khoản Claude Desktop đích, xem bảng kế hoạch dry-run (ADDED / UNCHANGED / EXTENDED / KEPT_LOCAL_NEWER / CONFLICT), rồi áp dụng. Có progress bar, huỷ được.
-3. **Xuất Markdown…**: bấm một dòng session rồi bấm nút này để lấy ngữ cảnh chat dạng `.md` cho agent khác (Claude → Codex hoặc ngược lại). Chỉ là file ngữ cảnh, không resume được session.
-4. **Cài đặt**: đường dẫn dữ liệu Claude/Codex và thông tin phiên bản.
+> The app UI is currently in Vietnamese; an English UI is planned.
 
-> Package và file Markdown chứa toàn bộ nội dung chat, có thể có secret bạn từng dán. Không gửi lên dịch vụ công khai. Tuỳ chọn "Che khoá API / token" chỉ che theo mẫu nên có thể sót; hãy đọc lại trước khi chia sẻ.
+## Using the app
 
-## Dùng dòng lệnh
+1. **Project & Export** – pick the Claude Code or Codex tab, select a project, tick the sessions to take along, click **Export** to create a `.cspkg.zip` package.
+2. **Import** (3 steps) – choose the package, map the project path to this machine and pick the target Claude Desktop account; review the dry-run merge plan (ADDED / UNCHANGED / EXTENDED / KEPT_LOCAL_NEWER / CONFLICT); apply. A progress dialog is shown and the operation can be cancelled.
+3. **Export Markdown…** – select a session row and click this button to produce a `.md` context file for the *other* agent (Claude → Codex or back). It is a context file only; the session is not resumable from it.
+4. **Settings** – data folders for Claude/Codex and version information.
+
+![Import wizard](docs/images/import.png)
+
+> Packages and Markdown files contain the full chat, which may include secrets you once pasted. Do not upload them to public services. The "redact keys/tokens" option is pattern-based and can miss things, so review the file before sharing.
+
+## Command line
 
 ```powershell
 csp list   [--agent claude|codex]
-csp export [--agent claude|codex] --project <đường dẫn project> --out <file.cspkg.zip> [--sessions id1,id2]
-csp import --package <file.cspkg.zip> --target <đường dẫn project ở máy này>
-           [--map "<cũ>=><mới>"] [--conflict skip|copy] [--allow-unknown-version]
+csp export [--agent claude|codex] --project <project path> --out <file.cspkg.zip> [--sessions id1,id2]
+csp import --package <file.cspkg.zip> --target <project path on this machine>
+           [--map "<old>=><new>"] [--conflict skip|copy] [--allow-unknown-version]
            [--backup-dir <path>] [--apply]
-csp markdown --agent claude|codex --project <đường dẫn> --session <id> --out <file.md>
+csp markdown --agent claude|codex --project <path> --session <id> --out <file.md>
            [--include-tools] [--max-chars N] [--from-turn N] [--last-turns N]
            [--include-subagents] [--redact] [--summary [N]]
 ```
 
-Import mặc định chỉ là dry-run; thêm `--apply` để ghi. Ví dụ chuyển một project từ máy công ty về nhà:
+Import is a dry-run unless you add `--apply`. Example – moving a project from the office PC to your home PC:
 
 ```powershell
-# Máy công ty
+# Office PC
 csp export --project E:\Work\MyProject --out MyProject.cspkg.zip
 
-# Máy nhà (xem trước, rồi áp dụng)
+# Home PC: preview first, then apply
 csp import --package MyProject.cspkg.zip --target D:\Dev\MyProject
 csp import --package MyProject.cspkg.zip --target D:\Dev\MyProject --apply
 ```
 
-## Phiên bản được hỗ trợ
+CLI messages are currently in Vietnamese.
 
-- Claude Code: đã kiểm thử với 2.1.330; package từ bản mới hơn sẽ cảnh báo và cần `--allow-unknown-version`.
-- Codex: kiểm tra phiên bản schema SQLite trước khi ghi.
+## Supported versions
 
-## Phát triển
+- Claude Code: tested with 2.1.330. Packages from newer versions trigger a warning and need `--allow-unknown-version`.
+- Codex: the SQLite schema version is checked before anything is written.
 
-Yêu cầu: .NET SDK 8.0.421 (`global.json`).
+These tools read **undocumented internal formats** of Claude Code and Codex, so a future release of either may break compatibility. Please open an issue if something changes.
+
+## Development
+
+Requires .NET SDK 8.0.421 (see `global.json`).
 
 ```powershell
 dotnet build ClaudeSessionPorter.sln
 dotnet test  ClaudeSessionPorter.sln
 ```
 
-Bộ cài MSI build bằng Advanced Installer: chạy `build-installer.cmd` (kết quả ở `installer/bin/`).
+The MSI is built with Advanced Installer: run `build-installer.cmd` (output in `installer/bin/`).
 
-Cấu trúc:
+Layout:
 
 ```
 src/ClaudeSessionPorter.Core   Logic: Shared, Claude, Codex, Markdown
 src/ClaudeSessionPorter.Cli    csp.exe
-src/ClaudeSessionPorter.App    WPF (theme VciDesignSystem)
-tests/                         xUnit + fixture đã ẩn danh
-docs/DESIGN.md                 Design system và mockup
-plans/                         Kế hoạch, báo cáo review
+src/ClaudeSessionPorter.App    WPF app (VciDesignSystem theme)
+tests/                         xUnit + anonymized fixtures
+docs/DESIGN.md                 Design system and mockup
+plans/                         Plans and review reports
 ```
 
-Test ghi dữ liệu chỉ chạy trong sandbox dưới `%TEMP%`, không bao giờ ghi vào `~\.claude` hay `~\.codex` thật.
+Tests that write data run only in sandboxes under `%TEMP%` and never touch your real `~\.claude` or `~\.codex`.
+
+## License
+
+[MIT](LICENSE)
