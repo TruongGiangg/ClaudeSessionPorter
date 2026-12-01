@@ -237,4 +237,5 @@
   <data name="Import_ResultFooter" xml:space="preserve"><value>Import complete.</value></data>
   <data name="Import_InvalidTargetPath" xml:space="preserve"><value>Enter a full Windows folder path.</value></data>
   <data name="Import_InvalidExtraMapping" xml:space="preserve"><value>Use full Windows folder paths for both sides of every additional mapping.</value></data>
+  <data name="Settings_Accounts_One" xml:space="preserve"><value>{0} account</value></data>
 </root>

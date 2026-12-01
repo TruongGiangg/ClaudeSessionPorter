@@ -24,9 +24,11 @@ Tải `SessionPorter-<version>-win-x64.msi` ở trang [Releases](https://github.
 ## Dùng giao diện
 
 1. **Project & Export**: chọn tab Claude Code hoặc Codex, chọn project, tích các session muốn mang đi, bấm **Export** để tạo package `.cspkg.zip`.
-2. **Import** (3 bước): chọn package, map đường dẫn project sang máy này và chọn tài khoản Claude Desktop đích, xem bảng kế hoạch dry-run (ADDED / UNCHANGED / EXTENDED / KEPT_LOCAL_NEWER / CONFLICT), rồi áp dụng. Có progress bar, huỷ được.
+2. **Import** (3 bước: *Chọn gói & đích → Xem trước → Kết quả*): chọn package, map đường dẫn project sang máy này và chọn tài khoản Claude Desktop đích, xem bảng kế hoạch dry-run (ADDED / UNCHANGED / EXTENDED / KEPT_LOCAL_NEWER / CONFLICT), rồi áp dụng. Có progress bar, huỷ được.
 3. **Xuất Markdown…**: bấm một dòng session rồi bấm nút này để lấy ngữ cảnh chat dạng `.md` cho agent khác (Claude → Codex hoặc ngược lại). Chỉ là file ngữ cảnh, không resume được session.
-4. **Cài đặt**: đường dẫn dữ liệu Claude/Codex và thông tin phiên bản.
+4. **Cài đặt**: thư mục dữ liệu và backup của Claude Code, Claude Desktop, Codex (có báo đã tìm thấy hay chưa), ngôn ngữ giao diện, và thông tin phiên bản/tương thích.
+
+![Cài đặt](docs/images/settings.vi.png)
 
 > Package và file Markdown chứa toàn bộ nội dung chat, có thể có secret bạn từng dán. Không gửi lên dịch vụ công khai. Tuỳ chọn "Che khoá API / token" chỉ che theo mẫu nên có thể sót; hãy đọc lại trước khi chia sẻ.
 

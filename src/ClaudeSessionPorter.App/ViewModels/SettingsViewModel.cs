@@ -122,7 +122,7 @@ public sealed partial class SettingsViewModel : ObservableObject
                 ClaudeDesktopStore.ListBuckets(paths).Count));
             CliStatus = projectCount < 0 ? AppText.Get("Settings_NotFound") : AppText.FormatCount("Settings_FoundProjects", projectCount);
             CliStatusTag = projectCount < 0 ? "error" : "added";
-            DesktopStatus = buckets == 0 ? AppText.Get("Settings_NoBuckets") : AppText.Format("Settings_Accounts", buckets);
+            DesktopStatus = buckets == 0 ? AppText.Get("Settings_NoBuckets") : AppText.FormatCount("Settings_Accounts", buckets);
             DesktopStatusTag = buckets == 0 ? "conflict" : "added";
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)

@@ -37,11 +37,11 @@ Requires Windows 10/11 x64.
 ## Using the app
 
 1. **Project & Export** – pick the Claude Code or Codex tab, select a project, tick the sessions to take along, click **Export** to create a `.cspkg.zip` package.
-2. **Import** (3 steps) – choose the package, map the project path to this machine and pick the target Claude Desktop account; review the dry-run merge plan (ADDED / UNCHANGED / EXTENDED / KEPT_LOCAL_NEWER / CONFLICT); apply. A progress dialog is shown and the operation can be cancelled.
+2. **Import** (3 steps: *Package and destination → Preview → Result*) – choose the package, map the project path to this machine and pick the target Claude Desktop account; review the dry-run merge plan (ADDED / UNCHANGED / EXTENDED / KEPT_LOCAL_NEWER / CONFLICT); apply. A progress dialog is shown and the operation can be cancelled.
 3. **Export Markdown…** – select a session row and click this button to produce a `.md` context file for the *other* agent (Claude → Codex or back). It is a context file only; the session is not resumable from it.
-4. **Settings** – data folders for Claude/Codex and version information.
+4. **Settings** – data and backup folders for Claude Code, Claude Desktop and Codex (each shows whether it was found), the interface language, and version/compatibility information.
 
-![Import wizard](docs/images/import.png)
+![Settings](docs/images/settings.png)
 
 > Packages and Markdown files contain the full chat, which may include secrets you once pasted. Do not upload them to public services. The "redact keys/tokens" option is pattern-based and can miss things, so review the file before sharing.
 
