@@ -4,6 +4,7 @@ using System.Reflection;
 using ClaudeSessionPorter.Core.Shared;
 using ClaudeSessionPorter.Core.Shared.Contracts;
 using ClaudeSessionPorter.Core.Shared.Packaging;
+using ClaudeSessionPorter.Core.Shared.Localization;
 
 namespace ClaudeSessionPorter.Core.Claude;
 
@@ -30,12 +31,12 @@ public static class ClaudePackageExporter
     public const string KeyBuckets = "sourceBuckets";
     public const string KeyDroppedPartialLines = "droppedPartialLines";
 
-    private static readonly string[] StepLabels =
+    private static string[] StepLabels =>
     [
-        "Đọc session & tính sha256",
-        "Chép memory & mục sidebar",
-        "Nén package .zip",
-        "Kiểm tra lại sha256",
+        CoreText.Get("Export_Step_Read"),
+        CoreText.Get("Export_Step_Copy"),
+        CoreText.Get("Export_Step_Zip"),
+        CoreText.Get("Export_Step_Verify"),
     ];
 
     public static async Task<ExportResult> ExportAsync(
@@ -78,7 +79,7 @@ public static class ClaudePackageExporter
             }
             catch (Exception ex) when (ex is FileNotFoundException or DirectoryNotFoundException)
             {
-                throw new PorterException($"Session {session.Title} vừa bị xoá khỏi máy trong lúc export. Hãy tải lại danh sách rồi export lại.", ex);
+                throw new PorterException(CoreText.Format("Export_SessionVanished", session.Title), ex);
             }
 
             if (transcript.DroppedTailBytes > 0)
@@ -147,7 +148,7 @@ public static class ClaudePackageExporter
 
         if (droppedPartial > 0)
         {
-            warnings.Add($"{droppedPartial} transcript đang được Claude ghi dở: đã bỏ dòng cuối chưa hoàn chỉnh.");
+            warnings.Add(CoreText.Format("Export_PartialLines", droppedPartial));
         }
 
         // Step 2: manifest + finish zip
@@ -194,12 +195,12 @@ public static class ClaudePackageExporter
         var missing = wanted.Except(selected.Select(s => s.SessionId), StringComparer.OrdinalIgnoreCase).ToList();
         if (missing.Count > 0)
         {
-            throw new PorterException($"Không tìm thấy session trong project: {string.Join(", ", missing)}");
+            throw new PorterException(CoreText.Format("Export_SessionsNotFound", string.Join(", ", missing)));
         }
 
         if (selected.Count == 0)
         {
-            throw new PorterException("Chưa chọn session nào để export.");
+            throw new PorterException(CoreText.Get("Export_NothingSelected"));
         }
 
         return selected;
@@ -218,7 +219,7 @@ public static class ClaudePackageExporter
                 var actual = await PackageReader.Sha256OfEntryAsync(archive, entry.Files[0], CancellationToken.None).ConfigureAwait(false);
                 if (!string.Equals(actual, entry.Sha256, StringComparison.OrdinalIgnoreCase))
                 {
-                    failure = $"sha256 của session {entry.Title} trong package không khớp nguồn.";
+                    failure = CoreText.Format("Export_ShaMismatch", entry.Title);
                     break;
                 }
 
@@ -227,7 +228,7 @@ public static class ClaudePackageExporter
         }
         catch (Exception ex) when (ex is IOException or InvalidDataException or PorterException)
         {
-            failure = $"Không kiểm tra lại được package: {ex.Message}";
+            failure = CoreText.Format("Export_VerifyFailed", ex.Message);
         }
 
         if (failure is null)
@@ -241,10 +242,10 @@ public static class ClaudePackageExporter
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            failure += $" Không xoá được file hỏng {packagePath}: {ex.Message}";
+            failure += " " + CoreText.Format("Export_DeleteBadFailed", packagePath, ex.Message);
         }
 
-        throw new PorterException(failure + " Package lỗi đã bị xoá, hãy export lại.");
+        throw new PorterException(failure + " " + CoreText.Get("Export_BadPackageDeleted"));
     }
 
     /// <summary>
@@ -271,7 +272,7 @@ public static class ClaudePackageExporter
         }
         catch (Exception ex) when (ex is FileNotFoundException or DirectoryNotFoundException)
         {
-            warnings.Add($"Bỏ qua file vừa bị xoá trong lúc export: {file}");
+            warnings.Add(CoreText.Format("Export_FileVanished", file));
             return false;
         }
         finally

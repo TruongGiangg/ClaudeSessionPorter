@@ -4,4 +4,80 @@
   <resheader name="version"><value>2.0</value></resheader>
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Desktop_SidebarBadFormat" xml:space="preserve"><value>Skipped a sidebar entry with an unexpected format: {0}</value></data>
+  <data name="Desktop_SidebarUnreadable" xml:space="preserve"><value>Skipped an unreadable sidebar entry: {0} ({1})</value></data>
+  <data name="Import_Step_Backup" xml:space="preserve"><value>Back up files that will be replaced</value></data>
+  <data name="Import_Step_Write" xml:space="preserve"><value>Rewrite paths &amp; write sessions</value></data>
+  <data name="Import_Step_Sidebar" xml:space="preserve"><value>Write Claude Desktop sidebar entries</value></data>
+  <data name="Import_Step_Verify" xml:space="preserve"><value>Verify after import</value></data>
+  <data name="Import_PlanHasBlockingErrors" xml:space="preserve"><value>The plan still has blocking errors: {0}</value></data>
+  <data name="Import_LocalDataChanged" xml:space="preserve"><value>Data on this machine changed since the plan was made. Review the plan again, then apply.</value></data>
+  <data name="Import_WriteFailed" xml:space="preserve"><value>Could not write {0}: {1}. You can restore from the backup.</value></data>
+  <data name="Plan_StepLabel" xml:space="preserve"><value>Read the package &amp; compare with this machine</value></data>
+  <data name="Plan_WrongAgent" xml:space="preserve"><value>This package belongs to {0}, not Claude Code.</value></data>
+  <data name="Plan_NoPathMap" xml:space="preserve"><value>The source project path {0} has no mapping to a path on this machine.</value></data>
+  <data name="Plan_UnmappedPaths" xml:space="preserve"><value>{0} paths outside the mappings were kept as they are (for example: {1}). Add a mapping if needed.</value></data>
+  <data name="Plan_BadSessionId" xml:space="preserve"><value>The package contains an invalid session id: {0}</value></data>
+  <data name="Plan_SessionCorrupt" xml:space="preserve"><value>Session “{0}” in the package is corrupted (sha256 mismatch).</value></data>
+  <data name="Note_New" xml:space="preserve"><value>New session</value></data>
+  <data name="Note_Identical" xml:space="preserve"><value>Identical</value></data>
+  <data name="Note_Extended" xml:space="preserve"><value>Source machine continued by {0} lines · this machine&apos;s copy is backed up</value></data>
+  <data name="Plan_LocalPartialLine" xml:space="preserve"><value>Session “{0}” on this machine has an incomplete last line (not valid JSON); that line will only remain in the backup file.</value></data>
+  <data name="Note_KeptLocalNewer" xml:space="preserve"><value>This machine continued the session; keeping this machine&apos;s copy</value></data>
+  <data name="Note_CopyExists" xml:space="preserve"><value>The copy from a previous import already exists</value></data>
+  <data name="Note_CopyModified" xml:space="preserve"><value>The copy from a previous import was edited on this machine; keeping it</value></data>
+  <data name="Note_DivergedCopied" xml:space="preserve"><value>Diverged after line {0} · added as a new session</value></data>
+  <data name="Note_DivergedKept" xml:space="preserve"><value>Diverged after line {0} · keeping this machine&apos;s copy</value></data>
+  <data name="Plan_SidebarOddName" xml:space="preserve"><value>Skipped a sidebar entry with an unexpected name in the package: {0}</value></data>
+  <data name="Plan_SidebarDeleted" xml:space="preserve"><value>The sidebar entry for “{0}” was deleted on this machine earlier; not recreating it.</value></data>
+  <data name="Plan_SidebarUnreadable" xml:space="preserve"><value>The sidebar entry for “{0}” in the package could not be read; skipped.</value></data>
+  <data name="Plan_MemoryDiffers" xml:space="preserve"><value>Memory {0} differs from this machine&apos;s copy: keeping this machine&apos;s copy; the package version is saved as {1} for you to merge.</value></data>
+  <data name="Plan_TargetUnreadable" xml:space="preserve"><value>Could not read {0} ({1}); keeping the file on this machine.</value></data>
+  <data name="Plan_FileDiffers" xml:space="preserve"><value>{0} on this machine differs from the package version (not a continuation); keeping this machine&apos;s copy.</value></data>
+  <data name="Plan_FileNotInSession" xml:space="preserve"><value>The package contains a file that does not belong to session {0}: {1}</value></data>
+  <data name="Plan_FolderOtherProject" xml:space="preserve"><value>The data folder {0} already belongs to another project ({1}). Two projects are never merged.</value></data>
+  <data name="Plan_BucketNotFound" xml:space="preserve"><value>Claude Desktop account {0} was not found on this machine.</value></data>
+  <data name="Plan_NoDesktopData" xml:space="preserve"><value>No Claude Desktop data found: importing for the Claude Code CLI only (no sidebar entries).</value></data>
+  <data name="Plan_ChooseBucket" xml:space="preserve"><value>This machine has {0} Claude Desktop accounts. Choose the target account.</value></data>
+  <data name="Plan_NewerVersion" xml:space="preserve"><value>The package was created by Claude Code {0}, newer than the tested version(s) ({1}).</value></data>
+  <data name="Plan_NewerVersionHint" xml:space="preserve"><value> Turn on “Allow untested versions” if you still want to import.</value></data>
+  <data name="Package_UnknownFile" xml:space="preserve"><value>The package contains an unexpected file: {0}. This package will not be imported.</value></data>
+  <data name="Package_NotFound" xml:space="preserve"><value>Package file not found: {0}</value></data>
+  <data name="Package_NotValid" xml:space="preserve"><value>Not a valid package file (corrupt zip): {0}</value></data>
+  <data name="Package_CannotOpen" xml:space="preserve"><value>Could not open package file {0}: {1}</value></data>
+  <data name="Package_MissingEntry" xml:space="preserve"><value>The package is missing file {0}.</value></data>
+  <data name="Package_EntryCorrupt" xml:space="preserve"><value>File {0} in the package is corrupted.</value></data>
+  <data name="Sidebar_NotObject" xml:space="preserve"><value>The sidebar entry is not a JSON object.</value></data>
+  <data name="Sidebar_Unreadable" xml:space="preserve"><value>The sidebar entry could not be read: {0}</value></data>
+  <data name="Export_Step_Read" xml:space="preserve"><value>Read sessions &amp; compute sha256</value></data>
+  <data name="Export_Step_Copy" xml:space="preserve"><value>Copy memory &amp; sidebar entries</value></data>
+  <data name="Export_Step_Zip" xml:space="preserve"><value>Compress the .zip package</value></data>
+  <data name="Export_Step_Verify" xml:space="preserve"><value>Re-verify sha256</value></data>
+  <data name="Export_SessionVanished" xml:space="preserve"><value>Session {0} was removed from this machine during export. Reload the list and export again.</value></data>
+  <data name="Export_PartialLines" xml:space="preserve"><value>{0} transcripts were still being written by Claude: the incomplete last line was dropped.</value></data>
+  <data name="Export_SessionsNotFound" xml:space="preserve"><value>Sessions not found in the project: {0}</value></data>
+  <data name="Export_NothingSelected" xml:space="preserve"><value>No sessions selected for export.</value></data>
+  <data name="Export_ShaMismatch" xml:space="preserve"><value>The sha256 of session {0} in the package does not match the source.</value></data>
+  <data name="Export_VerifyFailed" xml:space="preserve"><value>Could not re-verify the package: {0}</value></data>
+  <data name="Export_DeleteBadFailed" xml:space="preserve"><value>Could not delete the faulty file {0}: {1}</value></data>
+  <data name="Export_BadPackageDeleted" xml:space="preserve"><value>The faulty package was deleted; export again.</value></data>
+  <data name="Export_FileVanished" xml:space="preserve"><value>Skipped a file that was removed during export: {0}</value></data>
+  <data name="Porter_Untested" xml:space="preserve"><value>Claude Code {0} has not been tested: importing needs “Allow untested versions” turned on.</value></data>
+  <data name="Porter_OtherAccount" xml:space="preserve"><value>Other account ({0})</value></data>
+  <data name="Porter_InUse" xml:space="preserve"><value>(in use)</value></data>
+  <data name="Porter_ProjectNotFound" xml:space="preserve"><value>No Claude Code data found for project {0}.</value></data>
+  <data name="Package_BadPath" xml:space="preserve"><value>Invalid package file path: {0}</value></data>
+  <data name="Package_InsideClaudeDir" xml:space="preserve"><value>The package cannot be saved inside Claude&apos;s data folder ({0}). Choose another folder.</value></data>
+  <data name="Atomic_Appeared" xml:space="preserve"><value>File {0} appeared during the import; not overwriting it.</value></data>
+  <data name="Backup_Failed" xml:space="preserve"><value>Could not back up {0}: {1}. Nothing was written to your data.</value></data>
+  <data name="Package_UnsafePath" xml:space="preserve"><value>The package contains an unsafe path: {0}. This package will not be imported.</value></data>
+  <data name="Package_NoManifest" xml:space="preserve"><value>The package is missing manifest.json.</value></data>
+  <data name="Package_ManifestUnreadable" xml:space="preserve"><value>manifest.json could not be read.</value></data>
+  <data name="Package_ManifestEmpty" xml:space="preserve"><value>manifest.json is empty.</value></data>
+  <data name="Package_NewerFormat" xml:space="preserve"><value>The package uses format {0}; this version of the tool reads up to format {1}. Please update Session Porter.</value></data>
+  <data name="Package_AlreadyExists" xml:space="preserve"><value>The package file already exists: {0}. Choose another name.</value></data>
+  <data name="Package_CannotCreate" xml:space="preserve"><value>Could not create the package file at {0}: {1}</value></data>
+  <data name="Package_CannotFinish" xml:space="preserve"><value>Could not finish the package file {0}: {1}</value></data>
+  <data name="Package_Closed" xml:space="preserve"><value>The package has already been closed.</value></data>
+  <data name="Import_ClaudeRunning" xml:space="preserve"><value>Claude is running ({0}). Close Claude Desktop and every terminal running claude, then try again.</value></data>
 </root>

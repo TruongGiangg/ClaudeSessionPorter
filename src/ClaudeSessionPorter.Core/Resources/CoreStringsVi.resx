@@ -4,4 +4,80 @@
   <resheader name="version"><value>2.0</value></resheader>
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Desktop_SidebarBadFormat" xml:space="preserve"><value>Bỏ qua mục sidebar không đúng định dạng: {0}</value></data>
+  <data name="Desktop_SidebarUnreadable" xml:space="preserve"><value>Bỏ qua mục sidebar không đọc được: {0} ({1})</value></data>
+  <data name="Import_Step_Backup" xml:space="preserve"><value>Backup file sẽ bị thay</value></data>
+  <data name="Import_Step_Write" xml:space="preserve"><value>Đổi đường dẫn &amp; ghi session</value></data>
+  <data name="Import_Step_Sidebar" xml:space="preserve"><value>Ghi mục sidebar Claude Desktop</value></data>
+  <data name="Import_Step_Verify" xml:space="preserve"><value>Verify sau import</value></data>
+  <data name="Import_PlanHasBlockingErrors" xml:space="preserve"><value>Kế hoạch còn lỗi chặn: {0}</value></data>
+  <data name="Import_LocalDataChanged" xml:space="preserve"><value>Dữ liệu trên máy này đã thay đổi từ lúc xem kế hoạch. Hãy xem lại kế hoạch rồi áp dụng.</value></data>
+  <data name="Import_WriteFailed" xml:space="preserve"><value>Không ghi được {0}: {1}. Có thể khôi phục từ file backup.</value></data>
+  <data name="Plan_StepLabel" xml:space="preserve"><value>Đọc package &amp; so sánh với máy này</value></data>
+  <data name="Plan_WrongAgent" xml:space="preserve"><value>Package này là của {0}, không phải Claude Code.</value></data>
+  <data name="Plan_NoPathMap" xml:space="preserve"><value>Chưa map đường dẫn project nguồn {0} sang đường dẫn ở máy này.</value></data>
+  <data name="Plan_UnmappedPaths" xml:space="preserve"><value>{0} đường dẫn nằm ngoài các map được giữ nguyên (ví dụ: {1}). Thêm map nếu cần.</value></data>
+  <data name="Plan_BadSessionId" xml:space="preserve"><value>Package chứa session id không hợp lệ: {0}</value></data>
+  <data name="Plan_SessionCorrupt" xml:space="preserve"><value>Session “{0}” trong package bị hỏng (sha256 không khớp).</value></data>
+  <data name="Note_New" xml:space="preserve"><value>Session mới</value></data>
+  <data name="Note_Identical" xml:space="preserve"><value>Giống hệt</value></data>
+  <data name="Note_Extended" xml:space="preserve"><value>Máy nguồn làm tiếp {0} dòng · bản máy này được backup</value></data>
+  <data name="Plan_LocalPartialLine" xml:space="preserve"><value>Session “{0}” ở máy này có dòng cuối ghi dở (không phải JSON hoàn chỉnh): dòng đó chỉ còn trong file backup.</value></data>
+  <data name="Note_KeptLocalNewer" xml:space="preserve"><value>Máy này đã làm tiếp, giữ bản máy này</value></data>
+  <data name="Note_CopyExists" xml:space="preserve"><value>Bản copy của lần import trước đã có</value></data>
+  <data name="Note_CopyModified" xml:space="preserve"><value>Bản copy của lần import trước đã được sửa ở máy này, giữ nguyên</value></data>
+  <data name="Note_DivergedCopied" xml:space="preserve"><value>Rẽ nhánh sau dòng {0} · thêm thành session mới</value></data>
+  <data name="Note_DivergedKept" xml:space="preserve"><value>Rẽ nhánh sau dòng {0} · giữ bản máy này</value></data>
+  <data name="Plan_SidebarOddName" xml:space="preserve"><value>Bỏ qua mục sidebar có tên lạ trong package: {0}</value></data>
+  <data name="Plan_SidebarDeleted" xml:space="preserve"><value>Mục sidebar của “{0}” đã bị xoá trên máy này trước đó, không tạo lại.</value></data>
+  <data name="Plan_SidebarUnreadable" xml:space="preserve"><value>Mục sidebar của “{0}” trong package không đọc được, bỏ qua.</value></data>
+  <data name="Plan_MemoryDiffers" xml:space="preserve"><value>Memory {0} khác bản máy này: giữ bản máy này, bản từ package lưu thành {1} để bạn tự gộp.</value></data>
+  <data name="Plan_TargetUnreadable" xml:space="preserve"><value>Không đọc được {0} ({1}): giữ nguyên file ở máy này.</value></data>
+  <data name="Plan_FileDiffers" xml:space="preserve"><value>{0} ở máy này khác bản package (không phải nối tiếp): giữ bản máy này.</value></data>
+  <data name="Plan_FileNotInSession" xml:space="preserve"><value>Package chứa file không thuộc session {0}: {1}</value></data>
+  <data name="Plan_FolderOtherProject" xml:space="preserve"><value>Folder dữ liệu {0} đã thuộc project khác ({1}). Không trộn hai project.</value></data>
+  <data name="Plan_BucketNotFound" xml:space="preserve"><value>Không tìm thấy tài khoản Claude Desktop {0} trên máy này.</value></data>
+  <data name="Plan_NoDesktopData" xml:space="preserve"><value>Không thấy dữ liệu Claude Desktop: chỉ import cho Claude Code CLI (không tạo mục sidebar).</value></data>
+  <data name="Plan_ChooseBucket" xml:space="preserve"><value>Máy này có {0} tài khoản Claude Desktop. Hãy chọn tài khoản đích.</value></data>
+  <data name="Plan_NewerVersion" xml:space="preserve"><value>Package tạo bởi Claude Code {0}, mới hơn bản đã kiểm thử ({1}).</value></data>
+  <data name="Plan_NewerVersionHint" xml:space="preserve"><value> Bật “cho phép version chưa test” nếu vẫn muốn import.</value></data>
+  <data name="Package_UnknownFile" xml:space="preserve"><value>Package chứa file lạ: {0}. Không import package này.</value></data>
+  <data name="Package_NotFound" xml:space="preserve"><value>Không tìm thấy file package: {0}</value></data>
+  <data name="Package_NotValid" xml:space="preserve"><value>File không phải package hợp lệ (zip hỏng): {0}</value></data>
+  <data name="Package_CannotOpen" xml:space="preserve"><value>Không mở được file package {0}: {1}</value></data>
+  <data name="Package_MissingEntry" xml:space="preserve"><value>Package thiếu file {0}.</value></data>
+  <data name="Package_EntryCorrupt" xml:space="preserve"><value>File {0} trong package bị hỏng.</value></data>
+  <data name="Sidebar_NotObject" xml:space="preserve"><value>Mục sidebar không phải JSON object.</value></data>
+  <data name="Sidebar_Unreadable" xml:space="preserve"><value>Mục sidebar không đọc được: {0}</value></data>
+  <data name="Export_Step_Read" xml:space="preserve"><value>Đọc session &amp; tính sha256</value></data>
+  <data name="Export_Step_Copy" xml:space="preserve"><value>Chép memory &amp; mục sidebar</value></data>
+  <data name="Export_Step_Zip" xml:space="preserve"><value>Nén package .zip</value></data>
+  <data name="Export_Step_Verify" xml:space="preserve"><value>Kiểm tra lại sha256</value></data>
+  <data name="Export_SessionVanished" xml:space="preserve"><value>Session {0} vừa bị xoá khỏi máy trong lúc export. Hãy tải lại danh sách rồi export lại.</value></data>
+  <data name="Export_PartialLines" xml:space="preserve"><value>{0} transcript đang được Claude ghi dở: đã bỏ dòng cuối chưa hoàn chỉnh.</value></data>
+  <data name="Export_SessionsNotFound" xml:space="preserve"><value>Không tìm thấy session trong project: {0}</value></data>
+  <data name="Export_NothingSelected" xml:space="preserve"><value>Chưa chọn session nào để export.</value></data>
+  <data name="Export_ShaMismatch" xml:space="preserve"><value>sha256 của session {0} trong package không khớp nguồn.</value></data>
+  <data name="Export_VerifyFailed" xml:space="preserve"><value>Không kiểm tra lại được package: {0}</value></data>
+  <data name="Export_DeleteBadFailed" xml:space="preserve"><value>Không xoá được file hỏng {0}: {1}</value></data>
+  <data name="Export_BadPackageDeleted" xml:space="preserve"><value>Package lỗi đã bị xoá, hãy export lại.</value></data>
+  <data name="Export_FileVanished" xml:space="preserve"><value>Bỏ qua file vừa bị xoá trong lúc export: {0}</value></data>
+  <data name="Porter_Untested" xml:space="preserve"><value>Claude Code {0} chưa được kiểm thử: import cần bật “cho phép version chưa test”.</value></data>
+  <data name="Porter_OtherAccount" xml:space="preserve"><value>Tài khoản khác ({0})</value></data>
+  <data name="Porter_InUse" xml:space="preserve"><value>(đang dùng)</value></data>
+  <data name="Porter_ProjectNotFound" xml:space="preserve"><value>Không tìm thấy dữ liệu Claude Code cho project {0}.</value></data>
+  <data name="Package_BadPath" xml:space="preserve"><value>Đường dẫn file package không hợp lệ: {0}</value></data>
+  <data name="Package_InsideClaudeDir" xml:space="preserve"><value>Không được lưu package vào thư mục dữ liệu của Claude ({0}). Chọn thư mục khác.</value></data>
+  <data name="Atomic_Appeared" xml:space="preserve"><value>File {0} vừa xuất hiện trong lúc import, không ghi đè.</value></data>
+  <data name="Backup_Failed" xml:space="preserve"><value>Không backup được {0}: {1}. Chưa ghi gì vào dữ liệu.</value></data>
+  <data name="Package_UnsafePath" xml:space="preserve"><value>Package chứa đường dẫn không an toàn: {0}. Không import package này.</value></data>
+  <data name="Package_NoManifest" xml:space="preserve"><value>Package thiếu manifest.json.</value></data>
+  <data name="Package_ManifestUnreadable" xml:space="preserve"><value>manifest.json không đọc được.</value></data>
+  <data name="Package_ManifestEmpty" xml:space="preserve"><value>manifest.json rỗng.</value></data>
+  <data name="Package_NewerFormat" xml:space="preserve"><value>Package dùng format {0}, bản tool này chỉ đọc tới format {1}. Hãy cập nhật Session Porter.</value></data>
+  <data name="Package_AlreadyExists" xml:space="preserve"><value>File package đã tồn tại: {0}. Chọn tên khác.</value></data>
+  <data name="Package_CannotCreate" xml:space="preserve"><value>Không tạo được file package tại {0}: {1}</value></data>
+  <data name="Package_CannotFinish" xml:space="preserve"><value>Không hoàn tất được file package {0}: {1}</value></data>
+  <data name="Package_Closed" xml:space="preserve"><value>Package đã được đóng.</value></data>
+  <data name="Import_ClaudeRunning" xml:space="preserve"><value>Claude đang chạy ({0}). Đóng Claude Desktop và mọi terminal đang chạy claude rồi thử lại.</value></data>
 </root>

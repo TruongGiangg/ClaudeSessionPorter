@@ -1,6 +1,7 @@
 using ClaudeSessionPorter.Core.Shared;
 using ClaudeSessionPorter.Core.Shared.Contracts;
 using ClaudeSessionPorter.Core.Shared.Packaging;
+using ClaudeSessionPorter.Core.Shared.Localization;
 
 namespace ClaudeSessionPorter.Core.Claude;
 
@@ -10,12 +11,12 @@ namespace ClaudeSessionPorter.Core.Claude;
 /// </summary>
 internal static class ClaudeImporter
 {
-    private static readonly string[] StepLabels =
+    private static string[] StepLabels =>
     [
-        "Backup file sẽ bị thay",
-        "Đổi đường dẫn & ghi session",
-        "Ghi mục sidebar Claude Desktop",
-        "Verify sau import",
+        CoreText.Get("Import_Step_Backup"),
+        CoreText.Get("Import_Step_Write"),
+        CoreText.Get("Import_Step_Sidebar"),
+        CoreText.Get("Import_Step_Verify"),
     ];
 
     public static async Task<ImportResult> ApplyAsync(
@@ -28,7 +29,7 @@ internal static class ClaudeImporter
     {
         if (!plan.CanApply)
         {
-            throw new PorterException("Kế hoạch còn lỗi chặn: " + string.Join(" ", plan.BlockingErrors));
+            throw new PorterException(CoreText.Format("Import_PlanHasBlockingErrors", string.Join(" ", plan.BlockingErrors)));
         }
 
         EnsureNotRunning(plan, findRunningProcesses);
@@ -39,7 +40,7 @@ internal static class ClaudeImporter
         var now = work.Plan.Sessions.Select(s => (s.SessionId, s.Action, s.NewSessionId));
         if (!before.SequenceEqual(now) || !work.Plan.CanApply)
         {
-            throw new PorterException("Dữ liệu trên máy này đã thay đổi từ lúc xem kế hoạch. Hãy xem lại kế hoạch rồi áp dụng.");
+            throw new PorterException(CoreText.Get("Import_LocalDataChanged"));
         }
 
         // Check again right before touching anything: Claude may have been started during the re-plan.
@@ -122,8 +123,7 @@ internal static class ClaudeImporter
         if (running.Count > 0)
         {
             throw new PorterException(
-                $"Claude đang chạy ({string.Join(", ", running.Select(p => $"{p.ProcessName} PID {p.ProcessId}"))}). " +
-                "Đóng Claude Desktop và mọi terminal đang chạy claude rồi thử lại.");
+                CoreText.Format("Import_ClaudeRunning", string.Join(", ", running.Select(p => $"{p.ProcessName} PID {p.ProcessId}"))));
         }
     }
 
@@ -135,7 +135,7 @@ internal static class ClaudeImporter
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            throw new PorterException($"Không ghi được {write.TargetPath}: {ex.Message}. Có thể khôi phục từ file backup.", ex);
+            throw new PorterException(CoreText.Format("Import_WriteFailed", write.TargetPath, ex.Message), ex);
         }
     }
 

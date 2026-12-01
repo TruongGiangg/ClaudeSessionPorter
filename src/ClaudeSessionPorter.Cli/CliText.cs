@@ -1,6 +1,5 @@
 using ClaudeSessionPorter.Core.Shared.Localization;
 
-namespace ClaudeSessionPorter.Cli;
 
 /// <summary>Strings owned by the command-line tool (help text, messages).</summary>
 internal static class CliText

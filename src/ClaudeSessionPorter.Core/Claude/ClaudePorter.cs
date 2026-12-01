@@ -2,6 +2,7 @@ using System.Diagnostics;
 using ClaudeSessionPorter.Core.Shared;
 using ClaudeSessionPorter.Core.Shared.Contracts;
 using ClaudeSessionPorter.Core.Shared.Packaging;
+using ClaudeSessionPorter.Core.Shared.Localization;
 
 namespace ClaudeSessionPorter.Core.Claude;
 
@@ -67,7 +68,7 @@ public sealed class ClaudePorter : IAgentPorter
             versions,
             TestedVersions,
             ImportSupported: untested.Count == 0,
-            Note: untested.Count == 0 ? null : $"Claude Code {string.Join(", ", untested)} chưa được kiểm thử: import cần bật “cho phép version chưa test”.");
+            Note: untested.Count == 0 ? null : CoreText.Format("Porter_Untested", string.Join(", ", untested)));
     }
 
     public IReadOnlyList<RunningProcessInfo> FindRunningProcesses()
@@ -158,18 +159,18 @@ public sealed class ClaudePorter : IAgentPorter
     {
         if (current is null || !current.Matches(bucket))
         {
-            return $"Tài khoản khác ({bucket.ShortName})";
+            return CoreText.Format("Porter_OtherAccount", bucket.ShortName);
         }
 
         var name = string.Join(" · ", new[] { current.DisplayName, current.OrganizationName }.Where(s => s is not null));
-        return (name.Length == 0 ? bucket.ShortName : name) + " (đang dùng)";
+        return (name.Length == 0 ? bucket.ShortName : name) + " " + CoreText.Get("Porter_InUse");
     }
 
     public async Task<ExportResult> ExportAsync(ExportRequest request, IProgress<PorterProgress>? progress, CancellationToken cancellationToken)
     {
         EnsureOutsideClaudeData(request.OutputPath);
         var project = await ClaudeProjectScanner.FindProjectAsync(Paths, request.ProjectPath, issues: null, cancellationToken).ConfigureAwait(false)
-            ?? throw new PorterException($"Không tìm thấy dữ liệu Claude Code cho project {request.ProjectPath}.");
+            ?? throw new PorterException(CoreText.Format("Porter_ProjectNotFound", request.ProjectPath));
         return await ClaudePackageExporter.ExportAsync(project, request.SessionIds, request.OutputPath, progress, cancellationToken).ConfigureAwait(false);
     }
 
@@ -178,7 +179,7 @@ public sealed class ClaudePorter : IAgentPorter
         var manifest = await PackageReader.ReadManifestAsync(packagePath, cancellationToken).ConfigureAwait(false);
         if (manifest.Agent != AgentKind.Claude)
         {
-            throw new PorterException($"Package này là của {manifest.Agent}, không phải Claude Code.");
+            throw new PorterException(CoreText.Format("Plan_WrongAgent", manifest.Agent));
         }
 
         return manifest;
@@ -203,14 +204,14 @@ public sealed class ClaudePorter : IAgentPorter
         }
         catch (Exception ex) when (ex is ArgumentException or NotSupportedException or PathTooLongException)
         {
-            throw new PorterException($"Đường dẫn file package không hợp lệ: {outputPath}", ex);
+            throw new PorterException(CoreText.Format("Package_BadPath", outputPath), ex);
         }
 
         foreach (var root in Paths.DesktopSessionRoots.Prepend(Paths.CliRoot))
         {
             if (PathText.IsSameOrUnder(full, root))
             {
-                throw new PorterException($"Không được lưu package vào thư mục dữ liệu của Claude ({root}). Chọn thư mục khác.");
+                throw new PorterException(CoreText.Format("Package_InsideClaudeDir", root));
             }
         }
     }

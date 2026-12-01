@@ -2,6 +2,7 @@ using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using ClaudeSessionPorter.Core.Shared;
+using ClaudeSessionPorter.Core.Shared.Localization;
 
 namespace ClaudeSessionPorter.Core.Claude;
 
@@ -107,13 +108,13 @@ public static class ClaudeJsonRewriter
         JsonObject root;
         try
         {
-            root = JsonNode.Parse(json) as JsonObject ?? throw new JsonException("Mục sidebar không phải JSON object.");
+            root = JsonNode.Parse(json) as JsonObject ?? throw new JsonException(CoreText.Get("Sidebar_NotObject"));
             MapStrings(root, mapper, cliSessionIdChange);
         }
         catch (Exception ex) when (ex is ArgumentException or InvalidOperationException)
         {
             // Duplicate keys or invalid UTF-16 in the source file.
-            throw new JsonException("Mục sidebar không đọc được: " + ex.Message, ex);
+            throw new JsonException(CoreText.Format("Sidebar_Unreadable", ex.Message), ex);
         }
 
         if (newLocalId is not null)

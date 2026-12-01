@@ -2,6 +2,7 @@ using System.IO.Compression;
 using ClaudeSessionPorter.Core.Shared;
 using ClaudeSessionPorter.Core.Shared.Contracts;
 using ClaudeSessionPorter.Core.Shared.Packaging;
+using ClaudeSessionPorter.Core.Shared.Localization;
 
 namespace ClaudeSessionPorter.Core.Claude;
 
@@ -33,7 +34,7 @@ internal sealed record ClaudeImportWork(
 /// </summary>
 internal static class ClaudeImportPlanner
 {
-    private const string PlanStepLabel = "Đọc package & so sánh với máy này";
+    private static string PlanStepLabel => CoreText.Get("Plan_StepLabel");
 
     public static async Task<ClaudeImportWork> BuildAsync(ClaudePaths paths, ImportRequest request, IProgress<PorterProgress>? progress, CancellationToken cancellationToken)
     {
@@ -44,7 +45,7 @@ internal static class ClaudeImportPlanner
         var manifest = await PackageReader.ReadManifestAsync(zip, cancellationToken).ConfigureAwait(false);
         if (manifest.Agent != AgentKind.Claude)
         {
-            throw new PorterException($"Package này là của {manifest.Agent}, không phải Claude Code.");
+            throw new PorterException(CoreText.Format("Plan_WrongAgent", manifest.Agent));
         }
 
         ValidateEntries(zip);
@@ -54,7 +55,7 @@ internal static class ClaudeImportPlanner
         var localProjectPath = mapper.MapOrNull(manifest.SourceProjectPath);
         if (localProjectPath is null)
         {
-            throw new PorterException($"Chưa map đường dẫn project nguồn {manifest.SourceProjectPath} sang đường dẫn ở máy này.");
+            throw new PorterException(CoreText.Format("Plan_NoPathMap", manifest.SourceProjectPath));
         }
 
         localProjectPath = PathText.Normalize(localProjectPath);
@@ -95,7 +96,7 @@ internal static class ClaudeImportPlanner
 
         if (unmapped.Count > 0)
         {
-            warnings.Add($"{unmapped.Count} đường dẫn nằm ngoài các map được giữ nguyên (ví dụ: {string.Join("; ", unmapped.Order(StringComparer.OrdinalIgnoreCase).Take(3))}). Thêm map nếu cần.");
+            warnings.Add(CoreText.Format("Plan_UnmappedPaths", unmapped.Count, string.Join("; ", unmapped.Order(StringComparer.OrdinalIgnoreCase).Take(3))));
         }
 
         await PlanMemoryAsync(zip, folder, manifest, writes, warnings, cancellationToken).ConfigureAwait(false);
@@ -134,13 +135,13 @@ internal static class ClaudeImportPlanner
     {
         if (!PackageEntryGuard.IsSafeFileName(entry.SessionId))
         {
-            throw new PorterException($"Package chứa session id không hợp lệ: {entry.SessionId}");
+            throw new PorterException(CoreText.Format("Plan_BadSessionId", entry.SessionId));
         }
 
         var packed = await ReadEntryAsync(zip, entry.Files[0], cancellationToken).ConfigureAwait(false);
         if (!string.Equals(SharedFileReader.Sha256Hex(packed), entry.Sha256, StringComparison.OrdinalIgnoreCase))
         {
-            blocking.Add($"Session “{entry.Title}” trong package bị hỏng (sha256 không khớp).");
+            blocking.Add(CoreText.Format("Plan_SessionCorrupt", entry.Title));
         }
 
         var rewrite = ClaudeJsonRewriter.RewriteTranscript(packed, mapper, null);
@@ -159,7 +160,7 @@ internal static class ClaudeImportPlanner
         if (local is null)
         {
             action = MergeAction.Added;
-            note = "Session mới";
+            note = CoreText.Get("Note_New");
             writes.Add(new PlannedWrite(transcriptPath, incoming, File.Exists(transcriptPath), ImportFileKind.Transcript));
         }
         else
@@ -169,21 +170,21 @@ internal static class ClaudeImportPlanner
             {
                 case TranscriptRelation.Identical:
                     action = MergeAction.Unchanged;
-                    note = "Giống hệt";
+                    note = CoreText.Get("Note_Identical");
                     break;
                 case TranscriptRelation.IncomingExtendsLocal:
                     action = MergeAction.Extended;
-                    note = $"Máy nguồn làm tiếp {packageLines - localLines} dòng · bản máy này được backup";
+                    note = CoreText.Format("Note_Extended", packageLines - localLines);
                     writes.Add(new PlannedWrite(transcriptPath, incoming, Overwrites: true, ImportFileKind.Transcript));
                     if (local.HadPartialTail)
                     {
-                        warnings.Add($"Session “{entry.Title}” ở máy này có dòng cuối ghi dở (không phải JSON hoàn chỉnh): dòng đó chỉ còn trong file backup.");
+                        warnings.Add(CoreText.Format("Plan_LocalPartialLine", entry.Title));
                     }
 
                     break;
                 case TranscriptRelation.LocalExtendsIncoming:
                     action = MergeAction.KeptLocalNewer;
-                    note = "Máy này đã làm tiếp, giữ bản máy này";
+                    note = CoreText.Get("Note_KeptLocalNewer");
                     break;
                 default:
                     if (request.ConflictMode == ConflictMode.Copy)
@@ -198,20 +199,20 @@ internal static class ClaudeImportPlanner
                             var copyRelation = TranscriptComparer.Compare(existingCopy.Content, incoming, out _);
                             action = copyRelation == TranscriptRelation.Identical ? MergeAction.Unchanged : MergeAction.ConflictSkipped;
                             note = copyRelation == TranscriptRelation.Identical
-                                ? "Bản copy của lần import trước đã có"
-                                : "Bản copy của lần import trước đã được sửa ở máy này, giữ nguyên";
+                                ? CoreText.Get("Note_CopyExists")
+                                : CoreText.Get("Note_CopyModified");
                         }
                         else
                         {
                             action = MergeAction.ConflictCopied;
-                            note = $"Rẽ nhánh sau dòng {common} · thêm thành session mới";
+                            note = CoreText.Format("Note_DivergedCopied", common);
                             writes.Add(new PlannedWrite(Path.Combine(folder, newId + ".jsonl"), incoming, Overwrites: false, ImportFileKind.Transcript));
                         }
                     }
                     else
                     {
                         action = MergeAction.ConflictSkipped;
-                        note = $"Rẽ nhánh sau dòng {common} · giữ bản máy này";
+                        note = CoreText.Format("Note_DivergedKept", common);
                     }
 
                     break;
@@ -273,14 +274,14 @@ internal static class ClaudeImportPlanner
             var name = Path.GetFileNameWithoutExtension(PackageEntryGuard.SafeRelative(file, ClaudePackageExporter.DesktopPrefix));
             if (!name.StartsWith("local_", StringComparison.Ordinal))
             {
-                warnings.Add($"Bỏ qua mục sidebar có tên lạ trong package: {file}");
+                warnings.Add(CoreText.Format("Plan_SidebarOddName", file));
                 continue;
             }
 
             var localId = idChange is null ? name : "local_" + DeterministicGuid("desktop:" + targetId);
             if (idChange is null && Path.Exists(Path.Combine(bucket.DirectoryPath, "deleted_" + StripLocalPrefix(localId))))
             {
-                warnings.Add($"Mục sidebar của “{entry.Title}” đã bị xoá trên máy này trước đó, không tạo lại.");
+                warnings.Add(CoreText.Format("Plan_SidebarDeleted", entry.Title));
                 continue;
             }
 
@@ -299,7 +300,7 @@ internal static class ClaudeImportPlanner
             }
             catch (System.Text.Json.JsonException)
             {
-                warnings.Add($"Mục sidebar của “{entry.Title}” trong package không đọc được, bỏ qua.");
+                warnings.Add(CoreText.Format("Plan_SidebarUnreadable", entry.Title));
                 continue;
             }
 
@@ -362,7 +363,7 @@ internal static class ClaudeImportPlanner
             }
 
             writes.Add(new PlannedWrite(alt, content, Overwrites: false, ImportFileKind.Memory));
-            warnings.Add($"Memory {rel} khác bản máy này: giữ bản máy này, bản từ package lưu thành {Path.GetFileName(alt)} để bạn tự gộp.");
+            warnings.Add(CoreText.Format("Plan_MemoryDiffers", rel, Path.GetFileName(alt)));
         }
     }
 
@@ -390,7 +391,7 @@ internal static class ClaudeImportPlanner
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            warnings.Add($"Không đọc được {target} ({ex.Message}): giữ nguyên file ở máy này.");
+            warnings.Add(CoreText.Format("Plan_TargetUnreadable", target, ex.Message));
             return;
         }
 
@@ -402,7 +403,7 @@ internal static class ClaudeImportPlanner
         if (target.EndsWith(".jsonl", StringComparison.OrdinalIgnoreCase)
             && TranscriptComparer.Compare(local, content, out _) != TranscriptRelation.IncomingExtendsLocal)
         {
-            warnings.Add($"{Path.GetFileName(target)} ở máy này khác bản package (không phải nối tiếp): giữ bản máy này.");
+            warnings.Add(CoreText.Format("Plan_FileDiffers", Path.GetFileName(target)));
             return;
         }
 
@@ -459,7 +460,7 @@ internal static class ClaudeImportPlanner
             return Path.Combine(paths.FileHistoryDir, targetId, PackageEntryGuard.SafeRelative(entryName, historyPrefix));
         }
 
-        throw new PorterException($"Package chứa file không thuộc session {sessionId}: {entryName}");
+        throw new PorterException(CoreText.Format("Plan_FileNotInSession", sessionId, entryName));
     }
 
     private static async Task<(string Folder, ClaudeProjectData? Existing)> ResolveLocalFolderAsync(ClaudePaths paths, string localProjectPath, List<string> blocking, CancellationToken cancellationToken)
@@ -474,7 +475,7 @@ internal static class ClaudeImportPlanner
         if (Directory.Exists(folder) && Directory.EnumerateFiles(folder, "*.jsonl").Any())
         {
             var other = await ClaudeProjectScanner.ScanFolderAsync(paths, folder, Enumerable.Empty<ClaudeDesktopEntry>().ToLookup(e => ""), cancellationToken).ConfigureAwait(false);
-            blocking.Add($"Folder dữ liệu {Path.GetFileName(folder)} đã thuộc project khác ({other?.ProjectPath}). Không trộn hai project.");
+            blocking.Add(CoreText.Format("Plan_FolderOtherProject", Path.GetFileName(folder), other?.ProjectPath));
         }
 
         return (folder, null);
@@ -488,7 +489,7 @@ internal static class ClaudeImportPlanner
             var match = buckets.FirstOrDefault(b => string.Equals(b.Id, targetId, StringComparison.OrdinalIgnoreCase));
             if (match is null)
             {
-                blocking.Add($"Không tìm thấy tài khoản Claude Desktop {targetId} trên máy này.");
+                blocking.Add(CoreText.Format("Plan_BucketNotFound", targetId));
             }
 
             return match;
@@ -497,12 +498,12 @@ internal static class ClaudeImportPlanner
         switch (buckets.Count)
         {
             case 0:
-                warnings.Add("Không thấy dữ liệu Claude Desktop: chỉ import cho Claude Code CLI (không tạo mục sidebar).");
+                warnings.Add(CoreText.Get("Plan_NoDesktopData"));
                 return null;
             case 1:
                 return buckets[0];
             default:
-                blocking.Add($"Máy này có {buckets.Count} tài khoản Claude Desktop. Hãy chọn tài khoản đích.");
+                blocking.Add(CoreText.Format("Plan_ChooseBucket", buckets.Count));
                 return null;
         }
     }
@@ -515,14 +516,14 @@ internal static class ClaudeImportPlanner
             return;
         }
 
-        var message = $"Package tạo bởi Claude Code {string.Join(", ", unknown)}, mới hơn bản đã kiểm thử ({string.Join(", ", ClaudePorter.TestedVersions)}).";
+        var message = CoreText.Format("Plan_NewerVersion", string.Join(", ", unknown), string.Join(", ", ClaudePorter.TestedVersions));
         if (request.AllowUnknownVersion)
         {
             warnings.Add(message);
         }
         else
         {
-            blocking.Add(message + " Bật “cho phép version chưa test” nếu vẫn muốn import.");
+            blocking.Add(message + CoreText.Get("Plan_NewerVersionHint"));
         }
     }
 
@@ -537,7 +538,7 @@ internal static class ClaudeImportPlanner
             }
 
             var prefix = prefixes.FirstOrDefault(p => e.FullName.StartsWith(p, StringComparison.Ordinal))
-                ?? throw new PorterException($"Package chứa file lạ: {e.FullName}. Không import package này.");
+                ?? throw new PorterException(CoreText.Format("Package_UnknownFile", e.FullName));
             PackageEntryGuard.SafeRelative(e.FullName, prefix);
         }
     }
@@ -550,21 +551,21 @@ internal static class ClaudeImportPlanner
         }
         catch (FileNotFoundException ex)
         {
-            throw new PorterException($"Không tìm thấy file package: {path}", ex);
+            throw new PorterException(CoreText.Format("Package_NotFound", path), ex);
         }
         catch (InvalidDataException ex)
         {
-            throw new PorterException($"File không phải package hợp lệ (zip hỏng): {path}", ex);
+            throw new PorterException(CoreText.Format("Package_NotValid", path), ex);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException)
         {
-            throw new PorterException($"Không mở được file package {path}: {ex.Message}", ex);
+            throw new PorterException(CoreText.Format("Package_CannotOpen", path, ex.Message), ex);
         }
     }
 
     private static async Task<byte[]> ReadEntryAsync(ZipArchive zip, string name, CancellationToken cancellationToken)
     {
-        var entry = zip.GetEntry(name) ?? throw new PorterException($"Package thiếu file {name}.");
+        var entry = zip.GetEntry(name) ?? throw new PorterException(CoreText.Format("Package_MissingEntry", name));
         try
         {
             await using var s = entry.Open();
@@ -574,7 +575,7 @@ internal static class ClaudeImportPlanner
         }
         catch (InvalidDataException ex)
         {
-            throw new PorterException($"File {name} trong package bị hỏng.", ex);
+            throw new PorterException(CoreText.Format("Package_EntryCorrupt", name), ex);
         }
     }
 

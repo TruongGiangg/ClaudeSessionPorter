@@ -1,6 +1,7 @@
 using System.IO.Compression;
 using System.Text;
 using ClaudeSessionPorter.Core.Shared.Contracts;
+using ClaudeSessionPorter.Core.Shared.Localization;
 
 namespace ClaudeSessionPorter.Core.Shared.Packaging;
 
@@ -44,7 +45,7 @@ public static class BackupWriter
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
-                throw new PorterException($"Không backup được {file}: {ex.Message}. Chưa ghi gì vào dữ liệu.", ex);
+                throw new PorterException(CoreText.Format("Backup_Failed", file, ex.Message), ex);
             }
         }
 
