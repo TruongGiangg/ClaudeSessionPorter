@@ -1,11 +1,11 @@
 # yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.28.0.schema.json
 
 PackageIdentifier: TruongGiangg.SessionPorter
-PackageVersion: 0.1.3
+PackageVersion: 0.2.1
 InstallerType: msi
 Installers:
   - Architecture: x64
-    InstallerUrl: https://github.com/TruongGiangg/ClaudeSessionPorter/releases/download/v0.1.3/SessionPorter-0.1.3.0-win-x64.msi
-    InstallerSha256: 2C75308E8C0DFC478A6798DEDBD38509E841130E0D5CF67D6FC2C4B4D44B3970
+    InstallerUrl: https://github.com/TruongGiangg/ClaudeSessionPorter/releases/download/v0.2.1/SessionPorter-0.2.1.0-win-x64.msi
+    InstallerSha256: 7AFC367239931B4A7DC96013ABC87A86EDAEB4C09B6D11086F573FB7BEE95533
 ManifestType: installer
 ManifestVersion: 1.28.0

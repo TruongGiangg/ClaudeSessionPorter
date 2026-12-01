@@ -1,17 +1,19 @@
 {
-    "version": "0.0.0",
-    "description": "Move local Claude Code and Codex sessions between Windows machines.",
-    "homepage": "https://github.com/TruongGiangg/ClaudeSessionPorter",
-    "license": "MIT",
-    "notes": "Template. Run packaging/update-manifests.ps1 -Package Scoop after a portable ZIP is published.",
-    "architecture": {
-        "64bit": {
-            "url": "https://github.com/TruongGiangg/ClaudeSessionPorter/releases/download/v0.0.0/SessionPorter-0.0.0-win-x64-portable.zip",
-            "hash": "0000000000000000000000000000000000000000000000000000000000000000"
-        }
-    },
-    "bin": "cli\\csp.exe",
-    "shortcuts": [
-        ["SessionPorter.exe", "Session Porter"]
-    ]
+    "version":  "0.2.1",
+    "description":  "Move local Claude Code and Codex sessions between Windows machines.",
+    "homepage":  "https://github.com/TruongGiangg/ClaudeSessionPorter",
+    "license":  "MIT",
+    "architecture":  {
+                         "64bit":  {
+                                       "url":  "https://github.com/TruongGiangg/ClaudeSessionPorter/releases/download/v0.2.1/SessionPorter-0.2.1-win-x64-portable.zip",
+                                       "hash":  "9eb84d66dce2f7eca6336478aadd81aa1c5110cbfb6147918a8abe4473355e0e"
+                                   }
+                     },
+    "bin":  "cli\\csp.exe",
+    "shortcuts":  [
+                      [
+                          "SessionPorter.exe",
+                          "Session Porter"
+                      ]
+                  ]
 }
