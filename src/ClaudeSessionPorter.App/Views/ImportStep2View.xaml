@@ -36,8 +36,36 @@
       </DockPanel>
     </ContentControl>
 
+    <Border Style="{StaticResource PanelSummary}" Margin="{StaticResource CardGap}">
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition/>
+          <ColumnDefinition Width="{StaticResource CardColumnSpacer}"/>
+          <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+        <StackPanel>
+          <TextBlock Style="{StaticResource Text.FieldLabel}" Text="{svc:Loc Import_Destination}" Margin="{StaticResource LabelGap}"/>
+          <TextBlock Style="{StaticResource Text.Mono}" Text="{Binding LocalProjectPath}" TextTrimming="CharacterEllipsis" ToolTip="{Binding LocalProjectPath}"/>
+        </StackPanel>
+        <Border Grid.Column="1" BorderBrush="{StaticResource BorderBrush}" BorderThickness="{StaticResource HairlineRight}"/>
+        <StackPanel Grid.Column="2" Margin="{StaticResource LeftGap}">
+          <TextBlock Style="{StaticResource Text.FieldLabel}" Text="{svc:Loc Import_PlanBackup}" Margin="{StaticResource LabelGap}"/>
+          <TextBlock Style="{StaticResource Text.Mono}" Text="{Binding BackupDir}" TextTrimming="CharacterEllipsis" ToolTip="{Binding BackupDir}"/>
+        </StackPanel>
+      </Grid>
+    </Border>
+
+    <DockPanel Margin="{StaticResource CardGap}">
+      <Button DockPanel.Dock="Right" Style="{StaticResource LinkButton}" FocusVisualStyle="{StaticResource PanelKeyboardFocus}"
+              Content="{svc:Loc Import_ClearPlanFilter}" Command="{Binding ClearPlanFilterCommand}"/>
+      <StackPanel Orientation="Horizontal">
+        <TextBlock Style="{StaticResource Text.Strong}" Text="{svc:Loc Import_PlanSessions}" Margin="{StaticResource InlineGap}"/>
+        <TextBlock Style="{StaticResource Text.FieldLabel}" Text="{Binding PlanCount}" VerticalAlignment="Center"/>
+      </StackPanel>
+    </DockPanel>
+
     <!-- KPI filters -->
-    <ItemsControl ItemsSource="{Binding Filters}" Margin="{StaticResource SectionGap}">
+    <ItemsControl ItemsSource="{Binding Filters}" Margin="{StaticResource CardGap}">
       <ItemsControl.ItemsPanel>
         <ItemsPanelTemplate>
           <UniformGrid Rows="1"/>
@@ -45,9 +73,19 @@
       </ItemsControl.ItemsPanel>
       <ItemsControl.ItemTemplate>
         <DataTemplate DataType="{x:Type vm:PlanFilterViewModel}">
-          <Button Style="{StaticResource KpiFilterButton}" Command="{Binding ToggleCommand}" Margin="{StaticResource InlineGap}" ToolTip="{svc:Loc Import_FilterTip}">
+          <Button Command="{Binding ToggleCommand}" Margin="{StaticResource InlineGap}" ToolTip="{svc:Loc Import_FilterTip}"
+                  AutomationProperties.Name="{Binding Label}">
+            <Button.Style>
+              <Style TargetType="Button" BasedOn="{StaticResource KpiFilterButton}">
+                <Style.Triggers>
+                  <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                    <Setter Property="AutomationProperties.ItemStatus" Value="{svc:Loc Import_FilterSelected}"/>
+                  </DataTrigger>
+                </Style.Triggers>
+              </Style>
+            </Button.Style>
             <StackPanel>
-              <TextBlock Style="{StaticResource Text.Secondary}" Text="{Binding Label}"/>
+              <TextBlock Style="{StaticResource Text.FieldLabel}" Text="{Binding Label}" TextWrapping="Wrap"/>
               <TextBlock Style="{StaticResource Text.Kpi}" Text="{Binding Value}"/>
             </StackPanel>
           </Button>
@@ -57,13 +95,25 @@
 
     <!-- Plan grid -->
     <Border Style="{StaticResource GridFrame}" Margin="{StaticResource CardGap}">
-      <DataGrid Style="{StaticResource ModernDataGrid}" ItemsSource="{Binding Rows}" MaxHeight="360">
+      <DataGrid Style="{StaticResource ModernDataGrid}" ItemsSource="{Binding Rows}" MaxHeight="{StaticResource ImportPlanGridMaxHeight}">
         <DataGrid.Columns>
-          <DataGridTemplateColumn Header="{svc:Loc Import_ColName}" Width="2*">
+          <DataGridTemplateColumn Header="{svc:Loc Import_ColAction}" Width="1.55*">
+            <DataGridTemplateColumn.CellTemplate>
+              <DataTemplate DataType="{x:Type vm:PlanRowViewModel}">
+                <Grid>
+                  <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                  <ContentControl Style="{StaticResource Pill}" Tag="{Binding ActionTag}" Content="{Binding ActionText}"/>
+                  <TextBlock Grid.Column="1" Style="{StaticResource Text.Hint}" Text="{Binding ConflictOutcome}"
+                             TextTrimming="CharacterEllipsis" ToolTip="{Binding ConflictOutcome}" Margin="{StaticResource LeftGap}" VerticalAlignment="Center"/>
+                </Grid>
+              </DataTemplate>
+            </DataGridTemplateColumn.CellTemplate>
+          </DataGridTemplateColumn>
+          <DataGridTemplateColumn Header="{svc:Loc Import_ColName}" Width="2.25*">
             <DataGridTemplateColumn.CellTemplate>
               <DataTemplate DataType="{x:Type vm:PlanRowViewModel}">
                 <StackPanel>
-                  <TextBlock x:Name="T" Style="{StaticResource Text.Body}" Text="{Binding Title}"/>
+                  <TextBlock x:Name="T" Style="{StaticResource Text.Strong}" Text="{Binding Title}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Title}"/>
                   <TextBlock Style="{StaticResource Text.MonoHint}" Text="{Binding ShortId}"/>
                 </StackPanel>
                 <DataTemplate.Triggers>
@@ -74,27 +124,17 @@
               </DataTemplate>
             </DataGridTemplateColumn.CellTemplate>
           </DataGridTemplateColumn>
-          <DataGridTemplateColumn Header="{svc:Loc Import_ColAction}" Width="190">
-            <DataGridTemplateColumn.CellTemplate>
-              <DataTemplate DataType="{x:Type vm:PlanRowViewModel}">
-                <StackPanel Orientation="Horizontal">
-                  <ContentControl Style="{StaticResource Pill}" Tag="{Binding ActionTag}" Content="{Binding ActionText}"/>
-                  <TextBlock Style="{StaticResource Text.Hint}" Text="{Binding ConflictOutcome}" Margin="{StaticResource LeftGap}" VerticalAlignment="Center"/>
-                </StackPanel>
-              </DataTemplate>
-            </DataGridTemplateColumn.CellTemplate>
-          </DataGridTemplateColumn>
-          <DataGridTemplateColumn Header="{svc:Loc Import_ColLines}" Width="170">
+          <DataGridTemplateColumn Header="{svc:Loc Import_ColLines}" Width="Auto">
             <DataGridTemplateColumn.CellTemplate>
               <DataTemplate DataType="{x:Type vm:PlanRowViewModel}">
                 <TextBlock Style="{StaticResource Text.Body}" Text="{Binding LinesText}" HorizontalAlignment="Right" Typography.NumeralAlignment="Tabular"/>
               </DataTemplate>
             </DataGridTemplateColumn.CellTemplate>
           </DataGridTemplateColumn>
-          <DataGridTemplateColumn Header="{svc:Loc Import_ColDetail}" Width="3*">
+          <DataGridTemplateColumn Header="{svc:Loc Import_ColDetail}" Width="2*">
             <DataGridTemplateColumn.CellTemplate>
               <DataTemplate DataType="{x:Type vm:PlanRowViewModel}">
-                <TextBlock Style="{StaticResource Text.Secondary}" Text="{Binding Note}" ToolTip="{Binding Note}"/>
+                <TextBlock Style="{StaticResource Text.Secondary}" Text="{Binding Note}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Note}"/>
               </DataTemplate>
             </DataGridTemplateColumn.CellTemplate>
           </DataGridTemplateColumn>
@@ -115,20 +155,6 @@
       </DockPanel>
     </ContentControl>
 
-    <Grid>
-      <Grid.ColumnDefinitions>
-        <ColumnDefinition Width="{StaticResource KvLabelColumn}"/>
-        <ColumnDefinition/>
-      </Grid.ColumnDefinitions>
-      <Grid.RowDefinitions>
-        <RowDefinition/><RowDefinition/><RowDefinition/>
-      </Grid.RowDefinitions>
-      <TextBlock Style="{StaticResource Text.Secondary}" Text="{svc:Loc Import_Destination}"/>
-      <TextBlock Grid.Column="1" Style="{StaticResource Text.Mono}" Text="{Binding LocalProjectPath}"/>
-      <TextBlock Grid.Row="1" Style="{StaticResource Text.Secondary}" Text="{svc:Loc Import_Untouched}" Margin="{StaticResource SmallTopGap}"/>
-      <TextBlock Grid.Row="1" Grid.Column="1" Style="{StaticResource Text.Secondary}" Text="{Binding UntouchedText}" Margin="{StaticResource SmallTopGap}"/>
-      <TextBlock Grid.Row="2" Style="{StaticResource Text.Secondary}" Text="Backup" Margin="{StaticResource SmallTopGap}"/>
-      <TextBlock Grid.Row="2" Grid.Column="1" Style="{StaticResource Text.Mono}" Text="{Binding BackupDir}" Margin="{StaticResource SmallTopGap}"/>
-    </Grid>
+    <TextBlock Style="{StaticResource Text.FieldLabel}" TextWrapping="Wrap" Text="{Binding UntouchedText}"/>
   </StackPanel>
 </UserControl>

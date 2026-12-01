@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1 (2026-12-01)
+
+- Refined Settings and Import screens (layout and styling).
+
 ## 0.2.0 (2026-12-01)
 
 - English and Vietnamese interface, command-line messages and generated Markdown; the language follows the Windows display language by default (Settings → Language, or `--lang en|vi`).

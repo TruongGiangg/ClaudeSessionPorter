@@ -33,7 +33,7 @@ public sealed class PlanRowViewModel(PlannedSessionAction action)
         _ => PlanGroup.Conflict,
     };
 
-    public string ActionText => ImportLabels.For(Group);
+    public string ActionText => ImportLabels.For(Group, Action.Action == MergeAction.ConflictCopied);
 
     /// <summary>Pill style tag.</summary>
     public string ActionTag => Group switch
@@ -60,11 +60,11 @@ public sealed class PlanRowViewModel(PlannedSessionAction action)
 }
 
 /// <summary>KPI tile that filters the plan grid.</summary>
-public sealed partial class PlanFilterViewModel(PlanGroup group, int count, Action<PlanGroup> toggle) : ObservableObject
+public sealed partial class PlanFilterViewModel(PlanGroup group, int count, bool copyConflicts, Action<PlanGroup> toggle) : ObservableObject
 {
     public PlanGroup Group { get; } = group;
 
-    public string Label => ImportLabels.For(Group);
+    public string Label => ImportLabels.For(Group, copyConflicts);
 
     public string Value => Format.Number(count);
 
@@ -94,12 +94,12 @@ public sealed record StepState(string Number, string Label, string Tag);
 /// <summary>Localized labels of the merge groups.</summary>
 public static class ImportLabels
 {
-    public static string For(PlanGroup g) => g switch
+    public static string For(PlanGroup g, bool copyConflicts) => g switch
     {
         PlanGroup.Added => AppText.Get("Plan_Added"),
         PlanGroup.Extended => AppText.Get("Plan_Extended"),
         PlanGroup.Unchanged => AppText.Get("Plan_Unchanged"),
         PlanGroup.Kept => AppText.Get("Plan_Kept"),
-        _ => AppText.Get("Plan_Conflict"),
+        _ => AppText.Get(copyConflicts ? "Plan_Conflict" : "Plan_SkippedConflict"),
     };
 }

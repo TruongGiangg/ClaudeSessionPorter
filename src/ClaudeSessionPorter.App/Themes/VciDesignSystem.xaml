@@ -97,6 +97,8 @@
   <Thickness x:Key="ChipPadding">10,4,10,4</Thickness>
   <Thickness x:Key="DialogBodyPadding">18,6,18,14</Thickness>
   <Thickness x:Key="DialogHeaderPadding">18,14,18,6</Thickness>
+  <Thickness x:Key="PanelSummaryPadding">14,12,14,12</Thickness>
+  <Thickness x:Key="ListRowPadding">0,12,0,12</Thickness>
   <Thickness x:Key="Hairline">0,0,0,1</Thickness>
   <Thickness x:Key="HairlineTop">0,1,0,0</Thickness>
   <Thickness x:Key="HairlineRight">0,0,1,0</Thickness>
@@ -123,16 +125,20 @@
   <sys:Double x:Key="NavRailWidth">184</sys:Double>
   <GridLength x:Key="ProjectListColumn">300</GridLength>
   <GridLength x:Key="ColumnSpacer">16</GridLength>
+  <GridLength x:Key="CardColumnSpacer">12</GridLength>
   <sys:Double x:Key="DialogWidth">460</sys:Double>
   <GridLength x:Key="KvLabelColumn">120</GridLength>
   <GridLength x:Key="MapArrowColumn">24</GridLength>
   <GridLength x:Key="IconButtonColumn">36</GridLength>
   <sys:Double x:Key="DisabledOpacity">0.45</sys:Double>
+  <sys:Double x:Key="ImportPlanGridMaxHeight">300</sys:Double>
+  <sys:Double x:Key="ImportEmptyMinHeight">260</sys:Double>
   <Duration x:Key="MotionFast">0:0:0.15</Duration>
 
   <!-- ============ Icons (16px stroke paths) ============ -->
   <Geometry x:Key="IconFolder">M3,7 A2,2 0 0 1 5,5 H9 L11,7 H19 A2,2 0 0 1 21,9 V17 A2,2 0 0 1 19,19 H5 A2,2 0 0 1 3,17 Z</Geometry>
   <Geometry x:Key="IconImport">M12,3 V15 M8,11 L12,15 L16,11 M4,17 V19 A2,2 0 0 0 6,21 H18 A2,2 0 0 0 20,19 V17</Geometry>
+  <Geometry x:Key="IconPackage">M5,4 H19 V20 H5 Z M12,4 V7 M12,9 V11 M12,13 V15 M10,17 H14</Geometry>
   <Geometry x:Key="IconSettings">M12,9 A3,3 0 1 1 11.99,9 Z M12,2 V5 M12,19 V22 M2,12 H5 M19,12 H22 M4.9,4.9 L7,7 M17,17 L19.1,19.1 M4.9,19.1 L7,17 M17,7 L19.1,4.9</Geometry>
   <Geometry x:Key="IconRefresh">M20,11 A8,8 0 1 0 17.7,16.7 M20,5 V11 H14</Geometry>
   <Geometry x:Key="IconSwap">M4,7 H15 L12,4 M20,17 H9 L12,20</Geometry>
@@ -616,6 +622,19 @@
     <Setter Property="Background" Value="{StaticResource SurfaceGradientBrush}"/>
     <Setter Property="SnapsToDevicePixels" Value="True"/>
   </Style>
+  <Style x:Key="WhiteCard" TargetType="Border" BasedOn="{StaticResource Card}">
+    <Setter Property="Background" Value="{StaticResource PanelBgBrush}"/>
+  </Style>
+  <Style x:Key="PanelSummary" TargetType="Border" BasedOn="{StaticResource Card}">
+    <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
+    <Setter Property="Background" Value="{StaticResource PanelGradientBrush}"/>
+    <Setter Property="Padding" Value="{StaticResource PanelSummaryPadding}"/>
+  </Style>
+  <Style x:Key="ListRowDivider" TargetType="Border">
+    <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
+    <Setter Property="BorderThickness" Value="{StaticResource HairlineTop}"/>
+    <Setter Property="Padding" Value="{StaticResource ListRowPadding}"/>
+  </Style>
   <Style x:Key="CardHeader" TargetType="Border">
     <Setter Property="Background" Value="{StaticResource AccentLightBrush}"/>
     <Setter Property="CornerRadius" Value="{StaticResource RadiusTop}"/>
@@ -633,10 +652,21 @@
     <Setter Property="Padding" Value="{StaticResource KpiPadding}"/>
   </Style>
 
+  <Style x:Key="PanelKeyboardFocus" TargetType="Control">
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="Control">
+          <Border BorderBrush="{StaticResource AccentDarkBrush}" BorderThickness="{StaticResource OneBorder}"
+                  CornerRadius="{StaticResource RadiusMedium}" SnapsToDevicePixels="True"/>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
   <!-- KPI filter: Button whose DataContext has IsSelected -->
   <Style x:Key="KpiFilterButton" TargetType="Button">
     <Setter Property="Cursor" Value="Hand"/>
-    <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+    <Setter Property="FocusVisualStyle" Value="{StaticResource PanelKeyboardFocus}"/>
     <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
     <Setter Property="Template">
       <Setter.Value>
@@ -1059,6 +1089,14 @@
     <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
     <Setter Property="BorderThickness" Value="{StaticResource OneBorder}"/>
     <Setter Property="Margin" Value="0,0,0,12"/>
+  </Style>
+  <Style x:Key="PackageIconTile" TargetType="Border" BasedOn="{StaticResource EmptyIconTile}">
+    <Setter Property="Width" Value="40"/>
+    <Setter Property="Height" Value="40"/>
+    <Setter Property="CornerRadius" Value="{StaticResource RadiusMedium}"/>
+    <Setter Property="Background" Value="{StaticResource AccentLightBrush}"/>
+    <Setter Property="BorderThickness" Value="0"/>
+    <Setter Property="Margin" Value="{StaticResource IconGap}"/>
   </Style>
 
   <!-- Window chrome base -->

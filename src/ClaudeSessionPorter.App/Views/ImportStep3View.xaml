@@ -7,11 +7,22 @@
              xmlns:vm="clr-namespace:ClaudeSessionPorter.App.ViewModels"
              mc:Ignorable="d" d:DataContext="{d:DesignInstance vm:ImportViewModel}">
   <StackPanel>
-    <ContentControl Style="{StaticResource Alert}" Tag="ok">
+    <ContentControl Style="{StaticResource Alert}" Tag="{Binding ResultAlertTag}">
       <DockPanel>
-        <Path Style="{StaticResource AlertIcon}" Data="{StaticResource IconCheckCircle}"/>
+        <Path>
+          <Path.Style>
+            <Style TargetType="Path" BasedOn="{StaticResource AlertIcon}">
+              <Setter Property="Data" Value="{StaticResource IconCheckCircle}"/>
+              <Style.Triggers>
+                <DataTrigger Binding="{Binding HasVerificationWarnings}" Value="True">
+                  <Setter Property="Data" Value="{StaticResource IconWarning}"/>
+                </DataTrigger>
+              </Style.Triggers>
+            </Style>
+          </Path.Style>
+        </Path>
         <StackPanel>
-          <TextBlock Style="{StaticResource Text.EmptyTitle}" Text="{Binding ResultTitle}"/>
+          <TextBlock Style="{StaticResource Text.EmptyTitle}" Text="{Binding ResultTitle}" TextWrapping="Wrap"/>
           <TextBlock Style="{StaticResource Text.EmptyBody}" FontSize="{StaticResource FontSize11}" Text="{Binding ResultSummary}" Margin="{StaticResource SmallTopGap}"/>
         </StackPanel>
       </DockPanel>
@@ -20,11 +31,11 @@
     <Grid Margin="{StaticResource CardGap}">
       <Grid.ColumnDefinitions>
         <ColumnDefinition/>
-        <ColumnDefinition Width="{StaticResource ColumnSpacer}"/>
+        <ColumnDefinition Width="{StaticResource CardColumnSpacer}"/>
         <ColumnDefinition/>
       </Grid.ColumnDefinitions>
 
-      <Border Style="{StaticResource Card}">
+      <Border Style="{StaticResource WhiteCard}" VerticalAlignment="Top">
         <DockPanel>
           <Border DockPanel.Dock="Top" Style="{StaticResource CardHeader}">
             <TextBlock Style="{StaticResource Text.CardHeader}" Text="{svc:Loc Import_VerifyHeader}"/>
@@ -32,36 +43,37 @@
           <Border Style="{StaticResource CardBody}">
             <Grid>
               <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="Auto"/>
-                <ColumnDefinition Width="{StaticResource ColumnSpacer}"/>
                 <ColumnDefinition/>
+                <ColumnDefinition Width="{StaticResource CardColumnSpacer}"/>
+                <ColumnDefinition Width="Auto"/>
               </Grid.ColumnDefinitions>
               <Grid.RowDefinitions>
                 <RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/>
               </Grid.RowDefinitions>
-              <TextBlock Style="{StaticResource Text.Secondary}" Text="{svc:Loc Import_VerifyRemaining}" VerticalAlignment="Center"/>
-              <ContentControl Grid.Column="2" Style="{StaticResource Pill}" Tag="{Binding VerifyRemainingTag}" Content="{Binding VerifyRemaining}"/>
-              <TextBlock Grid.Row="1" Style="{StaticResource Text.Secondary}" Text="{svc:Loc Import_VerifyIntact}" VerticalAlignment="Center" Margin="{StaticResource SmallTopGap}"/>
-              <ContentControl Grid.Row="1" Grid.Column="2" Style="{StaticResource Pill}" Tag="{Binding VerifyIntactTag}" Content="{Binding VerifyIntact}" Margin="{StaticResource SmallTopGap}"/>
+              <TextBlock Style="{StaticResource Text.Secondary}" Text="{svc:Loc Import_VerifyRemaining}" VerticalAlignment="Center" TextWrapping="Wrap"/>
+              <ContentControl Grid.Column="2" Style="{StaticResource Pill}" Tag="{Binding VerifyRemainingTag}" Content="{Binding VerifyRemaining}" HorizontalAlignment="Right"/>
+              <TextBlock Grid.Row="1" Style="{StaticResource Text.Secondary}" Text="{svc:Loc Import_VerifyIntact}" VerticalAlignment="Center" TextWrapping="Wrap" Margin="{StaticResource SmallTopGap}"/>
+              <ContentControl Grid.Row="1" Grid.Column="2" Style="{StaticResource Pill}" Tag="{Binding VerifyIntactTag}" Content="{Binding VerifyIntact}" Margin="{StaticResource SmallTopGap}" HorizontalAlignment="Right"/>
               <TextBlock Grid.Row="2" Style="{StaticResource Text.Secondary}" Text="{svc:Loc Import_VerifyDesktop}" Margin="{StaticResource SmallTopGap}"
                          Visibility="{Binding ShowClaudeOptions, Converter={StaticResource BoolToVisibility}}"/>
-              <TextBlock Grid.Row="2" Grid.Column="2" Style="{StaticResource Text.Body}" Text="{Binding VerifyDesktop}" Margin="{StaticResource SmallTopGap}"
+              <TextBlock Grid.Row="2" Grid.Column="2" Style="{StaticResource Text.Body}" Text="{Binding VerifyDesktop}" Margin="{StaticResource SmallTopGap}" TextAlignment="Right"
                          Visibility="{Binding ShowClaudeOptions, Converter={StaticResource BoolToVisibility}}"/>
               <TextBlock Grid.Row="3" Style="{StaticResource Text.Secondary}" Text="{svc:Loc Import_VerifyMalformed}" Margin="{StaticResource SmallTopGap}"/>
-              <TextBlock Grid.Row="3" Grid.Column="2" Style="{StaticResource Text.Body}" Text="{Binding VerifyMalformed}" Margin="{StaticResource SmallTopGap}"/>
+              <TextBlock Grid.Row="3" Grid.Column="2" Style="{StaticResource Text.Body}" Text="{Binding VerifyMalformed}" Margin="{StaticResource SmallTopGap}" TextAlignment="Right"/>
             </Grid>
           </Border>
         </DockPanel>
       </Border>
 
-      <Border Grid.Column="2" Style="{StaticResource Card}">
+      <Border Grid.Column="2" Style="{StaticResource WhiteCard}" VerticalAlignment="Top">
         <DockPanel>
           <Border DockPanel.Dock="Top" Style="{StaticResource CardHeader}">
             <TextBlock Style="{StaticResource Text.CardHeader}" Text="{svc:Loc Import_BackupHeader}"/>
           </Border>
           <Border Style="{StaticResource CardBody}">
             <StackPanel>
-              <TextBox Style="{StaticResource MonoTextBox}" IsReadOnly="True" Text="{Binding BackupText, Mode=OneWay}" Margin="{StaticResource FieldGap}"/>
+              <TextBox Style="{StaticResource MonoTextBox}" IsReadOnly="True" Text="{Binding BackupText, Mode=OneWay}"
+                       TextWrapping="Wrap" Margin="{StaticResource FieldGap}"/>
               <DockPanel>
                 <Button DockPanel.Dock="Right" Style="{StaticResource FlatButton}" Content="{svc:Loc Import_OpenBackup}" Command="{Binding OpenBackupCommand}"/>
                 <TextBlock Style="{StaticResource Text.Secondary}" VerticalAlignment="Center" Text="{Binding BackupSize}"/>
@@ -72,7 +84,7 @@
       </Border>
     </Grid>
 
-    <Border Style="{StaticResource Card}">
+    <Border Style="{StaticResource WhiteCard}">
       <DockPanel>
         <Border DockPanel.Dock="Top" Style="{StaticResource CardHeader}">
           <TextBlock Style="{StaticResource Text.CardHeader}" Text="{svc:Loc Import_NextSteps}"/>
@@ -80,9 +92,8 @@
         <Border Style="{StaticResource CardBody}">
           <StackPanel>
             <TextBlock Style="{StaticResource Text.Body}" TextWrapping="Wrap" Text="{Binding NextStepDesktop}"/>
-            <TextBlock Style="{StaticResource Text.Body}" TextWrapping="Wrap" Margin="{StaticResource SmallTopGap}">
-              <Run Text="{svc:Loc Import_NextStepTerminalLabel}"/> <Run Text="{Binding NextStepTerminal, Mode=OneWay}" FontFamily="{StaticResource MonoFont}"/>
-            </TextBlock>
+            <TextBlock Style="{StaticResource Text.FieldLabel}" Text="{svc:Loc Import_NextStepTerminalLabel}" Margin="{StaticResource TopGap}"/>
+            <TextBlock Style="{StaticResource Text.Mono}" Text="{Binding NextStepTerminal}" TextWrapping="Wrap" Margin="{StaticResource LabelGap}"/>
             <TextBlock Style="{StaticResource Text.Body}" TextWrapping="Wrap" Margin="{StaticResource SmallTopGap}"
                        Text="{Binding NextStepMissing}"/>
           </StackPanel>

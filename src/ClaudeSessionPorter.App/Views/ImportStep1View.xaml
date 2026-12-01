@@ -6,168 +6,167 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:vm="clr-namespace:ClaudeSessionPorter.App.ViewModels"
              mc:Ignorable="d" d:DataContext="{d:DesignInstance vm:ImportViewModel}">
-  <StackPanel>
-    <Grid Margin="{StaticResource CardGap}">
-      <Grid.ColumnDefinitions>
-        <ColumnDefinition/>
-        <ColumnDefinition Width="{StaticResource ColumnSpacer}"/>
-        <ColumnDefinition/>
-      </Grid.ColumnDefinitions>
+  <Grid>
+    <Border Style="{StaticResource PanelSummary}" MinHeight="{StaticResource ImportEmptyMinHeight}" VerticalAlignment="Top"
+            Visibility="{Binding HasPackage, Converter={StaticResource InverseBoolToVisibility}}">
+      <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+        <Border Style="{StaticResource EmptyIconTile}" HorizontalAlignment="Center">
+          <Path Style="{StaticResource Icon}" Data="{StaticResource IconPackage}" Stroke="{StaticResource AccentDarkBrush}"/>
+        </Border>
+        <TextBlock Style="{StaticResource Text.EmptyTitle}" Text="{svc:Loc Import_NoPackage}" TextAlignment="Center" Margin="{StaticResource LabelGap}"/>
+        <TextBlock Style="{StaticResource Text.EmptyBody}" Text="{svc:Loc Import_ChooseFileHint}" TextAlignment="Center" Margin="{StaticResource CardGap}"/>
+        <Button Style="{StaticResource FlatButton}" HorizontalAlignment="Center" Content="{svc:Loc Import_ChooseFile}" Command="{Binding ChoosePackageCommand}"/>
+      </StackPanel>
+    </Border>
 
-      <!-- Package card -->
-      <Border Style="{StaticResource Card}">
+    <StackPanel Visibility="{Binding HasPackage, Converter={StaticResource BoolToVisibility}}">
+      <Border Style="{StaticResource PanelSummary}" Margin="{StaticResource CardGap}">
         <DockPanel>
-          <Border DockPanel.Dock="Top" Style="{StaticResource CardHeader}">
-            <DockPanel>
-              <TextBlock DockPanel.Dock="Right" Style="{StaticResource Text.Secondary}" Text="{Binding PackageAside}"/>
-              <TextBlock Style="{StaticResource Text.CardHeader}" Text="Package"/>
-            </DockPanel>
+          <Button DockPanel.Dock="Right" Style="{StaticResource FlatButton}" VerticalAlignment="Center" Margin="{StaticResource LeftGap}"
+                  Content="{svc:Loc Import_ChangePackage}" Command="{Binding ChoosePackageCommand}"/>
+          <Border DockPanel.Dock="Left" Style="{StaticResource PackageIconTile}" VerticalAlignment="Center">
+            <Path Style="{StaticResource Icon}" Data="{StaticResource IconPackage}" Stroke="{StaticResource AccentDarkBrush}"/>
           </Border>
-          <Border Style="{StaticResource CardBody}">
-            <StackPanel>
-              <DockPanel Margin="{StaticResource FieldGap}">
-                <Button DockPanel.Dock="Right" Style="{StaticResource FlatButton}" Content="{svc:Loc Import_ChooseFile}" Command="{Binding ChoosePackageCommand}" Margin="{StaticResource LeftGap}"/>
-                <TextBox Style="{StaticResource MonoTextBox}" IsReadOnly="True" Text="{Binding PackagePath, Mode=OneWay}"/>
-              </DockPanel>
-              <TextBlock Style="{StaticResource Text.Hint}" TextWrapping="Wrap" Text="{svc:Loc Import_ChooseFileHint}"
-                         Visibility="{Binding HasPackage, Converter={StaticResource InverseBoolToVisibility}}"/>
-              <Grid Visibility="{Binding HasPackage, Converter={StaticResource BoolToVisibility}}">
-                <Grid.ColumnDefinitions>
-                  <ColumnDefinition Width="{StaticResource KvLabelColumn}"/>
-                  <ColumnDefinition/>
-                </Grid.ColumnDefinitions>
-                <Grid.RowDefinitions>
-                  <RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/>
-                </Grid.RowDefinitions>
-                <TextBlock Style="{StaticResource Text.Secondary}" Text="Agent"/>
-                <TextBlock Grid.Column="1" Style="{StaticResource Text.EmptyTitle}" Text="{Binding AgentText}"/>
-                <TextBlock Grid.Row="1" Style="{StaticResource Text.Secondary}" Text="{svc:Loc Import_SourceMachine}" Margin="{StaticResource SmallTopGap}"/>
-                <TextBlock Grid.Row="1" Grid.Column="1" Style="{StaticResource Text.Mono}" Text="{Binding Manifest.SourceMachine}" Margin="{StaticResource SmallTopGap}"/>
-                <TextBlock Grid.Row="2" Style="{StaticResource Text.Secondary}" Text="{svc:Loc Import_SourceProject}" Margin="{StaticResource SmallTopGap}"/>
-                <TextBlock Grid.Row="2" Grid.Column="1" Style="{StaticResource Text.Mono}" Text="{Binding Manifest.SourceProjectPath}" Margin="{StaticResource SmallTopGap}"/>
-                <TextBlock Grid.Row="3" Style="{StaticResource Text.Secondary}" Text="{svc:Loc Import_ExportedAt}" Margin="{StaticResource SmallTopGap}"/>
-                <TextBlock Grid.Row="3" Grid.Column="1" Style="{StaticResource Text.Body}" Text="{Binding ExportedAtText}" Margin="{StaticResource SmallTopGap}"/>
-                <TextBlock Grid.Row="4" Style="{StaticResource Text.Secondary}" Text="{svc:Loc Import_Count}" Margin="{StaticResource SmallTopGap}"/>
-                <TextBlock Grid.Row="4" Grid.Column="1" Style="{StaticResource Text.Body}" Text="{Binding SessionCountText}" Margin="{StaticResource SmallTopGap}"/>
-                <TextBlock Grid.Row="5" Style="{StaticResource Text.Secondary}" Text="Version" Margin="{StaticResource SmallTopGap}"/>
-                <StackPanel Grid.Row="5" Grid.Column="1" Margin="{StaticResource SmallTopGap}">
-                  <ContentControl Style="{StaticResource Pill}" Tag="added" Content="{Binding VersionsText}"
-                                  Visibility="{Binding VersionsTested, Converter={StaticResource BoolToVisibility}}"/>
-                  <ContentControl Style="{StaticResource Pill}" Tag="conflict" Content="{Binding VersionsText}"
-                                  Visibility="{Binding VersionsTested, Converter={StaticResource InverseBoolToVisibility}}"/>
-                  <CheckBox Style="{StaticResource ToggleSwitch}" Margin="{StaticResource SmallTopGap}" IsChecked="{Binding AllowUnknownVersion}"
-                            Content="{svc:Loc Import_AllowUntested}"
-                            Visibility="{Binding ShowAllowUnknownVersion, Converter={StaticResource BoolToVisibility}}"/>
-                </StackPanel>
-              </Grid>
-            </StackPanel>
-          </Border>
+          <StackPanel VerticalAlignment="Center">
+            <TextBlock Style="{StaticResource Text.EmptyTitle}" Text="{Binding PackageName}" ToolTip="{Binding PackagePath}"
+                       TextTrimming="CharacterEllipsis" Margin="{StaticResource LabelGap}"/>
+            <WrapPanel>
+              <ContentControl Style="{StaticResource Pill}" Tag="extended" Content="{Binding AgentText}" Margin="{StaticResource InlineGap}"/>
+              <TextBlock Style="{StaticResource Text.FieldLabel}" Text="{Binding SessionCountText}" VerticalAlignment="Center" Margin="{StaticResource InlineGap}"/>
+              <TextBlock Style="{StaticResource Text.MonoHint}" Text="{Binding Manifest.SourceMachine}" ToolTip="{svc:Loc Import_SourceMachine}"
+                         VerticalAlignment="Center" Margin="{StaticResource InlineGap}"/>
+              <TextBlock Style="{StaticResource Text.FieldLabel}" Text="{Binding ExportedAtText}" ToolTip="{svc:Loc Import_ExportedAt}"
+                         VerticalAlignment="Center" Margin="{StaticResource InlineGap}"/>
+              <TextBlock Style="{StaticResource Text.FieldLabel}" Text="{Binding PackageSize}" VerticalAlignment="Center"/>
+            </WrapPanel>
+          </StackPanel>
         </DockPanel>
       </Border>
 
-      <!-- Target card -->
-      <Border Grid.Column="2" Style="{StaticResource Card}">
-        <DockPanel>
-          <Border DockPanel.Dock="Top" Style="{StaticResource CardHeader}">
-            <TextBlock Style="{StaticResource Text.CardHeader}" Text="{svc:Loc Import_TargetHeader}"/>
-          </Border>
-          <Border Style="{StaticResource CardBody}">
-            <StackPanel>
-              <TextBlock Style="{StaticResource Text.FieldLabel}" Text="{Binding TargetLabel}"/>
-              <ComboBox ItemsSource="{Binding Targets}" SelectedItem="{Binding SelectedTarget}">
-                <ComboBox.ItemTemplate>
-                  <DataTemplate>
-                    <TextBlock>
-                      <Run Text="{Binding DisplayName, Mode=OneWay}"/> · <Run Text="{Binding SessionCount, Mode=OneWay, Converter={StaticResource SessionCount}}"/> · <Run Text="{Binding LastActivity, Mode=OneWay, Converter={StaticResource RelativeTime}}"/>
-                    </TextBlock>
-                  </DataTemplate>
-                </ComboBox.ItemTemplate>
-              </ComboBox>
-              <TextBlock Style="{StaticResource Text.Hint}" TextWrapping="Wrap" Margin="{StaticResource SmallTopGap}"
-                         Text="{svc:Loc Import_SwitchAccountHint}"
-                         Visibility="{Binding ShowClaudeOptions, Converter={StaticResource BoolToVisibility}}"/>
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="1.57*"/>
+          <ColumnDefinition Width="{StaticResource CardColumnSpacer}"/>
+          <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
 
-              <TextBlock Style="{StaticResource Text.FieldLabel}" Margin="{StaticResource TopGap}" Text="{svc:Loc Import_ConflictLabel}"/>
-              <UniformGrid Columns="2" Margin="{StaticResource FieldGap}">
-                <RadioButton Style="{StaticResource ChoiceCard}" GroupName="Conflict" Margin="{StaticResource InlineGap}"
-                             IsChecked="{Binding IsCopyMode, Converter={StaticResource InverseBool}}">
-                  <StackPanel>
-                    <TextBlock Style="{StaticResource Text.ChoiceTitle}" Text="{svc:Loc Import_KeepLocal}"/>
-                    <TextBlock Style="{StaticResource Text.Secondary}" TextWrapping="Wrap" Text="{svc:Loc Import_KeepLocalDesc}"/>
-                  </StackPanel>
-                </RadioButton>
-                <RadioButton Style="{StaticResource ChoiceCard}" GroupName="Conflict" IsChecked="{Binding IsCopyMode}">
-                  <StackPanel>
-                    <TextBlock Style="{StaticResource Text.ChoiceTitle}" Text="{svc:Loc Import_AddAsNew}"/>
-                    <TextBlock Style="{StaticResource Text.Secondary}" TextWrapping="Wrap" Text="{svc:Loc Import_AddAsNewDesc}"/>
-                  </StackPanel>
-                </RadioButton>
-              </UniformGrid>
-              <CheckBox Style="{StaticResource ToggleSwitch}" IsChecked="{Binding CreateDesktopEntries}"
-                        Visibility="{Binding ShowClaudeOptions, Converter={StaticResource BoolToVisibility}}">
-                <StackPanel Orientation="Horizontal">
-                  <TextBlock Style="{StaticResource Text.Body}" Text="{svc:Loc Import_CreateSidebar}" Margin="{StaticResource InlineGap}"/>
-                  <ContentControl Style="{StaticResource Pill}" Tag="conflict" Content="{svc:Loc Import_Experimental}"/>
-                </StackPanel>
-              </CheckBox>
-            </StackPanel>
-          </Border>
-        </DockPanel>
-      </Border>
-    </Grid>
-
-    <!-- Path mapping card -->
-    <Border Style="{StaticResource Card}">
-      <DockPanel>
-        <Border DockPanel.Dock="Top" Style="{StaticResource CardHeader}">
+        <Border Style="{StaticResource WhiteCard}" VerticalAlignment="Top">
           <DockPanel>
-            <TextBlock DockPanel.Dock="Right" Style="{StaticResource Text.Secondary}" Text="{svc:Loc Import_MapHint}"/>
-            <TextBlock Style="{StaticResource Text.CardHeader}" Text="{svc:Loc Import_MapHeader}"/>
+            <Border DockPanel.Dock="Top" Style="{StaticResource CardHeader}">
+              <StackPanel Orientation="Horizontal">
+                <Path Style="{StaticResource Icon}" Data="{StaticResource IconFolder}" Stroke="{StaticResource AccentDarkBrush}" Margin="{StaticResource InlineGap}"/>
+                <TextBlock Style="{StaticResource Text.CardHeader}" Text="{svc:Loc Import_MapHeader}"/>
+              </StackPanel>
+            </Border>
+            <Border Style="{StaticResource CardBody}">
+              <StackPanel>
+                <TextBlock Style="{StaticResource Text.FieldLabel}" Text="{svc:Loc Import_MapSource}" Margin="{StaticResource LabelGap}"/>
+                <TextBox Style="{StaticResource MonoTextBox}" IsReadOnly="True" Text="{Binding Manifest.SourceProjectPath, Mode=OneWay}"
+                         AutomationProperties.Name="{svc:Loc Import_MapSource}" ToolTip="{Binding Manifest.SourceProjectPath}" Margin="{StaticResource FieldGap}"/>
+                <TextBlock Style="{StaticResource Text.FieldLabel}" Text="{svc:Loc Import_MapTarget}" Margin="{StaticResource LabelGap}"/>
+                <DockPanel Margin="{StaticResource LabelGap}">
+                  <Button DockPanel.Dock="Right" Style="{StaticResource IconButton}" Command="{Binding BrowseTargetCommand}" Margin="{StaticResource LeftGap}"
+                          ToolTip="{svc:Loc Import_PickFolderTip}" AutomationProperties.Name="{svc:Loc Import_PickFolderTip}">
+                    <Path Style="{StaticResource Icon}" Data="{StaticResource IconFolder}"/>
+                  </Button>
+                  <TextBox Style="{StaticResource MonoTextBox}" Text="{Binding TargetProjectPath, UpdateSourceTrigger=PropertyChanged}"
+                           AutomationProperties.Name="{svc:Loc Import_MapTarget}" ToolTip="{Binding TargetProjectPath}"/>
+                </DockPanel>
+                <TextBlock Style="{StaticResource Text.FieldLabel}" Text="{Binding TargetStatus}" TextWrapping="Wrap" Margin="{StaticResource FieldGap}"/>
+
+                <Border Style="{StaticResource ListRowDivider}">
+                  <StackPanel>
+                    <ItemsControl ItemsSource="{Binding ExtraMappings}">
+                      <ItemsControl.ItemTemplate>
+                        <DataTemplate DataType="{x:Type vm:MappingRowViewModel}">
+                          <Grid Margin="{StaticResource LabelGap}">
+                            <Grid.ColumnDefinitions>
+                              <ColumnDefinition/><ColumnDefinition Width="{StaticResource MapArrowColumn}"/><ColumnDefinition/>
+                              <ColumnDefinition Width="{StaticResource IconButtonColumn}"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBox Style="{StaticResource MonoTextBox}" Text="{Binding Source, UpdateSourceTrigger=PropertyChanged}"
+                                     ToolTip="{svc:Loc Import_MapSource}" AutomationProperties.Name="{svc:Loc Import_MapSource}"/>
+                            <TextBlock Grid.Column="1" Style="{StaticResource Text.Hint}" Text="→" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            <TextBox Grid.Column="2" Style="{StaticResource MonoTextBox}" Text="{Binding Target, UpdateSourceTrigger=PropertyChanged}"
+                                     ToolTip="{svc:Loc Import_MapTarget}" AutomationProperties.Name="{svc:Loc Import_MapTarget}"/>
+                            <Button Grid.Column="3" Style="{StaticResource IconButton}" HorizontalAlignment="Right" Command="{Binding RemoveCommand}"
+                                    ToolTip="{svc:Loc Import_RemoveMapTip}" AutomationProperties.Name="{svc:Loc Import_RemoveMapTip}">
+                              <Path Style="{StaticResource Icon}" Data="{StaticResource IconClose}"/>
+                            </Button>
+                          </Grid>
+                        </DataTemplate>
+                      </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <Button Style="{StaticResource LinkButton}" HorizontalAlignment="Left" Content="{svc:Loc Import_AddMap}"
+                            FocusVisualStyle="{StaticResource PanelKeyboardFocus}" ToolTip="{svc:Loc Import_MapHint}" Command="{Binding AddMappingCommand}"/>
+                  </StackPanel>
+                </Border>
+              </StackPanel>
+            </Border>
           </DockPanel>
         </Border>
-        <Border Style="{StaticResource CardBody}">
-          <StackPanel>
-            <Grid Margin="{StaticResource LabelGap}">
-              <Grid.ColumnDefinitions>
-                <ColumnDefinition/><ColumnDefinition Width="{StaticResource MapArrowColumn}"/><ColumnDefinition/><ColumnDefinition Width="{StaticResource IconButtonColumn}"/>
-              </Grid.ColumnDefinitions>
-              <TextBlock Style="{StaticResource Text.Secondary}" Text="{svc:Loc Import_MapSource}"/>
-              <TextBlock Grid.Column="2" Style="{StaticResource Text.Secondary}" Text="{svc:Loc Import_MapTarget}"/>
-            </Grid>
-            <Grid Margin="{StaticResource LabelGap}">
-              <Grid.ColumnDefinitions>
-                <ColumnDefinition/><ColumnDefinition Width="{StaticResource MapArrowColumn}"/><ColumnDefinition/><ColumnDefinition Width="{StaticResource IconButtonColumn}"/>
-              </Grid.ColumnDefinitions>
-              <TextBox Style="{StaticResource MonoTextBox}" IsReadOnly="True" Text="{Binding Manifest.SourceProjectPath, Mode=OneWay}"/>
-              <TextBlock Grid.Column="1" Style="{StaticResource Text.Hint}" Text="→" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-              <TextBox Grid.Column="2" Style="{StaticResource MonoTextBox}" Text="{Binding TargetProjectPath, UpdateSourceTrigger=PropertyChanged}"/>
-              <Button Grid.Column="3" Style="{StaticResource IconButton}" HorizontalAlignment="Right" Command="{Binding BrowseTargetCommand}" ToolTip="{svc:Loc Import_PickFolderTip}">
-                <Path Style="{StaticResource Icon}" Data="{StaticResource IconFolder}"/>
-              </Button>
-            </Grid>
-            <TextBlock Style="{StaticResource Text.Secondary}" TextWrapping="Wrap" Text="{Binding TargetStatus}" Margin="{StaticResource FieldGap}"/>
 
-            <ItemsControl ItemsSource="{Binding ExtraMappings}">
-              <ItemsControl.ItemTemplate>
-                <DataTemplate DataType="{x:Type vm:MappingRowViewModel}">
-                  <Grid Margin="{StaticResource LabelGap}">
-                    <Grid.ColumnDefinitions>
-                      <ColumnDefinition/><ColumnDefinition Width="{StaticResource MapArrowColumn}"/><ColumnDefinition/><ColumnDefinition Width="{StaticResource IconButtonColumn}"/>
-                    </Grid.ColumnDefinitions>
-                    <TextBox Style="{StaticResource MonoTextBox}" Text="{Binding Source, UpdateSourceTrigger=PropertyChanged}" ToolTip="{svc:Loc Import_MapSource}"/>
-                    <TextBlock Grid.Column="1" Style="{StaticResource Text.Hint}" Text="→" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                    <TextBox Grid.Column="2" Style="{StaticResource MonoTextBox}" Text="{Binding Target, UpdateSourceTrigger=PropertyChanged}" ToolTip="{svc:Loc Import_MapTarget}"/>
-                    <Button Grid.Column="3" Style="{StaticResource IconButton}" HorizontalAlignment="Right" Command="{Binding RemoveCommand}" ToolTip="{svc:Loc Import_RemoveMapTip}">
-                      <Path Style="{StaticResource Icon}" Data="{StaticResource IconClose}"/>
-                    </Button>
-                  </Grid>
-                </DataTemplate>
-              </ItemsControl.ItemTemplate>
-            </ItemsControl>
-            <Button Style="{StaticResource LinkButton}" HorizontalAlignment="Left" Content="{svc:Loc Import_AddMap}" Command="{Binding AddMappingCommand}"/>
-          </StackPanel>
+        <Border Grid.Column="2" Style="{StaticResource WhiteCard}" VerticalAlignment="Top">
+          <DockPanel>
+            <Border DockPanel.Dock="Top" Style="{StaticResource CardHeader}">
+              <StackPanel Orientation="Horizontal">
+                <Path Style="{StaticResource Icon}" Data="{StaticResource IconSettings}" Stroke="{StaticResource AccentDarkBrush}" Margin="{StaticResource InlineGap}"/>
+                <TextBlock Style="{StaticResource Text.CardHeader}" Text="{svc:Loc Import_TargetHeader}"/>
+              </StackPanel>
+            </Border>
+            <Border Style="{StaticResource CardBody}">
+              <StackPanel>
+                <TextBlock Style="{StaticResource Text.FieldLabel}" Text="{Binding TargetLabel}" Margin="{StaticResource LabelGap}"/>
+                <ComboBox ItemsSource="{Binding Targets}" SelectedItem="{Binding SelectedTarget}" Margin="{StaticResource FieldGap}"
+                          FocusVisualStyle="{StaticResource PanelKeyboardFocus}" AutomationProperties.Name="{Binding TargetLabel}" ToolTip="{Binding SelectedTarget.DisplayName}">
+                  <ComboBox.ItemTemplate>
+                    <DataTemplate>
+                      <TextBlock TextTrimming="CharacterEllipsis">
+                        <Run Text="{Binding DisplayName, Mode=OneWay}"/> · <Run Text="{Binding SessionCount, Mode=OneWay, Converter={StaticResource SessionCount}}"/> · <Run Text="{Binding LastActivity, Mode=OneWay, Converter={StaticResource RelativeTime}}"/>
+                      </TextBlock>
+                    </DataTemplate>
+                  </ComboBox.ItemTemplate>
+                </ComboBox>
+
+                <TextBlock Style="{StaticResource Text.FieldLabel}" Text="{svc:Loc Import_ConflictLabel}" Margin="{StaticResource LabelGap}"/>
+                <UniformGrid Columns="2" Margin="{StaticResource FieldGap}">
+                  <RadioButton Style="{StaticResource ChoiceCard}" GroupName="Conflict" Margin="{StaticResource InlineGap}"
+                               FocusVisualStyle="{StaticResource PanelKeyboardFocus}" IsChecked="{Binding IsCopyMode, Converter={StaticResource InverseBool}}">
+                    <StackPanel>
+                      <TextBlock Style="{StaticResource Text.ChoiceTitle}" Text="{svc:Loc Import_KeepLocal}" TextWrapping="Wrap"/>
+                      <TextBlock Style="{StaticResource Text.FieldLabel}" Text="{svc:Loc Import_KeepLocalDesc}" TextWrapping="Wrap"/>
+                    </StackPanel>
+                  </RadioButton>
+                  <RadioButton Style="{StaticResource ChoiceCard}" GroupName="Conflict" IsChecked="{Binding IsCopyMode}"
+                               FocusVisualStyle="{StaticResource PanelKeyboardFocus}">
+                    <StackPanel>
+                      <TextBlock Style="{StaticResource Text.ChoiceTitle}" Text="{svc:Loc Import_AddAsNew}" TextWrapping="Wrap"/>
+                      <TextBlock Style="{StaticResource Text.FieldLabel}" Text="{svc:Loc Import_AddAsNewDesc}" TextWrapping="Wrap"/>
+                    </StackPanel>
+                  </RadioButton>
+                </UniformGrid>
+                <StackPanel Visibility="{Binding ShowClaudeOptions, Converter={StaticResource BoolToVisibility}}">
+                  <CheckBox Style="{StaticResource ToggleSwitch}" IsChecked="{Binding CreateDesktopEntries}" Margin="{StaticResource LabelGap}"
+                            FocusVisualStyle="{StaticResource PanelKeyboardFocus}">
+                    <TextBlock Style="{StaticResource Text.Body}" Text="{svc:Loc Import_CreateSidebar}" TextWrapping="Wrap"/>
+                  </CheckBox>
+                  <ContentControl Style="{StaticResource Pill}" Tag="conflict" Content="{svc:Loc Import_Experimental}" Margin="{StaticResource FieldGap}"/>
+                  <TextBlock Style="{StaticResource Text.FieldLabel}" Text="{svc:Loc Import_SwitchAccountHint}" TextWrapping="Wrap" Margin="{StaticResource FieldGap}"/>
+                </StackPanel>
+                <ContentControl Style="{StaticResource Pill}" Tag="added" Content="{Binding VersionsText}" ToolTip="{Binding VersionsText}"
+                                Visibility="{Binding VersionsTested, Converter={StaticResource BoolToVisibility}}"/>
+                <ContentControl Style="{StaticResource Pill}" Tag="conflict" Content="{Binding VersionsText}" ToolTip="{Binding VersionsText}"
+                                Visibility="{Binding VersionsTested, Converter={StaticResource InverseBoolToVisibility}}"/>
+                <CheckBox Style="{StaticResource ToggleSwitch}" IsChecked="{Binding AllowUnknownVersion}" Margin="{StaticResource SmallTopGap}"
+                          FocusVisualStyle="{StaticResource PanelKeyboardFocus}"
+                          Visibility="{Binding ShowAllowUnknownVersion, Converter={StaticResource BoolToVisibility}}">
+                  <TextBlock Style="{StaticResource Text.Body}" Text="{svc:Loc Import_AllowUntested}" TextWrapping="Wrap"/>
+                </CheckBox>
+              </StackPanel>
+            </Border>
+          </DockPanel>
         </Border>
-      </DockPanel>
-    </Border>
-  </StackPanel>
+      </Grid>
+    </StackPanel>
+  </Grid>
 </UserControl>

@@ -6,139 +6,224 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:vm="clr-namespace:ClaudeSessionPorter.App.ViewModels"
              mc:Ignorable="d" d:DataContext="{d:DesignInstance vm:SettingsViewModel}">
-  <DockPanel>
-    <Border DockPanel.Dock="Bottom" Style="{StaticResource FooterBand}">
-      <DockPanel>
-        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
-          <Button Style="{StaticResource FlatButton}" Content="{svc:Loc Settings_Reset}" Command="{Binding ResetCommand}" Margin="{StaticResource InlineGap}"/>
-          <Button Style="{StaticResource AccentButton}" Content="{svc:Loc Common_Save}" Command="{Binding SaveCommand}"/>
-        </StackPanel>
-        <TextBlock Style="{StaticResource Text.Secondary}" VerticalAlignment="Center" Text="{Binding Message}"/>
-      </DockPanel>
-    </Border>
+  <UserControl.Resources>
+    <Style x:Key="BrowseFolderButton" TargetType="Button" BasedOn="{StaticResource IconButton}">
+      <Setter Property="Margin" Value="{StaticResource LeftGap}"/>
+      <Setter Property="Content" Value="{svc:Loc Common_Browse}"/>
+      <Setter Property="ToolTip" Value="{svc:Loc Common_Browse}"/>
+      <Setter Property="ContentTemplate">
+        <Setter.Value>
+          <DataTemplate>
+            <Path Style="{StaticResource Icon}" Data="{StaticResource IconFolder}"/>
+          </DataTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="SettingsStatus" TargetType="ContentControl" BasedOn="{StaticResource Pill}">
+      <Setter Property="Focusable" Value="False"/>
+      <Setter Property="ContentTemplate">
+        <Setter.Value>
+          <DataTemplate>
+            <TextBlock Text="{Binding}" TextWrapping="Wrap"/>
+          </DataTemplate>
+        </Setter.Value>
+      </Setter>
+      <Style.Triggers>
+        <Trigger Property="Content" Value="">
+          <Setter Property="Visibility" Value="Collapsed"/>
+        </Trigger>
+      </Style.Triggers>
+    </Style>
+  </UserControl.Resources>
+
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition/>
+      <RowDefinition Height="Auto"/>
+    </Grid.RowDefinitions>
 
     <ScrollViewer VerticalScrollBarVisibility="Auto">
       <StackPanel Margin="{StaticResource PagePadding}">
-        <!-- Claude Code -->
-        <Border Style="{StaticResource Card}" Margin="{StaticResource CardGap}">
-          <DockPanel>
-            <Border DockPanel.Dock="Top" Style="{StaticResource CardHeader}">
-              <TextBlock Style="{StaticResource Text.CardHeader}" Text="Claude Code"/>
-            </Border>
-            <Border Style="{StaticResource CardBody}">
-              <StackPanel>
-                <TextBlock Style="{StaticResource Text.FieldLabel}" Text="{svc:Loc Settings_CliDirLabel}"/>
-                <DockPanel Margin="{StaticResource FieldGap}">
-                  <Button DockPanel.Dock="Right" Style="{StaticResource FlatButton}" Content="{svc:Loc Common_Browse}" Command="{Binding BrowseCliCommand}" Margin="{StaticResource LeftGap}"/>
-                  <ContentControl DockPanel.Dock="Right" Style="{StaticResource Pill}" Tag="{Binding CliStatusTag}" Content="{Binding CliStatus}" Margin="{StaticResource LeftGap}"/>
-                  <TextBox Style="{StaticResource MonoTextBox}" Text="{Binding ClaudeCliDir, UpdateSourceTrigger=PropertyChanged}"/>
-                </DockPanel>
-                <TextBlock Style="{StaticResource Text.FieldLabel}" Text="{svc:Loc Settings_DesktopDirLabel}"/>
+        <StackPanel Margin="{StaticResource SectionGap}">
+          <TextBlock Style="{StaticResource Text.Title}" Text="{svc:Loc Settings_PageTitle}"/>
+          <TextBlock Style="{StaticResource Text.Secondary}" Text="{svc:Loc Settings_PageDescription}"
+                     Margin="{StaticResource SmallTopGap}" TextWrapping="Wrap"/>
+        </StackPanel>
+
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2*"/>
+            <ColumnDefinition Width="{StaticResource CardColumnSpacer}"/>
+            <ColumnDefinition/>
+          </Grid.ColumnDefinitions>
+
+          <Border Style="{StaticResource WhiteCard}" VerticalAlignment="Top">
+            <DockPanel>
+              <Border DockPanel.Dock="Top" Style="{StaticResource CardHeader}">
                 <DockPanel>
-                  <Button DockPanel.Dock="Right" Style="{StaticResource FlatButton}" Content="{svc:Loc Common_Browse}" Command="{Binding BrowseDesktopCommand}" Margin="{StaticResource LeftGap}"/>
-                  <ContentControl DockPanel.Dock="Right" Style="{StaticResource Pill}" Tag="{Binding DesktopStatusTag}" Content="{Binding DesktopStatus}" Margin="{StaticResource LeftGap}"/>
-                  <TextBox Style="{StaticResource MonoTextBox}" Text="{Binding ClaudeDesktopDir, UpdateSourceTrigger=PropertyChanged}"/>
+                  <Path DockPanel.Dock="Left" Style="{StaticResource Icon}" Data="{StaticResource IconFolder}"
+                        Stroke="{StaticResource AccentDarkBrush}" Margin="{StaticResource SmallIconGap}" VerticalAlignment="Center"/>
+                  <TextBlock Style="{StaticResource Text.CardHeader}" Text="{svc:Loc Settings_FoldersHeader}" VerticalAlignment="Center"/>
                 </DockPanel>
-              </StackPanel>
-            </Border>
-          </DockPanel>
-        </Border>
+              </Border>
+              <Border Style="{StaticResource CardBody}">
+                <StackPanel>
+                  <StackPanel Margin="{StaticResource CardGap}">
+                    <DockPanel Margin="{StaticResource LabelGap}">
+                      <ContentControl DockPanel.Dock="Right" Style="{StaticResource SettingsStatus}"
+                                      Tag="{Binding CliStatusTag}" Content="{Binding CliStatus}"
+                                      VerticalAlignment="Top" Margin="{StaticResource LeftGap}"/>
+                      <StackPanel>
+                        <TextBlock Style="{StaticResource Text.Strong}" Text="Claude Code"/>
+                        <TextBlock Style="{StaticResource Text.Secondary}" Text="{svc:Loc Settings_CliDescription}" TextWrapping="Wrap"/>
+                      </StackPanel>
+                    </DockPanel>
+                    <Grid>
+                      <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                      <TextBox Style="{StaticResource MonoTextBox}" Text="{Binding ClaudeCliDir, UpdateSourceTrigger=PropertyChanged}" ToolTip="{Binding ClaudeCliDir}"
+                               AutomationProperties.Name="{svc:Loc Settings_CliDirLabel}"/>
+                      <Button Grid.Column="1" Style="{StaticResource BrowseFolderButton}" Command="{Binding BrowseCliCommand}"
+                              AutomationProperties.Name="{svc:Loc Settings_PickCliTitle}"/>
+                    </Grid>
+                  </StackPanel>
 
-        <!-- Codex -->
-        <Border Style="{StaticResource Card}" Margin="{StaticResource CardGap}">
-          <DockPanel>
-            <Border DockPanel.Dock="Top" Style="{StaticResource CardHeader}">
-              <TextBlock Style="{StaticResource Text.CardHeader}" Text="Codex"/>
-            </Border>
-            <Border Style="{StaticResource CardBody}">
-              <StackPanel>
-                <TextBlock Style="{StaticResource Text.FieldLabel}" Text="{svc:Loc Settings_CodexHomeLabel}"/>
-                <DockPanel>
-                  <Button DockPanel.Dock="Right" Style="{StaticResource FlatButton}" Content="{svc:Loc Common_Browse}" Command="{Binding BrowseCodexCommand}" Margin="{StaticResource LeftGap}"/>
-                  <ContentControl DockPanel.Dock="Right" Style="{StaticResource Pill}" Tag="{Binding CodexStatusTag}" Content="{Binding CodexStatus}" ToolTip="{Binding CodexStatusDetail}" Margin="{StaticResource LeftGap}"/>
-                  <TextBox Style="{StaticResource MonoTextBox}" Text="{Binding CodexHome, UpdateSourceTrigger=PropertyChanged}"/>
-                </DockPanel>
+                  <Border Style="{StaticResource ListRowDivider}">
+                    <StackPanel>
+                      <DockPanel Margin="{StaticResource LabelGap}">
+                        <ContentControl DockPanel.Dock="Right" Style="{StaticResource SettingsStatus}"
+                                        Tag="{Binding DesktopStatusTag}" Content="{Binding DesktopStatus}"
+                                        VerticalAlignment="Top" Margin="{StaticResource LeftGap}"/>
+                        <StackPanel>
+                          <TextBlock Style="{StaticResource Text.Strong}" Text="Claude Desktop"/>
+                          <TextBlock Style="{StaticResource Text.Secondary}" Text="{svc:Loc Settings_DesktopDescription}" TextWrapping="Wrap"/>
+                        </StackPanel>
+                      </DockPanel>
+                      <Grid>
+                        <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                        <TextBox Style="{StaticResource MonoTextBox}" Text="{Binding ClaudeDesktopDir, UpdateSourceTrigger=PropertyChanged}" ToolTip="{Binding ClaudeDesktopDir}"
+                                 AutomationProperties.Name="{svc:Loc Settings_DesktopDirLabel}"/>
+                        <Button Grid.Column="1" Style="{StaticResource BrowseFolderButton}" Command="{Binding BrowseDesktopCommand}"
+                                AutomationProperties.Name="{svc:Loc Settings_PickDesktopTitle}"/>
+                      </Grid>
+                    </StackPanel>
+                  </Border>
 
-              </StackPanel>
-            </Border>
-          </DockPanel>
-        </Border>
+                  <Border Style="{StaticResource ListRowDivider}">
+                    <StackPanel>
+                      <DockPanel Margin="{StaticResource LabelGap}">
+                        <ContentControl DockPanel.Dock="Right" Style="{StaticResource SettingsStatus}"
+                                        Tag="{Binding CodexStatusTag}" Content="{Binding CodexStatus}" ToolTip="{Binding CodexStatusDetail}"
+                                        AutomationProperties.HelpText="{Binding CodexStatusDetail}"
+                                        VerticalAlignment="Top" Margin="{StaticResource LeftGap}"/>
+                        <StackPanel>
+                          <TextBlock Style="{StaticResource Text.Strong}" Text="Codex"/>
+                          <TextBlock Style="{StaticResource Text.Secondary}" Text="{svc:Loc Settings_CodexDescription}" TextWrapping="Wrap"/>
+                        </StackPanel>
+                      </DockPanel>
+                      <Grid>
+                        <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                        <TextBox Style="{StaticResource MonoTextBox}" Text="{Binding CodexHome, UpdateSourceTrigger=PropertyChanged}" ToolTip="{Binding CodexHome}"
+                                 AutomationProperties.Name="{svc:Loc Settings_CodexHomeLabel}"/>
+                        <Button Grid.Column="1" Style="{StaticResource BrowseFolderButton}" Command="{Binding BrowseCodexCommand}"
+                                AutomationProperties.Name="{svc:Loc Settings_CodexHomeLabel}"/>
+                      </Grid>
+                    </StackPanel>
+                  </Border>
 
-        <!-- Backup -->
-        <Border Style="{StaticResource Card}" Margin="{StaticResource CardGap}">
-          <DockPanel>
-            <Border DockPanel.Dock="Top" Style="{StaticResource CardHeader}">
-              <TextBlock Style="{StaticResource Text.CardHeader}" Text="Backup"/>
-            </Border>
-            <Border Style="{StaticResource CardBody}">
-              <StackPanel>
-                <TextBlock Style="{StaticResource Text.FieldLabel}" Text="{svc:Loc Settings_BackupDirLabel}"/>
-                <DockPanel>
-                  <Button DockPanel.Dock="Right" Style="{StaticResource FlatButton}" Content="{svc:Loc Common_Open}" Command="{Binding OpenBackupCommand}" Margin="{StaticResource LeftGap}"/>
-                  <Button DockPanel.Dock="Right" Style="{StaticResource FlatButton}" Content="{svc:Loc Common_Browse}" Command="{Binding BrowseBackupCommand}" Margin="{StaticResource LeftGap}"/>
-                  <TextBox Style="{StaticResource MonoTextBox}" Text="{Binding BackupDir, UpdateSourceTrigger=PropertyChanged}"/>
-                </DockPanel>
-              </StackPanel>
-            </Border>
-          </DockPanel>
-        </Border>
-
-        <!-- Language -->
-        <Border Style="{StaticResource Card}" Margin="{StaticResource CardGap}">
-          <DockPanel>
-            <Border DockPanel.Dock="Top" Style="{StaticResource CardHeader}">
-              <TextBlock Style="{StaticResource Text.CardHeader}" Text="{svc:Loc Settings_LanguageHeader}"/>
-            </Border>
-            <Border Style="{StaticResource CardBody}">
-              <StackPanel>
-                <TextBlock Style="{StaticResource Text.FieldLabel}" Text="{svc:Loc Settings_LanguageLabel}"/>
-                <ComboBox ItemsSource="{Binding Languages}" SelectedItem="{Binding SelectedLanguage}">
-                  <ComboBox.ItemTemplate>
-                    <DataTemplate>
-                      <TextBlock Text="{Binding Name}"/>
-                    </DataTemplate>
-                  </ComboBox.ItemTemplate>
-                </ComboBox>
-                <TextBlock Style="{StaticResource Text.Hint}" TextWrapping="Wrap" Margin="{StaticResource SmallTopGap}"
-                           Text="{svc:Loc Settings_LanguageHint}"/>
-              </StackPanel>
-            </Border>
-          </DockPanel>
-        </Border>
-
-        <!-- Versions -->
-        <Border Style="{StaticResource Card}">
-          <DockPanel>
-            <Border DockPanel.Dock="Top" Style="{StaticResource CardHeader}">
-              <TextBlock Style="{StaticResource Text.CardHeader}" Text="{svc:Loc Settings_VersionsHeader}"/>
-            </Border>
-            <Border Style="{StaticResource CardBody}">
-              <Grid>
-                <Grid.ColumnDefinitions>
-                  <ColumnDefinition Width="{StaticResource KvLabelColumn}"/>
-                  <ColumnDefinition/>
-                </Grid.ColumnDefinitions>
-                <Grid.RowDefinitions>
-                  <RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/>
-                </Grid.RowDefinitions>
-                <TextBlock Style="{StaticResource Text.Secondary}" Text="Session Porter"/>
-                <TextBlock Grid.Column="1" Style="{StaticResource Text.Body}" Text="{Binding AppVersion, StringFormat=v{0}}"/>
-                <TextBlock Grid.Row="1" Style="{StaticResource Text.Secondary}" Text="Package format" Margin="{StaticResource SmallTopGap}"/>
-                <TextBlock Grid.Row="1" Grid.Column="1" Style="{StaticResource Text.Body}" Text="{Binding PackageFormat}" Margin="{StaticResource SmallTopGap}"/>
-                <TextBlock Grid.Row="2" Style="{StaticResource Text.Secondary}" Text="{svc:Loc Settings_ClaudeTested}" Margin="{StaticResource SmallTopGap}"/>
-                <TextBlock Grid.Row="2" Grid.Column="1" Style="{StaticResource Text.Body}" Text="{Binding ClaudeTested}" Margin="{StaticResource SmallTopGap}"/>
-                <TextBlock Grid.Row="3" Style="{StaticResource Text.Secondary}" Text="{svc:Loc Settings_ClaudeObserved}" Margin="{StaticResource SmallTopGap}"/>
-                <StackPanel Grid.Row="3" Grid.Column="1" Orientation="Horizontal" Margin="{StaticResource SmallTopGap}">
-                  <TextBlock Style="{StaticResource Text.Body}" Text="{Binding ClaudeObserved}" Margin="{StaticResource InlineGap}" VerticalAlignment="Center"/>
-                  <ContentControl Style="{StaticResource Pill}" Tag="{Binding ClaudeImportTag}" Content="{Binding ClaudeImportText}"/>
+                  <Border Style="{StaticResource ListRowDivider}" Padding="{StaticResource TopGap}">
+                    <StackPanel>
+                      <TextBlock Style="{StaticResource Text.Strong}" Text="{svc:Loc Settings_BackupTitle}"/>
+                      <TextBlock Style="{StaticResource Text.Secondary}" Text="{svc:Loc Settings_BackupDescription}"
+                                 Margin="{StaticResource LabelGap}" TextWrapping="Wrap"/>
+                      <Grid>
+                        <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                        <TextBox Style="{StaticResource MonoTextBox}" Text="{Binding BackupDir, UpdateSourceTrigger=PropertyChanged}" ToolTip="{Binding BackupDir}"
+                                 AutomationProperties.Name="{svc:Loc Settings_BackupDirLabel}"/>
+                        <Button Grid.Column="1" Style="{StaticResource BrowseFolderButton}" Command="{Binding BrowseBackupCommand}"
+                                AutomationProperties.Name="{svc:Loc Settings_PickBackupTitle}"/>
+                        <Button Grid.Column="2" Style="{StaticResource FlatButton}" Content="{svc:Loc Common_Open}"
+                                Command="{Binding OpenBackupCommand}" Margin="{StaticResource LeftGap}"/>
+                      </Grid>
+                    </StackPanel>
+                  </Border>
                 </StackPanel>
-                <TextBlock Grid.Row="4" Style="{StaticResource Text.Secondary}" Text="Codex" Margin="{StaticResource SmallTopGap}"/>
-                <ContentControl Grid.Row="4" Grid.Column="1" Style="{StaticResource Pill}" Tag="{Binding CodexStatusTag}" Content="{Binding CodexStatus}" ToolTip="{Binding CodexStatusDetail}" Margin="{StaticResource SmallTopGap}"/>
-              </Grid>
+              </Border>
+            </DockPanel>
+          </Border>
+
+          <StackPanel Grid.Column="2">
+            <Border Style="{StaticResource WhiteCard}" Margin="{StaticResource CardGap}">
+              <DockPanel>
+                <Border DockPanel.Dock="Top" Style="{StaticResource CardHeader}">
+                  <TextBlock Style="{StaticResource Text.CardHeader}" Text="{svc:Loc Settings_LanguageLabel}"/>
+                </Border>
+                <Border Style="{StaticResource CardBody}">
+                  <StackPanel>
+                    <ComboBox ItemsSource="{Binding Languages}" SelectedItem="{Binding SelectedLanguage}"
+                              FocusVisualStyle="{StaticResource PanelKeyboardFocus}"
+                              AutomationProperties.Name="{svc:Loc Settings_LanguageLabel}">
+                      <ComboBox.ItemTemplate>
+                        <DataTemplate><TextBlock Text="{Binding Name}"/></DataTemplate>
+                      </ComboBox.ItemTemplate>
+                    </ComboBox>
+                    <TextBlock Style="{StaticResource Text.Secondary}" Text="{svc:Loc Settings_LanguageHint}"
+                               Margin="{StaticResource SmallTopGap}" TextWrapping="Wrap"/>
+                  </StackPanel>
+                </Border>
+              </DockPanel>
             </Border>
-          </DockPanel>
-        </Border>
+
+            <Border Style="{StaticResource WhiteCard}">
+              <DockPanel>
+                <Border DockPanel.Dock="Top" Style="{StaticResource CardHeader}">
+                  <TextBlock Style="{StaticResource Text.CardHeader}" Text="{svc:Loc Settings_VersionsHeader}"/>
+                </Border>
+                <Border Style="{StaticResource CardBody}">
+                  <Grid>
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="{StaticResource KvLabelColumn}"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                      <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+                      <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <TextBlock Style="{StaticResource Text.Secondary}" Text="Session Porter" VerticalAlignment="Center"/>
+                    <TextBlock Grid.Column="1" Style="{StaticResource Text.Mono}" Text="{Binding AppVersion, StringFormat=v{0}}" TextAlignment="Right"/>
+                    <TextBlock Grid.Row="1" Style="{StaticResource Text.Secondary}" Text="{svc:Loc Settings_PackageFormat}" Margin="{StaticResource SmallTopGap}"/>
+                    <TextBlock Grid.Row="1" Grid.Column="1" Style="{StaticResource Text.Mono}" Text="{Binding PackageFormat, StringFormat=v{0}}"
+                               Margin="{StaticResource SmallTopGap}" TextAlignment="Right"/>
+                    <TextBlock Grid.Row="2" Style="{StaticResource Text.Secondary}" Text="{svc:Loc Settings_ClaudeTested}" Margin="{StaticResource SmallTopGap}" TextWrapping="Wrap"/>
+                    <TextBlock Grid.Row="2" Grid.Column="1" Style="{StaticResource Text.Mono}" Text="{Binding ClaudeTested}"
+                               Margin="{StaticResource SmallTopGap}" TextAlignment="Right" TextWrapping="Wrap"/>
+                    <TextBlock Grid.Row="3" Style="{StaticResource Text.Secondary}" Text="{svc:Loc Settings_ClaudeObserved}" Margin="{StaticResource SmallTopGap}" TextWrapping="Wrap"/>
+                    <StackPanel Grid.Row="3" Grid.Column="1" Margin="{StaticResource SmallTopGap}">
+                      <TextBlock Style="{StaticResource Text.Mono}" Text="{Binding ClaudeObserved}" TextAlignment="Right" TextWrapping="Wrap"/>
+                      <ContentControl Style="{StaticResource SettingsStatus}" Tag="{Binding ClaudeImportTag}" Content="{Binding ClaudeImportText}"
+                                      HorizontalAlignment="Right" Margin="{StaticResource SmallTopGap}"/>
+                    </StackPanel>
+                    <TextBlock Grid.Row="4" Style="{StaticResource Text.Secondary}" Text="Codex" Margin="{StaticResource SmallTopGap}" VerticalAlignment="Center"/>
+                    <ContentControl Grid.Row="4" Grid.Column="1" Style="{StaticResource SettingsStatus}" Tag="{Binding CodexStatusTag}" Content="{Binding CodexStatus}"
+                                    ToolTip="{Binding CodexStatusDetail}" AutomationProperties.HelpText="{Binding CodexStatusDetail}"
+                                    HorizontalAlignment="Right" Margin="{StaticResource SmallTopGap}"/>
+                    <TextBlock Grid.Row="5" Grid.ColumnSpan="2" Style="{StaticResource Text.Secondary}" Text="{svc:Loc Settings_CompatibilityHint}"
+                               Margin="{StaticResource TopGap}" TextWrapping="Wrap"/>
+                  </Grid>
+                </Border>
+              </DockPanel>
+            </Border>
+          </StackPanel>
+        </Grid>
       </StackPanel>
     </ScrollViewer>
-  </DockPanel>
+
+    <Border Grid.Row="1" Style="{StaticResource FooterBand}">
+      <DockPanel>
+        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+          <Button Style="{StaticResource FlatButton}" Content="{svc:Loc Settings_Reset}"
+                  Command="{Binding ResetCommand}" Margin="{StaticResource InlineGap}"/>
+          <Button Style="{StaticResource AccentButton}" Content="{svc:Loc Settings_Save}" Command="{Binding SaveCommand}"/>
+        </StackPanel>
+        <TextBlock Style="{StaticResource Text.Secondary}" VerticalAlignment="Center" Text="{Binding Message}"
+                   Margin="{StaticResource InlineGap}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+      </DockPanel>
+    </Border>
+  </Grid>
 </UserControl>

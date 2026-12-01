@@ -54,9 +54,9 @@
   <data name="Settings_DesktopDirLabel" xml:space="preserve"><value>Claude Desktop sidebar data (claude-code-sessions)</value></data>
   <data name="Settings_CodexHomeLabel" xml:space="preserve"><value>CODEX_HOME (default %USERPROFILE%\.codex)</value></data>
   <data name="Settings_BackupDirLabel" xml:space="preserve"><value>Backup folder (files replaced during import are zipped here)</value></data>
-  <data name="Settings_VersionsHeader" xml:space="preserve"><value>Versions</value></data>
-  <data name="Settings_ClaudeTested" xml:space="preserve"><value>Claude Code tested</value></data>
-  <data name="Settings_ClaudeObserved" xml:space="preserve"><value>Claude on this machine</value></data>
+  <data name="Settings_VersionsHeader" xml:space="preserve"><value>Versions and compatibility</value></data>
+  <data name="Settings_ClaudeTested" xml:space="preserve"><value>Tested Claude Code</value></data>
+  <data name="Settings_ClaudeObserved" xml:space="preserve"><value>Detected Claude Code</value></data>
   <data name="Settings_LanguageHeader" xml:space="preserve"><value>Language</value></data>
   <data name="Settings_LanguageLabel" xml:space="preserve"><value>Interface language</value></data>
   <data name="Settings_LanguageHint" xml:space="preserve"><value>Takes effect after restarting the app.</value></data>
@@ -80,55 +80,55 @@
   <data name="Settings_SaveFailed" xml:space="preserve"><value>Could not save settings: {0}</value></data>
   <data name="Import_StartOver" xml:space="preserve"><value>Start over</value></data>
   <data name="Import_ViewPlan" xml:space="preserve"><value>View plan</value></data>
-  <data name="Import_Step1Footer" xml:space="preserve"><value>Nothing is written yet — the next step only builds a plan (dry-run).</value></data>
+  <data name="Import_Step1Footer" xml:space="preserve"><value>Preview the plan before writing data.</value></data>
   <data name="Import_Apply" xml:space="preserve"><value>Apply</value></data>
   <data name="Import_AnotherPackage" xml:space="preserve"><value>Import another package</value></data>
   <data name="Import_Working" xml:space="preserve"><value>Reading the package and comparing with this machine…</value></data>
-  <data name="Import_Step1Title" xml:space="preserve"><value>Package &amp; paths</value></data>
-  <data name="Import_Step2Title" xml:space="preserve"><value>Merge plan</value></data>
+  <data name="Import_Step1Title" xml:space="preserve"><value>Package and destination</value></data>
+  <data name="Import_Step2Title" xml:space="preserve"><value>Preview</value></data>
   <data name="Import_Step3Title" xml:space="preserve"><value>Result</value></data>
-  <data name="Import_ChooseFile" xml:space="preserve"><value>Choose file…</value></data>
-  <data name="Import_ChooseFileHint" xml:space="preserve"><value>Choose a .cspkg.zip file exported from another machine.</value></data>
+  <data name="Import_ChooseFile" xml:space="preserve"><value>Choose package…</value></data>
+  <data name="Import_ChooseFileHint" xml:space="preserve"><value>Choose a .cspkg.zip package to inspect its source and set the destination.</value></data>
   <data name="Import_SourceMachine" xml:space="preserve"><value>Source machine</value></data>
   <data name="Import_SourceProject" xml:space="preserve"><value>Source project</value></data>
   <data name="Import_ExportedAt" xml:space="preserve"><value>Exported at</value></data>
   <data name="Import_Count" xml:space="preserve"><value>Count</value></data>
   <data name="Import_AllowUntested" xml:space="preserve"><value>Allow untested versions</value></data>
-  <data name="Import_TargetHeader" xml:space="preserve"><value>Target on this machine</value></data>
-  <data name="Import_TargetLabelCodex" xml:space="preserve"><value>Codex import target</value></data>
-  <data name="Import_TargetLabelClaude" xml:space="preserve"><value>Claude Desktop account (sidebar bucket)</value></data>
+  <data name="Import_TargetHeader" xml:space="preserve"><value>Import options</value></data>
+  <data name="Import_TargetLabelCodex" xml:space="preserve"><value>Destination history</value></data>
+  <data name="Import_TargetLabelClaude" xml:space="preserve"><value>Destination Claude Desktop account</value></data>
   <data name="Import_SwitchAccountHint" xml:space="preserve"><value>Switching accounts on the same machine: pick the other account's bucket and keep the path unchanged.</value></data>
-  <data name="Import_ConflictLabel" xml:space="preserve"><value>When a session was continued on both machines (diverged)</value></data>
-  <data name="Import_KeepLocal" xml:space="preserve"><value>Keep this machine's version</value></data>
-  <data name="Import_KeepLocalDesc" xml:space="preserve"><value>Skip the version in the package</value></data>
-  <data name="Import_AddAsNew" xml:space="preserve"><value>Add as a new session</value></data>
-  <data name="Import_AddAsNewDesc" xml:space="preserve"><value>New ID, title “(imported …)”</value></data>
+  <data name="Import_ConflictLabel" xml:space="preserve"><value>When sessions conflict</value></data>
+  <data name="Import_KeepLocal" xml:space="preserve"><value>Keep local version</value></data>
+  <data name="Import_KeepLocalDesc" xml:space="preserve"><value>Skip the conflicting session from the package.</value></data>
+  <data name="Import_AddAsNew" xml:space="preserve"><value>Import a copy</value></data>
+  <data name="Import_AddAsNewDesc" xml:space="preserve"><value>Create a separate session for each conflict.</value></data>
   <data name="Import_CreateSidebar" xml:space="preserve"><value>Create sidebar entries for CLI-only sessions</value></data>
   <data name="Import_Experimental" xml:space="preserve"><value>experimental</value></data>
   <data name="Import_MapHint" xml:space="preserve"><value>Only metadata fields change (cwd, gitAnchors…), never the chat content</value></data>
   <data name="Import_MapHeader" xml:space="preserve"><value>Path mapping</value></data>
-  <data name="Import_MapSource" xml:space="preserve"><value>Path on the source machine</value></data>
-  <data name="Import_MapTarget" xml:space="preserve"><value>Path on this machine</value></data>
+  <data name="Import_MapSource" xml:space="preserve"><value>Project in package</value></data>
+  <data name="Import_MapTarget" xml:space="preserve"><value>Project on this computer</value></data>
   <data name="Import_PickFolderTip" xml:space="preserve"><value>Choose folder</value></data>
   <data name="Import_RemoveMapTip" xml:space="preserve"><value>Remove this mapping</value></data>
-  <data name="Import_AddMap" xml:space="preserve"><value>+ Add mapping (submodule, worktree on another drive…)</value></data>
+  <data name="Import_AddMap" xml:space="preserve"><value>+ Add another mapping</value></data>
   <data name="Import_Recheck" xml:space="preserve"><value>Recheck</value></data>
   <data name="Import_CannotApply" xml:space="preserve"><value>This plan cannot be applied</value></data>
   <data name="Import_FilterTip" xml:space="preserve"><value>Click to filter the table</value></data>
-  <data name="Import_ColName" xml:space="preserve"><value>Name</value></data>
-  <data name="Import_ColAction" xml:space="preserve"><value>Action</value></data>
-  <data name="Import_ColLines" xml:space="preserve"><value>Lines (this machine → package)</value></data>
+  <data name="Import_ColName" xml:space="preserve"><value>Session</value></data>
+  <data name="Import_ColAction" xml:space="preserve"><value>Result</value></data>
+  <data name="Import_ColLines" xml:space="preserve"><value>Lines</value></data>
   <data name="Import_ColDetail" xml:space="preserve"><value>Details</value></data>
-  <data name="Import_Destination" xml:space="preserve"><value>Destination</value></data>
+  <data name="Import_Destination" xml:space="preserve"><value>Destination project</value></data>
   <data name="Import_Untouched" xml:space="preserve"><value>Left untouched</value></data>
-  <data name="Import_VerifyHeader" xml:space="preserve"><value>Post-import checks</value></data>
+  <data name="Import_VerifyHeader" xml:space="preserve"><value>Check after import</value></data>
   <data name="Import_VerifyRemaining" xml:space="preserve"><value>Old paths remaining</value></data>
   <data name="Import_VerifyIntact" xml:space="preserve"><value>Existing sessions intact</value></data>
   <data name="Import_VerifyDesktop" xml:space="preserve"><value>New sidebar entries</value></data>
   <data name="Import_VerifyMalformed" xml:space="preserve"><value>Malformed lines preserved</value></data>
-  <data name="Import_BackupHeader" xml:space="preserve"><value>Backup before writing</value></data>
-  <data name="Import_OpenBackup" xml:space="preserve"><value>Open backup folder</value></data>
-  <data name="Import_NextSteps" xml:space="preserve"><value>Next steps</value></data>
+  <data name="Import_BackupHeader" xml:space="preserve"><value>Backup</value></data>
+  <data name="Import_OpenBackup" xml:space="preserve"><value>Open folder</value></data>
+  <data name="Import_NextSteps" xml:space="preserve"><value>Resume work</value></data>
   <data name="Import_NextStepTerminalLabel" xml:space="preserve"><value>2. Or in a terminal:</value></data>
   <data name="Import_RunningTitle" xml:space="preserve"><value>{0} is running — cannot write yet</value></data>
   <data name="Import_RunningInstructionsCodex" xml:space="preserve"><value>Close Codex Desktop and any running Codex processes, then click Recheck.</value></data>
@@ -160,7 +160,8 @@
   <data name="Plan_Extended" xml:space="preserve"><value>Extended</value></data>
   <data name="Plan_Unchanged" xml:space="preserve"><value>Unchanged</value></data>
   <data name="Plan_Kept" xml:space="preserve"><value>Keep local</value></data>
-  <data name="Plan_Conflict" xml:space="preserve"><value>Diverged</value></data>
+  <data name="Plan_Conflict" xml:space="preserve"><value>New branch</value></data>
+  <data name="Plan_SkippedConflict" xml:space="preserve"><value>Conflict</value></data>
   <data name="Plan_ConflictSkipped" xml:space="preserve"><value>→ skipped</value></data>
   <data name="Plan_ConflictCopied" xml:space="preserve"><value>→ new session</value></data>
   <data name="ExportDone_Title" xml:space="preserve"><value>Package created</value></data>
@@ -213,4 +214,27 @@
   <data name="Settings_FoundProjects_One" xml:space="preserve"><value>found · {0} project</value></data>
   <data name="Import_UntouchedText_One" xml:space="preserve"><value>{0} session exists only on this machine</value></data>
   <data name="Import_ApplyHintBackup_One" xml:space="preserve"><value>{0} file that will be replaced gets backed up before writing.</value></data>
+  <data name="Settings_PageTitle" xml:space="preserve"><value>Settings</value></data>
+  <data name="Settings_PageDescription" xml:space="preserve"><value>Manage data folders, backups, and the display language.</value></data>
+  <data name="Settings_FoldersHeader" xml:space="preserve"><value>Data and backup folders</value></data>
+  <data name="Settings_CliDescription" xml:space="preserve"><value>Local session history</value></data>
+  <data name="Settings_DesktopDescription" xml:space="preserve"><value>Claude Desktop session entries</value></data>
+  <data name="Settings_CodexDescription" xml:space="preserve"><value>CODEX_HOME</value></data>
+  <data name="Settings_BackupTitle" xml:space="preserve"><value>Backups</value></data>
+  <data name="Settings_BackupDescription" xml:space="preserve"><value>Folder used to back up data before importing</value></data>
+  <data name="Settings_PackageFormat" xml:space="preserve"><value>Package format</value></data>
+  <data name="Settings_CompatibilityHint" xml:space="preserve"><value>Compatibility is checked when reading data.</value></data>
+  <data name="Settings_Pending" xml:space="preserve"><value>You have unsaved changes.</value></data>
+  <data name="Settings_Save" xml:space="preserve"><value>Save settings</value></data>
+  <data name="Import_PageDescription" xml:space="preserve"><value>Import sessions from a package into a project on this computer.</value></data>
+  <data name="Import_NoPackage" xml:space="preserve"><value>No import package selected</value></data>
+  <data name="Import_ChangePackage" xml:space="preserve"><value>Change package…</value></data>
+  <data name="Import_PlanSessions" xml:space="preserve"><value>Sessions in package</value></data>
+  <data name="Import_ClearPlanFilter" xml:space="preserve"><value>Show all</value></data>
+  <data name="Import_FilterSelected" xml:space="preserve"><value>Filter active</value></data>
+  <data name="Import_VerificationWarning" xml:space="preserve"><value>Review the checks below before resuming.</value></data>
+  <data name="Import_PlanBackup" xml:space="preserve"><value>Backup folder</value></data>
+  <data name="Import_ResultFooter" xml:space="preserve"><value>Import complete.</value></data>
+  <data name="Import_InvalidTargetPath" xml:space="preserve"><value>Enter a full Windows folder path.</value></data>
+  <data name="Import_InvalidExtraMapping" xml:space="preserve"><value>Use full Windows folder paths for both sides of every additional mapping.</value></data>
 </root>

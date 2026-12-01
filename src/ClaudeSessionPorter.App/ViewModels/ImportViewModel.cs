@@ -34,7 +34,7 @@ public sealed partial class ImportViewModel : ObservableObject
 
     // ---------- step state ----------
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(IsStep1), nameof(IsStep2), nameof(IsStep3), nameof(Steps))]
+    [NotifyPropertyChangedFor(nameof(IsStep1), nameof(IsStep2), nameof(IsStep3), nameof(Steps), nameof(ShowSetup))]
     private int _step = 1;
 
     public bool IsStep1 => Step == 1;
@@ -55,12 +55,14 @@ public sealed partial class ImportViewModel : ObservableObject
 
     /// <summary>True while a dry-run is computed: every input of step 1 is locked so the plan always matches what is shown.</summary>
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(IsIdle))]
+    [NotifyPropertyChangedFor(nameof(IsIdle), nameof(ShowSetup))]
     [NotifyCanExecuteChangedFor(nameof(PlanCommand), nameof(ApplyCommand), nameof(ChoosePackageCommand), nameof(BrowseTargetCommand),
         nameof(AddMappingCommand), nameof(ResetCommand), nameof(BackCommand))]
     private bool _isWorking;
 
     public bool IsIdle => !IsWorking;
+
+    public bool ShowSetup => IsStep1 && IsIdle;
 
     // ---------- step 1 ----------
     [ObservableProperty]
@@ -69,10 +71,13 @@ public sealed partial class ImportViewModel : ObservableObject
     private PackageManifest? _manifest;
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(PackageName))]
     private string _packagePath = "";
 
     [ObservableProperty]
-    private string _packageAside = "";
+    private string _packageSize = "";
+
+    public string PackageName => Path.GetFileName(PackagePath);
 
     public bool HasPackage => Manifest is not null;
 
@@ -124,6 +129,10 @@ public sealed partial class ImportViewModel : ObservableObject
 
     public ObservableCollection<PlanRowViewModel> Rows { get; } = [];
 
+    public bool HasPlanFilter => _filter is not null;
+
+    public string PlanCount => $"{Format.Number(Rows.Count)}/{Format.Number(_plan?.Sessions.Count ?? 0)}";
+
     public ObservableCollection<string> Warnings { get; } = [];
 
     public ObservableCollection<string> BlockingErrors { get; } = [];
@@ -155,16 +164,23 @@ public sealed partial class ImportViewModel : ObservableObject
 
     // ---------- step 3 ----------
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasVerificationWarnings), nameof(ResultAlertTag))]
+    [NotifyCanExecuteChangedFor(nameof(OpenBackupCommand))]
     private ImportResult? _result;
 
     public string ResultTitle => Result is null ? "" : AppText.Format("Import_ResultTitle", Result.LocalProjectPath);
 
+    public bool HasVerificationWarnings => Result is { Verification: var verification } &&
+        (verification.RemainingSourcePaths > 0 || verification.PreexistingSessionsIntact < verification.PreexistingSessionsTotal);
+
+    public string ResultAlertTag => HasVerificationWarnings ? "warn" : "ok";
+
     public string ResultSummary => Result is null ? "" : string.Join(" · ",
-        Enum.GetValues<PlanGroup>()
-            .Select(g => (g, n: Result.Sessions.Count(s => new PlanRowViewModel(s).Group == g)))
-            .Where(x => x.n > 0)
-            .Select(x => $"{ImportLabels.For(x.g)}: {x.n}"))
-        + ". " + AppText.Get("Import_ResultNoDeleted");
+        Result.Sessions.GroupBy(session => session.Action)
+            .Select(group => (Row: new PlanRowViewModel(group.First()), Count: group.Count()))
+            .OrderBy(item => item.Row.Group)
+            .Select(item => $"{item.Row.ActionText}{(item.Row.ConflictOutcome is { } outcome ? $" {outcome}" : "")}: {Format.Number(item.Count)}"))
+        + ". " + AppText.Get(HasVerificationWarnings ? "Import_VerificationWarning" : "Import_ResultNoDeleted");
 
     public string VerifyRemaining => Result is null ? "" : Format.Number(Result.Verification.RemainingSourcePaths);
 
@@ -242,17 +258,17 @@ public sealed partial class ImportViewModel : ObservableObject
             }
 
             manifest = await porter.ReadManifestAsync(file, CancellationToken.None);
+            PackageSize = Format.Bytes(new FileInfo(file).Length);
             PackagePath = file;
-            PackageAside = $"{Path.GetFileName(file)} · {Format.Bytes(new FileInfo(file).Length)}";
             VersionsTested = manifest.Agent == AgentKind.Codex
                 ? manifest.AgentVersions.All(version => CodexPorter.TestedVersions.Contains(version, StringComparer.Ordinal))
                 : ClaudePorter.UntestedVersions(manifest.AgentVersions).Count == 0;
+            IsCopyMode = false;
+            CreateDesktopEntries = false;
             AllowUnknownVersion = false;
+            ExtraMappings.Clear();
+            TargetProjectPath = manifest.SourceProjectPath;
             Manifest = manifest;
-            if (string.IsNullOrWhiteSpace(TargetProjectPath))
-            {
-                TargetProjectPath = manifest.SourceProjectPath;
-            }
 
             await LoadTargetsAsync(manifest.Agent);
         }
@@ -292,6 +308,13 @@ public sealed partial class ImportViewModel : ObservableObject
         }
 
         ErrorMessage = null;
+        if (ExtraMappings.Any(mapping => !string.IsNullOrWhiteSpace(mapping.Source) && !string.IsNullOrWhiteSpace(mapping.Target) &&
+            (!Path.IsPathFullyQualified(mapping.Source.Trim()) || !Path.IsPathFullyQualified(mapping.Target.Trim()))))
+        {
+            ErrorMessage = AppText.Get("Import_InvalidExtraMapping");
+            return;
+        }
+
         IsWorking = true;
         using var _ = _busyScope();
         try
@@ -317,7 +340,7 @@ public sealed partial class ImportViewModel : ObservableObject
         }
     }
 
-    private bool CanPlan() => !IsWorking && Manifest is not null && !string.IsNullOrWhiteSpace(TargetProjectPath);
+    private bool CanPlan() => !IsWorking && Manifest is not null && Path.IsPathFullyQualified(TargetProjectPath.Trim());
 
     [RelayCommand(CanExecute = nameof(CanApply))]
     private async Task ApplyAsync()
@@ -377,21 +400,24 @@ public sealed partial class ImportViewModel : ObservableObject
     private void Reset()
     {
         _plan = null;
+        _filter = null;
         _targetLoadVersion++;
         Manifest = null;
         Result = null;
         PackagePath = "";
-        PackageAside = "";
+        PackageSize = "";
         TargetProjectPath = "";
         ExtraMappings.Clear();
         Rows.Clear();
+        OnPropertyChanged(nameof(PlanCount));
+        ClearPlanFilterCommand.NotifyCanExecuteChanged();
         Filters.Clear();
         ErrorMessage = null;
         Step = 1;
         OnPropertyChanged(nameof(BackupDir)); // settings may have changed the backup folder
     }
 
-    [RelayCommand]
+    [RelayCommand(CanExecute = nameof(HasBackup))]
     private void OpenBackup()
     {
         if (Result?.BackupPath is { } p)
@@ -399,6 +425,8 @@ public sealed partial class ImportViewModel : ObservableObject
             DialogService.Reveal(p);
         }
     }
+
+    private bool HasBackup() => Result?.BackupPath is not null;
 
     private void ShowPlan(ImportPlan plan)
     {
@@ -422,25 +450,32 @@ public sealed partial class ImportViewModel : ObservableObject
         Filters.Clear();
         foreach (var g in Enum.GetValues<PlanGroup>())
         {
-            Filters.Add(new PlanFilterViewModel(g, rows.Count(r => r.Group == g), ToggleFilter));
+            Filters.Add(new PlanFilterViewModel(g, rows.Count(r => r.Group == g), plan.Request.ConflictMode == ConflictMode.Copy, ToggleFilter));
         }
 
         ApplyFilter(rows);
+        ClearPlanFilterCommand.NotifyCanExecuteChanged();
         OnPropertyChanged(nameof(HasWarnings));
         OnPropertyChanged(nameof(HasBlockingErrors));
         OnPropertyChanged(nameof(ApplyHint));
         ApplyCommand.NotifyCanExecuteChanged();
     }
 
-    private void ToggleFilter(PlanGroup g)
+    private void ToggleFilter(PlanGroup group) => SetPlanFilter(_filter == group ? null : group);
+
+    [RelayCommand(CanExecute = nameof(HasPlanFilter))]
+    private void ClearPlanFilter() => SetPlanFilter(null);
+
+    private void SetPlanFilter(PlanGroup? group)
     {
-        _filter = _filter == g ? null : g;
+        _filter = group;
         foreach (var f in Filters)
         {
             f.IsSelected = f.Group == _filter;
         }
 
         ApplyFilter(_plan?.Sessions.Select(s => new PlanRowViewModel(s)).ToList() ?? []);
+        ClearPlanFilterCommand.NotifyCanExecuteChanged();
     }
 
     private void ApplyFilter(IReadOnlyList<PlanRowViewModel> rows)
@@ -450,6 +485,8 @@ public sealed partial class ImportViewModel : ObservableObject
         {
             Rows.Add(r);
         }
+
+        OnPropertyChanged(nameof(PlanCount));
     }
 
     private ImportRequest BuildRequest(PackageManifest manifest)
@@ -507,6 +544,12 @@ public sealed partial class ImportViewModel : ObservableObject
         if (string.IsNullOrWhiteSpace(path))
         {
             return "";
+        }
+
+        path = path.Trim();
+        if (!Path.IsPathFullyQualified(path))
+        {
+            return AppText.Get("Import_InvalidTargetPath");
         }
 
         return Directory.Exists(path)

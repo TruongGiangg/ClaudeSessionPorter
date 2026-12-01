@@ -8,14 +8,15 @@
              xmlns:views="clr-namespace:ClaudeSessionPorter.App.Views"
              mc:Ignorable="d" d:DataContext="{d:DesignInstance vm:ImportViewModel}">
   <DockPanel>
-    <!-- Footers: one per step, exactly one accent button bottom-right -->
     <Border DockPanel.Dock="Bottom" Style="{StaticResource FooterBand}" Visibility="{Binding IsStep1, Converter={StaticResource BoolToVisibility}}">
       <DockPanel>
         <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
-          <Button Style="{StaticResource FlatButton}" Content="{svc:Loc Import_StartOver}" Command="{Binding ResetCommand}" Margin="{StaticResource InlineGap}"/>
+          <Button Style="{StaticResource FlatButton}" Content="{svc:Loc Import_StartOver}" Command="{Binding ResetCommand}"
+                  Margin="{StaticResource InlineGap}" Visibility="{Binding HasPackage, Converter={StaticResource BoolToVisibility}}"/>
           <Button Style="{StaticResource AccentButton}" Content="{svc:Loc Import_ViewPlan}" Command="{Binding PlanCommand}"/>
         </StackPanel>
-        <TextBlock Style="{StaticResource Text.Secondary}" VerticalAlignment="Center" Text="{svc:Loc Import_Step1Footer}"/>
+        <TextBlock Style="{StaticResource Text.FieldLabel}" VerticalAlignment="Center" Margin="{StaticResource InlineGap}"
+                   TextWrapping="Wrap" Text="{svc:Loc Import_Step1Footer}"/>
       </DockPanel>
     </Border>
     <Border DockPanel.Dock="Bottom" Style="{StaticResource FooterBand}" Visibility="{Binding IsStep2, Converter={StaticResource BoolToVisibility}}">
@@ -24,24 +25,27 @@
           <Button Style="{StaticResource FlatButton}" Content="{svc:Loc Common_Back}" Command="{Binding BackCommand}" Margin="{StaticResource InlineGap}"/>
           <Button Style="{StaticResource AccentButton}" Content="{svc:Loc Import_Apply}" Command="{Binding ApplyCommand}"/>
         </StackPanel>
-        <TextBlock Style="{StaticResource Text.Secondary}" VerticalAlignment="Center" Text="{Binding ApplyHint}"/>
+        <TextBlock Style="{StaticResource Text.FieldLabel}" VerticalAlignment="Center" Margin="{StaticResource InlineGap}"
+                   TextWrapping="Wrap" Text="{Binding ApplyHint}"/>
       </DockPanel>
     </Border>
     <Border DockPanel.Dock="Bottom" Style="{StaticResource FooterBand}" Visibility="{Binding IsStep3, Converter={StaticResource BoolToVisibility}}">
-      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-        <Button Style="{StaticResource FlatButton}" Content="{svc:Loc Import_AnotherPackage}" Command="{Binding ResetCommand}" Margin="{StaticResource InlineGap}"/>
-        <Button Style="{StaticResource AccentButton}" Content="{svc:Loc Common_Done}" Command="{Binding ResetCommand}"/>
-      </StackPanel>
+      <DockPanel>
+        <Button DockPanel.Dock="Right" Style="{StaticResource AccentButton}" Content="{svc:Loc Import_AnotherPackage}" Command="{Binding ResetCommand}"/>
+        <TextBlock Style="{StaticResource Text.FieldLabel}" VerticalAlignment="Center" Margin="{StaticResource InlineGap}"
+                   Text="{svc:Loc Import_ResultFooter}"/>
+      </DockPanel>
     </Border>
 
-    <ScrollViewer VerticalScrollBarVisibility="Auto">
-      <StackPanel Margin="{StaticResource PagePadding}">
-        <!-- Stepper -->
+    <DockPanel Margin="{StaticResource PagePadding}">
+      <StackPanel DockPanel.Dock="Top">
+        <StackPanel Margin="{StaticResource SectionGap}">
+          <TextBlock Style="{StaticResource Text.Title}" Text="Import"/>
+          <TextBlock Style="{StaticResource Text.FieldLabel}" Text="{svc:Loc Import_PageDescription}" Margin="{StaticResource SmallTopGap}"/>
+        </StackPanel>
         <ItemsControl ItemsSource="{Binding Steps}" Margin="{StaticResource SectionGap}">
           <ItemsControl.ItemsPanel>
-            <ItemsPanelTemplate>
-              <StackPanel Orientation="Horizontal"/>
-            </ItemsPanelTemplate>
+            <ItemsPanelTemplate><StackPanel Orientation="Horizontal"/></ItemsPanelTemplate>
           </ItemsControl.ItemsPanel>
           <ItemsControl.ItemTemplate>
             <DataTemplate DataType="{x:Type vm:StepState}">
@@ -58,8 +62,7 @@
           </ItemsControl.ItemTemplate>
         </ItemsControl>
 
-        <ContentControl Style="{StaticResource Alert}" Tag="error"
-                        Visibility="{Binding ErrorMessage, Converter={StaticResource NullToCollapsed}}">
+        <ContentControl Style="{StaticResource Alert}" Tag="error" Visibility="{Binding ErrorMessage, Converter={StaticResource NullToCollapsed}}">
           <DockPanel>
             <Path Style="{StaticResource AlertIcon}" Data="{StaticResource IconError}"/>
             <TextBlock Style="{StaticResource Text.EmptyBody}" Foreground="{StaticResource TextPrimaryBrush}" Text="{Binding ErrorMessage}"/>
@@ -70,11 +73,19 @@
           <TextBlock Style="{StaticResource Text.Secondary}" Text="{svc:Loc Import_Working}" Margin="{StaticResource LabelGap}"/>
           <ProgressBar IsIndeterminate="{Binding IsWorking}"/>
         </StackPanel>
-
-        <views:ImportStep1View Visibility="{Binding IsStep1, Converter={StaticResource BoolToVisibility}}"/>
-        <views:ImportStep2View Visibility="{Binding IsStep2, Converter={StaticResource BoolToVisibility}}"/>
-        <views:ImportStep3View Visibility="{Binding IsStep3, Converter={StaticResource BoolToVisibility}}"/>
       </StackPanel>
-    </ScrollViewer>
+
+      <Grid>
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Visibility="{Binding ShowSetup, Converter={StaticResource BoolToVisibility}}">
+          <views:ImportStep1View/>
+        </ScrollViewer>
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Visibility="{Binding IsStep2, Converter={StaticResource BoolToVisibility}}">
+          <views:ImportStep2View/>
+        </ScrollViewer>
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Visibility="{Binding IsStep3, Converter={StaticResource BoolToVisibility}}">
+          <views:ImportStep3View/>
+        </ScrollViewer>
+      </Grid>
+    </DockPanel>
   </DockPanel>
 </UserControl>

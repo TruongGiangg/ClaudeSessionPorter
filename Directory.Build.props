@@ -6,6 +6,6 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <!-- Nullability warnings are real null bugs: fail the build on them. -->
     <WarningsAsErrors>$(WarningsAsErrors);nullable</WarningsAsErrors>
-    <Version>0.2.0</Version>
+    <Version>0.2.1</Version>
   </PropertyGroup>
 </Project>

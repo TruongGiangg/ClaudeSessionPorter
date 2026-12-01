@@ -18,6 +18,7 @@ public sealed partial class SettingsViewModel : ObservableObject
     private readonly PorterHost _host;
     private readonly DialogService _dialogs;
     private readonly Func<Task> _onSaved;
+    private (string Cli, string Desktop, string Codex, string Backup, LanguageOption Language) _savedValues;
 
     public SettingsViewModel(PorterHost host, DialogService dialogs, Func<Task> onSaved)
     {
@@ -49,6 +50,24 @@ public sealed partial class SettingsViewModel : ObservableObject
 
     [ObservableProperty]
     private string _backupDir = "";
+
+    private bool HasUnsavedChanges => (ClaudeCliDir, ClaudeDesktopDir, CodexHome, BackupDir, SelectedLanguage) != _savedValues;
+
+    partial void OnSelectedLanguageChanged(LanguageOption value) => RefreshUnsavedChanges();
+
+    partial void OnClaudeCliDirChanged(string value) => RefreshUnsavedChanges();
+
+    partial void OnClaudeDesktopDirChanged(string value) => RefreshUnsavedChanges();
+
+    partial void OnCodexHomeChanged(string value) => RefreshUnsavedChanges();
+
+    partial void OnBackupDirChanged(string value) => RefreshUnsavedChanges();
+
+    private void RefreshUnsavedChanges()
+    {
+        Message = HasUnsavedChanges ? AppText.Get("Settings_Pending") : null;
+        SaveCommand.NotifyCanExecuteChanged();
+    }
 
     [ObservableProperty]
     private string _cliStatus = "";
@@ -180,14 +199,14 @@ public sealed partial class SettingsViewModel : ObservableObject
         }
     }
 
-    [RelayCommand]
+    [RelayCommand(CanExecute = nameof(HasUnsavedChanges))]
     private Task SaveAsync() => SaveSettingsAsync(() =>
     {
         var detected = ClaudePaths.Detect();
         return new AppSettings
         {
             ClaudeCliDir = Same(ClaudeCliDir, detected.CliRoot) ? null : ClaudeCliDir,
-            ClaudeDesktopDir = detected.DesktopSessionRoots.Any(r => Same(ClaudeDesktopDir, r)) ? null : ClaudeDesktopDir,
+            ClaudeDesktopDir = Same(ClaudeDesktopDir, _savedValues.Desktop) ? _host.Settings.ClaudeDesktopDir : ClaudeDesktopDir,
             CodexHome = Same(CodexHome, DefaultCodexHome) ? null : CodexHome,
             BackupDir = Same(BackupDir, Core.Shared.Packaging.BackupWriter.DefaultBackupDir) ? null : BackupDir,
             Language = SelectedLanguage.Code == AppLanguage.Auto ? null : SelectedLanguage.Code,
@@ -217,11 +236,10 @@ public sealed partial class SettingsViewModel : ObservableObject
     private void LoadFromSettings()
     {
         var paths = _host.Claude.Paths;
-        ClaudeCliDir = paths.CliRoot;
-        ClaudeDesktopDir = paths.DesktopSessionRoots.FirstOrDefault() ?? "";
-        CodexHome = _host.CodexDataRoot;
-        BackupDir = _host.Claude.BackupDir;
-        SelectedLanguage = Languages.FirstOrDefault(l => l.Code == _host.Settings.Language?.Trim().ToLowerInvariant()) ?? Languages[0];
+        var language = Languages.FirstOrDefault(l => l.Code == _host.Settings.Language?.Trim().ToLowerInvariant()) ?? Languages[0];
+        _savedValues = (paths.CliRoot, paths.DesktopSessionRoots.FirstOrDefault() ?? "", _host.CodexDataRoot, _host.Claude.BackupDir, language);
+        (ClaudeCliDir, ClaudeDesktopDir, CodexHome, BackupDir, SelectedLanguage) = _savedValues;
+        RefreshUnsavedChanges();
     }
 
     private static string DefaultCodexHome =>
