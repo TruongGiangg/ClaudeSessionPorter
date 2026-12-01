@@ -264,7 +264,7 @@ internal static class CodexThreadStore
             var row = new CodexThreadRow(values);
             if (row.Id.Length == 0 || !threads.TryAdd(row.Id, row))
             {
-                throw new PorterException("SQLite của Codex có thread thiếu ID hoặc trùng ID.");
+                throw new PorterException(CodexText.Get("Codex_SqliteThreadIdBad"));
             }
         }
     }
@@ -424,7 +424,7 @@ internal static class CodexThreadStore
             }
             catch (Exception exception) when (exception is JsonException or ArgumentException or InvalidOperationException)
             {
-                throw new PorterException("Metadata nguồn của thread con Codex không hợp lệ.", exception);
+                throw new PorterException(CodexText.Get("Codex_ChildMetadataInvalid"), exception);
             }
         }
 
@@ -457,7 +457,7 @@ internal static class CodexThreadStore
             {
                 if (!string.Equals(previousParent, edge.ParentId, StringComparison.OrdinalIgnoreCase))
                 {
-                    throw new PorterException("Thread con Codex đã thuộc một thread cha khác trên máy này.");
+                    throw new PorterException(CodexText.Get("Codex_ChildHasOtherParent"));
                 }
 
                 continue;
@@ -472,7 +472,7 @@ internal static class CodexThreadStore
 
             if (insert.ExecuteNonQuery() == 0)
             {
-                throw new PorterException("Không thể lưu quan hệ Codex vì thiếu thread cha hoặc thread con trong SQLite.");
+                throw new PorterException(CodexText.Get("Codex_EdgeEndpointMissing"));
             }
         }
     }
@@ -532,7 +532,7 @@ internal static class CodexThreadStore
     {
         if (required.Any(name => !columns.Contains(name)))
         {
-            throw new PorterException($"Cấu trúc bảng {table} của Codex không được hỗ trợ.");
+            throw new PorterException(CodexText.Format("Codex_TableSchemaUnsupported", table));
         }
     }
 
@@ -589,10 +589,10 @@ internal static class CodexThreadStore
         }
         catch (Exception exception) when (exception is IOException or UnauthorizedAccessException or SqliteException)
         {
-            throw new PorterException($"Không đọc được SQLite của Codex ({Path.GetFileName(path)}).", exception);
+            throw new PorterException(CodexText.Format("Codex_SqliteUnreadable", Path.GetFileName(path)), exception);
         }
 
-        throw new PorterException($"SQLite của Codex ({Path.GetFileName(path)}) thay đổi trong lúc đọc. Hãy thử lại.");
+        throw new PorterException(CodexText.Format("Codex_SqliteChangedWhileReading", Path.GetFileName(path)));
     }
 
     private static SqliteConnection Open(string path, SqliteOpenMode mode)
@@ -654,7 +654,7 @@ internal static class CodexThreadStore
             || !directory.Name.StartsWith("csp-codex-sqlite-", StringComparison.Ordinal)
             || (directory.Attributes & FileAttributes.ReparsePoint) != 0)
         {
-            throw new PorterException("Thư mục snapshot SQLite của Codex nằm ngoài vùng tạm an toàn.");
+            throw new PorterException(CodexText.Get("Codex_SnapshotOutsideTemp"));
         }
     }
 

@@ -23,7 +23,7 @@ internal static class ConversationMarkdownExport
             partial = output + ".partial";
             EnsureOutput(output, protectedRoots);
             if (File.Exists(partial) || Directory.Exists(partial))
-                throw new PorterException("File tạm Markdown đã tồn tại. Hãy chọn tên xuất khác.");
+                throw new PorterException(CodexText.Get("Markdown_TempFileExists"));
 
             var tracker = new ThrottledProgress(progress);
             const int total = 1000;
@@ -32,10 +32,10 @@ internal static class ConversationMarkdownExport
 
             var scratch = CodexPaths.ResolveDirectory(Path.Combine(Path.GetTempPath(), $"csp-markdown-{Guid.NewGuid():N}.tmp"));
             EnsureOutput(scratch, protectedRoots);
-            Report(0, "Tìm hội thoại", 0);
+            Report(0, CodexText.Get("Markdown_Step_Find"), 0);
             var source = await resolve(ct).ConfigureAwait(false);
             if (source.Transcripts.Count == 0)
-                throw new PorterException("Session đã chọn không có transcript để xuất.");
+                throw new PorterException(CodexText.Get("Markdown_NoTranscript"));
 
             // Spool rendered turns to a private temporary file. Keep only offsets and short previews in memory.
             await using var spool = new FileStream(scratch, FileMode.CreateNew, FileAccess.ReadWrite, FileShare.None,
@@ -54,7 +54,7 @@ internal static class ConversationMarkdownExport
                 var size = sizes[i];
                 var stats = await MarkdownJsonLines.ReadAsync(transcript,
                     entries => writer.AppendAsync(entries, ct), read =>
-                        Report(1, "Đọc hội thoại", (int)(900 * (previous + Math.Min(read, size)) / (double)inputBytes), name),
+                        Report(1, CodexText.Get("Markdown_Step_Read"), (int)(900 * (previous + Math.Min(read, size)) / (double)inputBytes), name),
                     ct).ConfigureAwait(false);
                 malformed += stats.Malformed;
                 if (stats.PartialTail)
@@ -63,20 +63,20 @@ internal static class ConversationMarkdownExport
             }
             await writer.FlushTurnAsync(ct).ConfigureAwait(false);
             if (writer.Turns.Count == 0)
-                throw new PorterException("Transcript không chứa lượt hội thoại nhận diện được.");
+                throw new PorterException(CodexText.Get("Markdown_NoRecognizedTurns"));
 
             var document = MarkdownDocument.Prepare(agent, source, writer, request.Options, ct);
             var warnings = new List<string>();
             if (malformed > 0)
-                warnings.Add($"Đã bỏ {malformed} dòng JSON hỏng.");
+                warnings.Add(CodexText.Format("Markdown_WarnMalformed", malformed));
             if (partialTails > 0)
-                warnings.Add($"Đã bỏ {partialTails} dòng cuối chưa kết thúc.");
+                warnings.Add(CodexText.Format("Markdown_WarnPartialTails", partialTails));
             if (document.Omitted > 0)
-                warnings.Add($"Đã lược {document.Omitted} lượt do giới hạn ký tự.");
+                warnings.Add(CodexText.Format("Markdown_WarnOmitted", document.Omitted));
             if (document.Shortened)
-                warnings.Add("Một phần nội dung được rút gọn để vừa giới hạn ký tự.");
+                warnings.Add(CodexText.Get("Markdown_WarnShortened"));
             if (request.Options.Redact)
-                warnings.Add("Đã che mẫu khóa/token, giá trị sau nhãn thông dụng và đường dẫn home. Quy tắc theo mẫu có thể bỏ sót dữ liệu nhạy cảm.");
+                warnings.Add(CodexText.Get("Markdown_WarnRedacted"));
 
             Directory.CreateDirectory(Path.GetDirectoryName(output)!);
             EnsureOutput(output, protectedRoots);
@@ -95,13 +95,13 @@ internal static class ConversationMarkdownExport
             EnsureOutput(output, protectedRoots);
             File.Move(partial, output, overwrite: false);
             ownedPartial = false;
-            Report(2, "Đã xuất Markdown", total, canCancel: false);
+            Report(2, CodexText.Get("Markdown_Step_Exported"), total, canCancel: false);
             return new MarkdownExportResult(output, document.Turns.Count, document.Characters, warnings);
         }
         catch (Exception error) when (error is IOException or UnauthorizedAccessException or ArgumentException or
             NotSupportedException or InvalidDataException or ZstdException)
         {
-            throw new PorterException("Không xuất được hội thoại Markdown. Kiểm tra transcript, thư mục đích hoặc file đã tồn tại.", error);
+            throw new PorterException(CodexText.Get("Markdown_ExportFailed"), error);
         }
         finally
         {
@@ -113,20 +113,20 @@ internal static class ConversationMarkdownExport
     private static void Validate(MarkdownExportRequest request)
     {
         if (!CodexPaths.IsAbsolute(request.ProjectPath) || string.IsNullOrWhiteSpace(request.SessionId))
-            throw new PorterException("Cần đường dẫn project tuyệt đối và ID session.");
+            throw new PorterException(CodexText.Get("Markdown_NeedProjectAndSession"));
         if (string.IsNullOrWhiteSpace(request.OutputPath) ||
             !Path.GetExtension(request.OutputPath).Equals(".md", StringComparison.OrdinalIgnoreCase))
-            throw new PorterException("Chọn file đầu ra có đuôi .md.");
+            throw new PorterException(CodexText.Get("Markdown_OutputMustBeMd"));
         if (request.Options is null || request.Options.MaxChars is <= 0 || request.Options.FromTurn is <= 0 ||
             request.Options.LastTurns is <= 0 || (request.Options.Summary && request.Options.SummaryTurns <= 0))
-            throw new PorterException("Giới hạn ký tự và số lượt phải lớn hơn 0.");
+            throw new PorterException(CodexText.Get("Markdown_LimitsPositive"));
     }
 
     private static void EnsureOutput(string output, IEnumerable<string> configured)
     {
         // Win32 can open an existing directory through a component ending in a dot or space.
         if (OperatingSystem.IsWindows() && output.Split('\\', '/').Any(segment => segment.EndsWith(' ') || segment.EndsWith('.')))
-            throw new PorterException("Tên file hoặc thư mục đích không được kết thúc bằng dấu cách hoặc dấu chấm.");
+            throw new PorterException(CodexText.Get("Markdown_NameTrailingDot"));
 
         var user = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
         var local = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
@@ -144,12 +144,12 @@ internal static class ConversationMarkdownExport
             if (OperatingSystem.IsWindows())
                 absolute = string.Join('\\', absolute.Split('\\').Select(segment => segment.TrimEnd(' ', '.')));
             if (CodexPaths.Under(output, absolute))
-                throw new PorterException("Hãy xuất Markdown ra ngoài thư mục dữ liệu Claude và Codex.");
+                throw new PorterException(CodexText.Get("Markdown_OutsideAgentData"));
         }
 
         if (CodexPaths.HasReparsePoint(output))
-            throw new PorterException("Đường dẫn xuất Markdown không được đi qua liên kết tệp hoặc thư mục.");
+            throw new PorterException(CodexText.Get("Markdown_OutputPathLink"));
         if (File.Exists(output) || Directory.Exists(output))
-            throw new PorterException("File Markdown đã tồn tại. Hãy chọn tên khác.");
+            throw new PorterException(CodexText.Get("Markdown_FileExists"));
     }
 }

@@ -28,7 +28,7 @@ public sealed class ClaudeMarkdownExporter : IConversationMarkdownExporter
     private MarkdownSource Resolve(MarkdownExportRequest request, CancellationToken ct)
     {
         if (!PackageEntryGuard.IsSafeFileName(request.SessionId))
-            throw new PorterException("ID session Claude không hợp lệ.");
+            throw new PorterException(CodexText.Get("Markdown_ClaudeSessionIdInvalid"));
         // The project scanner loads every transcript. Locate just the selected file for streaming export.
         var expected = request.SessionId + ".jsonl";
         var encoded = ClaudePathEncoder.Encode(request.ProjectPath);
@@ -46,15 +46,15 @@ public sealed class ClaudeMarkdownExporter : IConversationMarkdownExporter
                     if (!File.Exists(other) || CodexPaths.HasReparsePoint(other))
                         continue;
                     if (candidate is not null)
-                        throw new PorterException("Có nhiều transcript Claude cùng ID. Chọn đúng đường dẫn project gốc.");
+                        throw new PorterException(CodexText.Get("Markdown_ClaudeDuplicateTranscript"));
                     candidate = other;
                 }
             }
-            primary = candidate ?? throw new PorterException($"Không tìm thấy transcript cho session Claude {request.SessionId}.");
+            primary = candidate ?? throw new PorterException(CodexText.Format("Markdown_ClaudeTranscriptNotFound", request.SessionId));
         }
 
         if (CodexPaths.HasReparsePoint(primary))
-            throw new PorterException("Transcript Claude đi qua liên kết tệp hoặc thư mục.");
+            throw new PorterException(CodexText.Get("Markdown_ClaudeTranscriptLink"));
         var transcripts = new List<MarkdownTranscript>
         {
             new(primary, new ClaudeConversationParser(request.ProjectPath, request.Options.IncludeSubagents)),
@@ -126,7 +126,7 @@ public sealed class ClaudeMarkdownExporter : IConversationMarkdownExporter
                 return;
             }
             if (content.ValueKind != JsonValueKind.Array)
-                throw new PorterException($"Bản ghi {type} thiếu message.content dạng chuỗi hoặc mảng.");
+                throw new PorterException(CodexText.Format("Markdown_ClaudeRecordNoContent", type));
 
             var userText = new List<string>();
             foreach (var block in content.EnumerateArray())
@@ -165,7 +165,7 @@ public sealed class ClaudeMarkdownExporter : IConversationMarkdownExporter
         internal override void Complete(List<ConversationEntry> entries)
         {
             if (expectedProject is not null && !_projectMatched)
-                throw new PorterException("Transcript Claude không có cwd hoặc relocatedCwd khớp project đã chọn.");
+                throw new PorterException(CodexText.Get("Markdown_ClaudeCwdMismatch"));
         }
 
         private bool MatchesProject(string? value) => value is not null &&
@@ -226,8 +226,8 @@ public sealed class ClaudeMarkdownExporter : IConversationMarkdownExporter
             var source = MarkdownJson.Property(block, "source");
             var name = MarkdownJson.Text(block, "path") ?? MarkdownJson.Text(block, "name") ??
                 MarkdownJson.Text(source, "path") ?? MarkdownJson.Text(source, "filename") ??
-                MarkdownJson.Text(source, "name") ?? MarkdownJson.Text(source, "url") ?? "đính kèm";
-            return $"[ảnh: {MarkdownText.Preview(name, 220)}]";
+                MarkdownJson.Text(source, "name") ?? MarkdownJson.Text(source, "url") ?? CodexText.Get("Markdown_Attachment");
+            return CodexText.Format("Markdown_ImagePlaceholder", MarkdownText.Preview(name, 220));
         }
     }
 }

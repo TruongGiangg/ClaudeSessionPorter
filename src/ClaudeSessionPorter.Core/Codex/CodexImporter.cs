@@ -14,13 +14,13 @@ internal static class CodexImporter
         IProgress<PorterProgress>? progress, CancellationToken ct)
     {
         if (!plan.CanApply)
-            throw new PorterException("Kế hoạch import Codex còn lỗi chặn: " + string.Join(" ", plan.BlockingErrors));
+            throw new PorterException(CodexText.Format("Codex_PlanBlockingErrors", string.Join(" ", plan.BlockingErrors)));
 
         EnsureNotRunning(paths, plan.Request, findRunningProcesses);
         using var importLock = AcquireImportLock(paths);
         var work = await CodexImportPlanner.BuildAsync(paths, plan.Request, null, ct).ConfigureAwait(false);
         if (!work.Plan.CanApply || work.Identity != identity)
-            throw new PorterException("Package hoặc dữ liệu Codex đã thay đổi từ lúc dry-run. Hãy lập kế hoạch lại.");
+            throw new PorterException(CodexText.Get("Codex_DataChangedSinceDryRun"));
 
         string? backup = null;
         long backupBytes = 0;
@@ -39,23 +39,23 @@ internal static class CodexImporter
                 PackageEntryGuard.SafeRelative(BackupWriter.EntryName(file), "");
             }
             if (work.DatabaseSignature != await CodexImportPlanner.DatabaseSignatureAsync(paths, ct).ConfigureAwait(false))
-                throw new PorterException("SQLite Codex đã thay đổi trước khi backup. Hãy lập kế hoạch lại.");
-            Report(0, "Backup dữ liệu Codex", null, true);
+                throw new PorterException(CodexText.Get("Codex_SqliteChangedBeforeBackup"));
+            Report(0, CodexText.Get("Codex_Step_Backup"), null, true);
             (backup, backupBytes) = await BackupWriter.CreateAsync(backupDirectory,
                 PathText.LastSegment(work.Plan.LocalProjectPath),
                 work.Plan.FilesToBackup, work.Writes.Where(w => w.OriginalStored is null).Select(w => w.Path).ToArray(),
-                file => Report(0, "Backup dữ liệu Codex", file, true), ct).ConfigureAwait(false);
+                file => Report(0, CodexText.Get("Codex_Step_Backup"), file, true), ct).ConfigureAwait(false);
             completed++;
             await CheckWritesAsync(paths, work, ct).ConfigureAwait(false);
             if (work.DatabaseSignature != await CodexImportPlanner.DatabaseSignatureAsync(paths, ct).ConfigureAwait(false))
-                throw new PorterException("SQLite Codex đã thay đổi trong lúc backup. Hãy lập kế hoạch lại.");
+                throw new PorterException(CodexText.Get("Codex_SqliteChangedDuringBackup"));
 
             EnsureNotRunning(paths, plan.Request, findRunningProcesses);
             ct.ThrowIfCancellationRequested();
-            Report(1, "Ghi rollout và metadata Codex", null, false);
+            Report(1, CodexText.Get("Codex_Step_Write"), null, false);
             await WriteAsync(paths, work, backup,
                 () => EnsureNotRunning(paths, plan.Request, findRunningProcesses),
-                file => { completed++; Report(1, "Ghi rollout và metadata Codex", file, false); }).ConfigureAwait(false);
+                file => { completed++; Report(1, CodexText.Get("Codex_Step_Write"), file, false); }).ConfigureAwait(false);
         }
         else
         {
@@ -64,10 +64,10 @@ internal static class CodexImporter
             completed++;
         }
 
-        Report(2, "Kiểm tra dữ liệu sau import Codex", null, false);
+        Report(2, CodexText.Get("Codex_Step_Verify"), null, false);
         var verification = await VerifyAsync(work).ConfigureAwait(false);
         completed++;
-        Report(2, "Đã kiểm tra dữ liệu sau import Codex", null, false);
+        Report(2, CodexText.Get("Codex_Step_Verified"), null, false);
         return new ImportResult(work.Plan.LocalProjectPath, work.Plan.Sessions, backup, backupBytes, 0, verification);
     }
 
@@ -79,13 +79,13 @@ internal static class CodexImporter
             paths.EnsureSafeTarget(write.Path);
             var siblingPath = CodexRolloutCodec.IsCompressed(write.Path) ? write.Path[..^4] : write.Path + ".zst";
             if (File.Exists(siblingPath) || File.Exists(write.Path) != (write.OriginalStored is not null))
-                throw new PorterException($"Rollout Codex {write.Id} đã thay đổi từ lúc lập kế hoạch.");
+                throw new PorterException(CodexText.Format("Codex_RolloutChangedSincePlan", write.Id));
             if (write.OriginalStored is not null)
             {
                 await using var input = SharedFileReader.OpenRead(write.Path);
                 var current = await SharedFileReader.Sha256HexAsync(input, ct).ConfigureAwait(false);
                 if (current != SharedFileReader.Sha256Hex(write.OriginalStored))
-                    throw new PorterException($"Rollout Codex {write.Id} đã thay đổi từ lúc lập kế hoạch.");
+                    throw new PorterException(CodexText.Format("Codex_RolloutChangedSincePlan", write.Id));
             }
         }
 
@@ -97,7 +97,7 @@ internal static class CodexImporter
             paths.EnsureSafeTarget(path);
             await using var input = SharedFileReader.OpenRead(path);
             if (await SharedFileReader.Sha256HexAsync(input, ct).ConfigureAwait(false) != original.Checksum)
-                throw new PorterException($"Rollout Codex {row.Id} đã thay đổi trước khi lưu metadata.");
+                throw new PorterException(CodexText.Format("Codex_RolloutChangedBeforeMetadata", row.Id));
         }
     }
 
@@ -142,7 +142,7 @@ internal static class CodexImporter
                 {
                     var current = await CodexRolloutCodec.ReadStoredAsync(write.Path, CancellationToken.None).ConfigureAwait(false);
                     if (!current.AsSpan().SequenceEqual(write.Stored))
-                        throw new IOException("Rollout đã thay đổi sau khi Porter ghi.");
+                        throw new IOException(CodexText.Get("Codex_RolloutChangedAfterWrite"));
                     if (write.OriginalStored is null)
                         File.Delete(write.Path);
                     else
@@ -156,8 +156,8 @@ internal static class CodexImporter
             }
 
             if (recoveryFailures.Count == 0)
-                throw new PorterException($"Import Codex dừng khi ghi. Đã thu hồi các rollout vừa ghi. Backup: {backup}", ex);
-            throw new PorterException($"Import Codex dừng và chưa thể thu hồi mọi file. Dùng bản backup tại {backup}.",
+                throw new PorterException(CodexText.Format("Codex_ImportStoppedRolledBack", backup), ex);
+            throw new PorterException(CodexText.Format("Codex_ImportStoppedNotRolledBack", backup),
                 new AggregateException(recoveryFailures.Prepend(ex)));
         }
     }
@@ -185,7 +185,7 @@ internal static class CodexImporter
                 FileShare.Read | FileShare.Delete, 81920, FileOptions.Asynchronous);
             if (await SharedFileReader.Sha256HexAsync(current, CancellationToken.None).ConfigureAwait(false) !=
                 SharedFileReader.Sha256Hex(write.OriginalStored))
-                throw new PorterException($"Rollout Codex {write.Id} vừa thay đổi, dừng để giữ dữ liệu cục bộ.");
+                throw new PorterException(CodexText.Format("Codex_RolloutJustChanged", write.Id));
 
             // ReplaceFile permits the delete-sharing handle and keeps append access denied until publication.
             File.Replace(staged, write.Path, destinationBackupFileName: null);
@@ -201,7 +201,7 @@ internal static class CodexImporter
             paths.EnsureSafeTarget(write.Path);
             var sibling = CodexRolloutCodec.IsCompressed(write.Path) ? write.Path[..^4] : write.Path + ".zst";
             if (File.Exists(sibling))
-                throw new PorterException($"Vừa xuất hiện một rollout khác cho thread Codex {write.Id}.");
+                throw new PorterException(CodexText.Format("Codex_RolloutJustAppeared", write.Id));
         }
     }
 
@@ -216,7 +216,7 @@ internal static class CodexImporter
             var decoded = await CodexRolloutCodec.DecodeAsync(stored, CodexRolloutCodec.IsCompressed(write.Path),
                 CancellationToken.None).ConfigureAwait(false);
             if (!decoded.AsSpan().SequenceEqual(write.Decoded))
-                throw new PorterException("Rollout Codex đã ghi không khớp nội dung được duyệt. Kiểm tra bản backup.");
+                throw new PorterException(CodexText.Get("Codex_WrittenRolloutMismatch"));
             var inspection = CodexRolloutRewriter.Rewrite(decoded, map, null, CancellationToken.None, inspectOnly: true);
             remaining += inspection.Remaining;
             malformed += inspection.Malformed;
@@ -252,7 +252,7 @@ internal static class CodexImporter
         }
         catch (IOException ex)
         {
-            throw new PorterException("Một lần import khác đang dùng thư mục Codex này hoặc không khóa được sandbox.", ex);
+            throw new PorterException(CodexText.Get("Codex_ImportLockFailed"), ex);
         }
     }
 
@@ -262,11 +262,11 @@ internal static class CodexImporter
         if (request.IgnoreRunningProcesses)
         {
             if (!paths.CanBypassProcessGuard())
-                throw new PorterException("Chỉ được bỏ qua kiểm tra tiến trình trong sandbox Codex bên dưới TEMP.");
+                throw new PorterException(CodexText.Get("Codex_SkipProcessCheckSandboxOnly"));
             return;
         }
         var processes = findRunningProcesses();
         if (processes.Count > 0)
-            throw new PorterException($"Codex đang chạy ({string.Join(", ", processes.Select(p => p.ProcessName + " PID " + p.ProcessId))}). Đóng Codex rồi thử lại.");
+            throw new PorterException(CodexText.Format("Codex_AppRunning", string.Join(", ", processes.Select(p => p.ProcessName + " PID " + p.ProcessId))));
     }
 }

@@ -98,7 +98,7 @@ internal static class MarkdownJsonLines
         }
         catch (PorterException error)
         {
-            throw new PorterException($"{Path.GetFileName(input.Path)}, dòng {index}: {error.Message}", error);
+            throw new PorterException(CodexText.Format("Markdown_JsonLineError", Path.GetFileName(input.Path), index, error.Message), error);
         }
     }
 }

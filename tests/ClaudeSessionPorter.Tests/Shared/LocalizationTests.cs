@@ -4,6 +4,7 @@ using Xunit;
 
 namespace ClaudeSessionPorter.Tests.Shared;
 
+[Collection("Language")]
 public sealed class LocalizationTests : IDisposable
 {
     private readonly CultureInfo _culture = CultureInfo.CurrentUICulture;

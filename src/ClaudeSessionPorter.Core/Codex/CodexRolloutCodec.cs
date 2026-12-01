@@ -52,7 +52,7 @@ internal static class CodexRolloutCodec
         }
         catch (Exception ex) when (ex is ZstdException or InvalidDataException or IOException)
         {
-            throw new PorterException("Không giải nén được rollout Codex.", ex);
+            throw new PorterException(CodexText.Get("Codex_RolloutDecompressFailed"), ex);
         }
     }
 
@@ -78,7 +78,7 @@ internal static class CodexRolloutCodec
     }
 
     internal static PorterException RolloutTooLarge() =>
-        new("Một file Codex đã vượt giới hạn 512 MiB mỗi mục trong khi đọc hoặc giải nén.");
+        new(CodexText.Get("Codex_EntryTooLarge"));
 
     internal static long CountMergeBytes(long current, params byte[]?[] buffers)
     {
@@ -89,7 +89,7 @@ internal static class CodexRolloutCodec
                 current += buffer.LongLength;
         }
         if (current > MaxMergeBytes)
-            throw new PorterException("Dữ liệu merge Codex vượt 1 GiB trong một lượt. Hãy xuất và nhập theo từng nhóm thread.");
+            throw new PorterException(CodexText.Get("Codex_MergeTooLarge"));
         return current;
     }
 
@@ -108,7 +108,7 @@ internal static class CodexRolloutCodec
         }
         catch (Exception ex) when (ex is ZstdException or InvalidDataException or IOException)
         {
-            throw new PorterException("Không nén được rollout Codex.", ex);
+            throw new PorterException(CodexText.Get("Codex_RolloutCompressFailed"), ex);
         }
     }
 
@@ -147,7 +147,7 @@ internal static class CodexRolloutCodec
             if (Text(record, "type") != "session_meta" || !record.TryGetProperty("payload", out var meta)
                 || !Guid.TryParseExact(Text(meta, "id"), "D", out var id)
                 || !id.ToString().Equals(expectedId, StringComparison.OrdinalIgnoreCase))
-                throw new PorterException($"Rollout Codex {expectedId} thiếu session_meta hợp lệ hoặc ID không khớp.");
+                throw new PorterException(CodexText.Format("Codex_RolloutSessionMetaBad", expectedId));
 
             var parent = Text(meta, "parent_thread_id");
             if (parent is null && meta.TryGetProperty("source", out var source) && source.ValueKind == JsonValueKind.Object
@@ -160,7 +160,7 @@ internal static class CodexRolloutCodec
         }
         catch (Exception ex) when (ex is JsonException or InvalidOperationException)
         {
-            throw new PorterException($"Không đọc được session_meta của rollout Codex {expectedId}.", ex);
+            throw new PorterException(CodexText.Format("Codex_RolloutSessionMetaUnreadable", expectedId), ex);
         }
     }
 

@@ -2,6 +2,7 @@ using ClaudeSessionPorter.Core.Claude;
 
 namespace ClaudeSessionPorter.Tests.Claude;
 
+[Collection("Language")]
 public class ClaudeScannerTests : IDisposable
 {
     private readonly ClaudeFixture _fx = new();

@@ -21,19 +21,19 @@ internal sealed record TaskIdentity(string Signature);
 internal static class CodexImportPlanner
 {
     private static readonly Guid CopyNamespace = new("751fa07e-a74e-40d8-9420-af499e89b819");
-    private const string CacheNote = "Làm mới cache lịch sử của đúng thread này (turns, items, projection, realtime).";
+    private static string CacheNote => CodexText.Get("Codex_CacheNote");
 
     internal static async Task<CodexImportWork> BuildAsync(CodexPaths paths, ImportRequest request,
         IProgress<PorterProgress>? progress, CancellationToken ct)
     {
         if (request.PathMappings is null || request.PathMappings.Count == 0 ||
             request.PathMappings.Any(m => m is null || !CodexPaths.IsAbsolute(m.SourcePrefix) || !CodexPaths.IsAbsolute(m.TargetPrefix)))
-            throw new PorterException("Cần cung cấp mapping đường dẫn tuyệt đối cho project Codex.");
+            throw new PorterException(CodexText.Get("Codex_NeedAbsoluteMapping"));
         if ((request.TargetId is not null && !request.TargetId.Equals("local", StringComparison.OrdinalIgnoreCase))
             || !Enum.IsDefined(request.ConflictMode))
-            throw new PorterException("Codex chỉ hỗ trợ đích local và chế độ xử lý xung đột hợp lệ.");
+            throw new PorterException(CodexText.Get("Codex_LocalTargetOnly"));
         if (request.IgnoreRunningProcesses && !paths.CanBypassProcessGuard())
-            throw new PorterException("Chỉ được bỏ qua kiểm tra tiến trình với sandbox thật bên dưới thư mục TEMP.");
+            throw new PorterException(CodexText.Get("Codex_SkipProcessCheckRealSandbox"));
 
         paths.EnsureSafeTarget(paths.Sessions);
         paths.EnsureSafeTarget(paths.ArchivedSessions);
@@ -41,13 +41,13 @@ internal static class CodexImportPlanner
         paths.EnsureSafeTarget(paths.HistoryDb);
 
         var tracker = new ThrottledProgress(progress);
-        tracker.Report(new PorterProgress(0, 2, "Đọc package và dữ liệu Codex", 0, 2, null, true));
+        tracker.Report(new PorterProgress(0, 2, CodexText.Get("Codex_Step_ReadPackage"), 0, 2, null, true));
         var inputStamp = await DatabaseSignatureAsync(paths, ct).ConfigureAwait(false);
         var inventory = await CodexScanner.ReadAsync(paths, includeVersions: true, ct).ConfigureAwait(false);
         var map = new CodexPathMapping(CanonicalTargetMappings(request.PathMappings, inventory));
         var package = await CodexPackage.ReadAsync(request, map, ct).ConfigureAwait(false);
         var localProject = map.Map(package.Manifest.SourceProjectPath)
-            ?? throw new PorterException("Cần mapping bao phủ đường dẫn project trong package Codex.");
+            ?? throw new PorterException(CodexText.Get("Codex_MappingMustCoverProject"));
         var snapshots = await ReadLocalSnapshotsAsync(inventory, ct).ConfigureAwait(false);
         var warnings = new List<string>();
         var errors = new List<string>();
@@ -55,10 +55,10 @@ internal static class CodexImportPlanner
         var writes = new List<CodexRolloutWrite>();
         var retainedBytes = package.DecodedBytes;
         if (request.CreateDesktopEntries)
-            warnings.Add("Tùy chọn tạo mục Desktop chỉ áp dụng cho Claude.");
+            warnings.Add(CodexText.Get("Codex_DesktopOptionClaudeOnly"));
         ApplyVersionGuard(paths, package, inventory, request, warnings, errors);
 
-        tracker.Report(new PorterProgress(1, 2, "So sánh rollout và quan hệ cha–con", 1, 2, null, true));
+        tracker.Report(new PorterProgress(1, 2, CodexText.Get("Codex_Step_Compare"), 1, 2, null, true));
         foreach (var group in package.Threads.Keys.GroupBy(package.RootOf, StringComparer.OrdinalIgnoreCase))
         {
             ct.ThrowIfCancellationRequested();
@@ -84,7 +84,7 @@ internal static class CodexImportPlanner
                     var action = comparison.Action is MergeAction.Unchanged or MergeAction.KeptLocalNewer
                         ? comparison.Action : MergeAction.ConflictSkipped;
                     actions.Add(MakeAction(thread, comparison, action, null,
-                        action == MergeAction.ConflictSkipped ? "Giữ nguyên cây thread Codex cục bộ vì có dữ liệu rẽ nhánh." : null));
+                        action == MergeAction.ConflictSkipped ? CodexText.Get("Codex_NoteKeepLocalTree") : null));
                 }
                 continue;
             }
@@ -109,26 +109,26 @@ internal static class CodexImportPlanner
                 if (newIds is not null)
                 {
                     if (rewritten.Malformed > 0)
-                        errors.Add($"Thread {id} có dòng JSON lỗi. Không thể đổi ID một cách đầy đủ khi sao chép xung đột.");
+                        errors.Add(CodexText.Format("Codex_ThreadBadJsonNoCopy", id));
                     rewritten = CodexRolloutRewriter.Rewrite(rewritten.Bytes, mapping: null, newIds, ct);
                     var copiedParent = source.Details.Parent is { } parent ? newIds[parent.ParentId] : null;
                     comparison = await CompareAsync(source with { Rewrite = rewritten }, targetId, copiedParent,
                         inventory, snapshots, errors, ct).ConfigureAwait(false);
                     if (comparison.Action is MergeAction.ConflictSkipped or MergeAction.Extended)
                     {
-                        errors.Add($"UUID bản sao của thread {id} đã tồn tại với nội dung khác. Không ghi đè bản sao đó.");
+                        errors.Add(CodexText.Format("Codex_CopyUuidExists", id));
                         continue;
                     }
                 }
 
                 if (rewritten.Unmapped > 0 || source.Rewrite.Unmapped > 0)
-                    warnings.Add($"Thread {id} có {source.Rewrite.Unmapped} đường dẫn workspace nằm ngoài mapping.");
+                    warnings.Add(CodexText.Format("Codex_ThreadUnmappedPaths", id, source.Rewrite.Unmapped));
                 if (source.Rewrite.Malformed > 0)
-                    warnings.Add($"Thread {id} có {source.Rewrite.Malformed} dòng JSON lỗi được giữ nguyên byte.");
+                    warnings.Add(CodexText.Format("Codex_ThreadMalformedLines", id, source.Rewrite.Malformed));
                 var action = newIds is not null && comparison.Action == MergeAction.Added
                     ? MergeAction.ConflictCopied : comparison.Action;
                 var note = action == MergeAction.Extended && File.Exists(paths.HistoryDb) ? CacheNote :
-                    newIds is not null ? $"Bản sao cây thread Codex ({targetId})." : null;
+                    newIds is not null ? CodexText.Format("Codex_NoteTreeCopy", targetId) : null;
                 actions.Add(MakeAction(source, comparison, action, newIds is null ? null : targetId, note));
                 if (action is not (MergeAction.Added or MergeAction.ConflictCopied or MergeAction.Extended))
                     continue;
@@ -188,7 +188,7 @@ internal static class CodexImportPlanner
                     var parentId = changedIds.GetValueOrDefault(parent.ParentId, parent.ParentId);
                     if (!indexed.Contains(parentId))
                     {
-                        warnings.Add($"Thread {source.Metadata.Id} được ghi dưới dạng rollout. Codex sẽ lập chỉ mục vì chưa có metadata của thread cha.");
+                        warnings.Add(CodexText.Format("Codex_ThreadWrittenAsRollout", source.Metadata.Id));
                         continue;
                     }
                     edges.Add(new CodexSpawnEdge(parentId, id, parent.Status));
@@ -219,7 +219,7 @@ internal static class CodexImportPlanner
             backups.AddRange(SqliteFiles(paths.HistoryDb));
         var postStamp = await DatabaseSignatureAsync(paths, ct).ConfigureAwait(false);
         if (inputStamp != postStamp)
-            throw new PorterException("SQLite Codex thay đổi trong lúc lập kế hoạch. Hãy thử lại.");
+            throw new PorterException(CodexText.Get("Codex_SqliteChangedDuringPlan"));
 
         var identity = new StringBuilder();
         identity.AppendLine(package.Checksum);
@@ -229,7 +229,7 @@ internal static class CodexImportPlanner
             identity.AppendLine($"{item.Id}|{item.RolloutPath}|{snapshots.GetValueOrDefault(item.Id)?.Checksum}|{item.Ambiguous}");
         var plan = new ImportPlan(request, package.Manifest, localProject, actions,
             snapshots.Keys.Count(id => !package.Threads.ContainsKey(id)), backups, warnings.Distinct().ToList(), errors.Distinct().ToList());
-        tracker.Report(new PorterProgress(1, 2, "Đã lập kế hoạch import Codex", 2, 2, null, true));
+        tracker.Report(new PorterProgress(1, 2, CodexText.Get("Codex_Step_Planned"), 2, 2, null, true));
         return new CodexImportWork(plan, postStamp, writes, snapshots, rows, updates, edges, invalidations,
             new TaskIdentity(identity.ToString()));
     }
@@ -275,18 +275,18 @@ internal static class CodexImportPlanner
     {
         var incoming = source.Rewrite.Bytes;
         if (CodexRolloutCodec.HasUnterminatedTail(incoming))
-            errors.Add($"Rollout nguồn {source.Entry.SessionId} có dòng cuối chưa kết thúc. Hãy đóng hoặc đợi Codex ghi xong rồi export lại.");
+            errors.Add(CodexText.Format("Codex_SourcePartialTail", source.Entry.SessionId));
         if (!inventory.Threads.TryGetValue(id, out var local))
             return new CodexComparison(MergeAction.Added, null, null, null, null);
 
         if (local.Ambiguous || local.RolloutPath is null || !snapshots.TryGetValue(id, out var snapshot))
         {
-            errors.Add($"Thread Codex cục bộ {id} thiếu rollout hoặc có nhiều rollout. Không thể merge an toàn.");
+            errors.Add(CodexText.Format("Codex_LocalThreadRolloutProblem", id));
             return new CodexComparison(MergeAction.ConflictSkipped, null, null, null, null);
         }
         var stored = await CodexRolloutCodec.ReadStoredAsync(local.RolloutPath, ct).ConfigureAwait(false);
         if (SharedFileReader.Sha256Hex(stored) != snapshot.Checksum)
-            throw new PorterException($"Rollout Codex {id} thay đổi trong lúc lập kế hoạch. Hãy thử lại.");
+            throw new PorterException(CodexText.Format("Codex_RolloutChangedDuringPlan", id));
         var decoded = await CodexRolloutCodec.DecodeAsync(stored, CodexRolloutCodec.IsCompressed(local.RolloutPath), ct)
             .ConfigureAwait(false);
         var metadata = CodexRolloutCodec.ReadMetadata(decoded, id);
@@ -358,21 +358,21 @@ internal static class CodexImportPlanner
         var packageVersions = package.Manifest.AgentVersions.Concat(package.Threads.Values.Select(t => t.Metadata.CliVersion))
             .Concat(package.Threads.Keys.Where(local.Threads.ContainsKey).Select(id => local.Threads[id].CliVersion));
         versions.AddRange(packageVersions.Where(v => !CodexPorter.TestedVersions.Contains(v, StringComparer.Ordinal))
-            .Distinct().Select(v => string.IsNullOrEmpty(v) ? "cli_version không xác định" : "CLI " + v));
+            .Distinct().Select(v => string.IsNullOrEmpty(v) ? CodexText.Get("Codex_Version_CliUnknown") : "CLI " + v));
         if (File.Exists(paths.StateDb) && local.Disk.StateVersion != 64)
-            versions.Add("state SQLite đích " + (local.Disk.StateVersion?.ToString() ?? "không xác định"));
+            versions.Add(CodexText.Format("Codex_Version_TargetState", local.Disk.StateVersion?.ToString() ?? CodexText.Get("Codex_Unknown")));
         if (File.Exists(paths.HistoryDb) && local.Disk.HistoryVersion != 9)
-            versions.Add("history SQLite đích " + (local.Disk.HistoryVersion?.ToString() ?? "không xác định"));
+            versions.Add(CodexText.Format("Codex_Version_TargetHistory", local.Disk.HistoryVersion?.ToString() ?? CodexText.Get("Codex_Unknown")));
         if (package.Manifest.AgentData.TryGetValue("stateMigrationVersion", out var sourceState) && sourceState != "64")
-            versions.Add("state SQLite nguồn " + sourceState);
+            versions.Add(CodexText.Format("Codex_Version_SourceState", sourceState));
         if (package.Manifest.AgentData.TryGetValue("historyMigrationVersion", out var sourceHistory) && sourceHistory != "9")
-            versions.Add("history SQLite nguồn " + sourceHistory);
+            versions.Add(CodexText.Format("Codex_Version_SourceHistory", sourceHistory));
         if (versions.Count > 0)
         {
-            var warning = "Phiên bản Codex chưa được xác minh: " + string.Join(", ", versions);
+            var warning = CodexText.Format("Codex_UnverifiedVersions", string.Join(", ", versions));
             warnings.Add(warning);
             if (!request.AllowUnknownVersion)
-                errors.Add(warning + ". Chỉ áp dụng khi đã kiểm tra và bật cho phép phiên bản chưa thử.");
+                errors.Add(warning + CodexText.Get("Codex_UnverifiedVersionsHint"));
         }
     }
 

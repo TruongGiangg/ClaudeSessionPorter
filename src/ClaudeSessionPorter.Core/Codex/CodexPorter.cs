@@ -44,7 +44,7 @@ public sealed class CodexPorter : IAgentPorter
         }
         catch (Exception ex) when (ex is ArgumentException or IOException or UnauthorizedAccessException or NotSupportedException)
         {
-            throw new PorterException("Không đọc được đường dẫn home hoặc backup của Codex.", ex);
+            throw new PorterException(CodexText.Get("Codex_HomePathUnreadable"), ex);
         }
         _findRunningProcesses = findRunningProcesses ?? (() => FindCodexProcesses(_paths));
     }
@@ -64,7 +64,7 @@ public sealed class CodexPorter : IAgentPorter
                 versions.All(v => TestedVersions.Contains(v, StringComparer.Ordinal));
             return new AgentEnvironmentStatus(AgentKind.Codex, _paths.Home, Directory.Exists(_paths.Home),
                 versions, TestedVersions, recognized,
-                recognized ? null : "Có phiên bản Codex chưa được xác minh. Kiểm tra cảnh báo trước khi áp dụng import.");
+                recognized ? null : CodexText.Get("Codex_VersionUnverifiedNote"));
         }, cancellationToken);
 
     public IReadOnlyList<RunningProcessInfo> FindRunningProcesses() => _findRunningProcesses();
@@ -77,7 +77,7 @@ public sealed class CodexPorter : IAgentPorter
         {
             var inventory = await CodexScanner.ReadAsync(_paths, includeVersions: false, cancellationToken).ConfigureAwait(false);
             var rows = inventory.Threads.Values.Where(t => t.RolloutPath is not null && !inventory.Parents.ContainsKey(t.Id)).ToList();
-            return [new ImportTarget("local", "Codex trên máy này", rows.Count, rows.Select(t => (DateTimeOffset?)t.LastActivity).Max())];
+            return [new ImportTarget("local", CodexText.Get("Codex_LocalTargetName"), rows.Count, rows.Select(t => (DateTimeOffset?)t.LastActivity).Max())];
         }, cancellationToken);
 
     public Task<ExportResult> ExportAsync(ExportRequest request, IProgress<PorterProgress>? progress,
@@ -106,7 +106,7 @@ public sealed class CodexPorter : IAgentPorter
         RunAsync(async () =>
         {
             if (!_plans.TryGetValue(plan, out var identity))
-                throw new PorterException("Kế hoạch import Codex không còn hiệu lực. Hãy chạy dry-run lại.");
+                throw new PorterException(CodexText.Get("Codex_PlanNoLongerValid"));
             return await CodexImporter.ApplyAsync(_paths, _backupDir, plan, identity, FindRunningProcesses, progress,
                 cancellationToken).ConfigureAwait(false);
         }, cancellationToken);
@@ -120,7 +120,7 @@ public sealed class CodexPorter : IAgentPorter
         catch (Exception ex) when (ex is IOException or InvalidDataException or UnauthorizedAccessException or
             SqliteException or ZstdException or JsonException or ArgumentException or NotSupportedException)
         {
-            throw new PorterException("Không xử lý được dữ liệu hoặc đường dẫn Codex. Kiểm tra file và quyền truy cập rồi thử lại.", ex);
+            throw new PorterException(CodexText.Get("Codex_DataOrPathFailed"), ex);
         }
     }
 

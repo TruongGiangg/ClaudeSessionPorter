@@ -22,7 +22,7 @@ internal static class CodexExporter
     {
         paths.EnsureOutputOutsideAgentData(request.OutputPath);
         if (!CodexPaths.IsAbsolute(request.ProjectPath))
-            throw new PorterException("Project Codex phải là đường dẫn tuyệt đối.");
+            throw new PorterException(CodexText.Get("Codex_ProjectNotAbsolute"));
 
         var inventory = await CodexScanner.ReadAsync(paths, includeVersions: true, ct).ConfigureAwait(false);
         var matching = inventory.Threads.Values
@@ -33,16 +33,16 @@ internal static class CodexExporter
         {
             var requested = request.SessionIds.ToHashSet(StringComparer.OrdinalIgnoreCase);
             if (requested.Any(id => !roots.Contains(id)))
-                throw new PorterException("Chọn thread cha thuộc project Codex. Thread con được xuất cùng thread cha.");
+                throw new PorterException(CodexText.Get("Codex_PickParentThread"));
             roots.IntersectWith(requested);
         }
         if (roots.Count == 0 || !roots.All(inventory.Threads.ContainsKey))
-            throw new PorterException("Không tìm thấy thread cha hợp lệ cho project Codex đã chọn.");
+            throw new PorterException(CodexText.Get("Codex_ParentNotFound"));
 
         var selected = inventory.Threads.Values.Where(t => roots.Contains(inventory.RootOf(t.Id)))
             .OrderBy(t => t.Id, StringComparer.OrdinalIgnoreCase).ToList();
         if (selected.Any(t => t.RolloutPath is null || t.Ambiguous))
-            throw new PorterException("Có thread được chọn thiếu rollout hoặc có nhiều bản rollout. Kiểm tra dữ liệu trước khi xuất.");
+            throw new PorterException(CodexText.Get("Codex_RolloutMissingOrDuplicate"));
 
         using var writer = PackageWriter.Create(request.OutputPath);
         var agentData = new Dictionary<string, string>();
@@ -65,12 +65,12 @@ internal static class CodexExporter
             ct.ThrowIfCancellationRequested();
             var diskPath = thread.RolloutPath!;
             var name = CodexRolloutName.Parse(Path.GetFileName(diskPath))
-                ?? throw new PorterException($"Tên rollout Codex không hợp lệ cho thread {thread.Id}.");
+                ?? throw new PorterException(CodexText.Format("Codex_RolloutNameInvalid", thread.Id));
             var stored = await CodexRolloutCodec.ReadStoredAsync(diskPath, ct).ConfigureAwait(false);
             var decoded = await CodexRolloutCodec.DecodeAsync(stored, name.Compressed, ct).ConfigureAwait(false);
             var metadata = CodexRolloutCodec.ReadMetadata(decoded, thread.Id);
             if (CodexRolloutCodec.HasUnterminatedTail(decoded))
-                warnings.Add($"Rollout {thread.Id} có dòng cuối chưa kết thúc. Package giữ nguyên byte của file nguồn.");
+                warnings.Add(CodexText.Format("Codex_RolloutPartialTail", thread.Id));
             if (!string.IsNullOrWhiteSpace(metadata.CliVersion))
                 cliVersions.Add(metadata.CliVersion);
             if (!string.IsNullOrWhiteSpace(thread.CliVersion))
@@ -89,7 +89,7 @@ internal static class CodexExporter
 
             manifestThreads.Add(new PackageSessionEntry(thread.Id, thread.Title, thread.LastActivity,
                 SharedFileReader.CountLines(decoded), checksum, [rolloutEntry, threadEntry]));
-            tracker.Report(new PorterProgress(0, 2, "Đóng gói rollout Codex", ++count, selected.Count + 1, rolloutEntry, true));
+            tracker.Report(new PorterProgress(0, 2, CodexText.Get("Codex_Step_PackRollouts"), ++count, selected.Count + 1, rolloutEntry, true));
         }
 
         var indexBytes = await SelectIndexAsync(paths.SessionIndex, selected.Select(t => t.Id), ct).ConfigureAwait(false);
@@ -119,9 +119,9 @@ internal static class CodexExporter
         foreach (var (entry, expected) in checksums)
         {
             if (await PackageReader.Sha256OfEntryAsync(archive, entry, CancellationToken.None).ConfigureAwait(false) != expected)
-                throw new PorterException("Package Codex đã tạo có dữ liệu không khớp SHA-256.");
+                throw new PorterException(CodexText.Get("Codex_PackageHashMismatch"));
         }
-        tracker.Report(new PorterProgress(1, 2, "Đã xác minh package Codex", count + 1, selected.Count + 1, null, false));
+        tracker.Report(new PorterProgress(1, 2, CodexText.Get("Codex_Step_PackageVerified"), count + 1, selected.Count + 1, null, false));
         return new ExportResult(writer.OutputPath, count, checksums.Count + 1, new FileInfo(writer.OutputPath).Length,
             true, warnings.Count == 0 ? null : warnings);
 

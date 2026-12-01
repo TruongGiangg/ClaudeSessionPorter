@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+    <data name="Codex_AppRunning" xml:space="preserve"><value>Codex đang chạy ({0}). Đóng Codex rồi thử lại.</value></data>
+  <data name="Codex_CacheNote" xml:space="preserve"><value>Làm mới cache lịch sử của đúng thread này (turns, items, projection, realtime).</value></data>
+  <data name="Codex_ChildHasOtherParent" xml:space="preserve"><value>Thread con Codex đã thuộc một thread cha khác trên máy này.</value></data>
+  <data name="Codex_ChildMetadataInvalid" xml:space="preserve"><value>Metadata nguồn của thread con Codex không hợp lệ.</value></data>
+  <data name="Codex_CopyUuidExists" xml:space="preserve"><value>UUID bản sao của thread {0} đã tồn tại với nội dung khác. Không ghi đè bản sao đó.</value></data>
+  <data name="Codex_DataChangedSinceDryRun" xml:space="preserve"><value>Package hoặc dữ liệu Codex đã thay đổi từ lúc dry-run. Hãy lập kế hoạch lại.</value></data>
+  <data name="Codex_DataOrPathFailed" xml:space="preserve"><value>Không xử lý được dữ liệu hoặc đường dẫn Codex. Kiểm tra file và quyền truy cập rồi thử lại.</value></data>
+  <data name="Codex_DesktopOptionClaudeOnly" xml:space="preserve"><value>Tùy chọn tạo mục Desktop chỉ áp dụng cho Claude.</value></data>
+  <data name="Codex_EdgeEndpointMissing" xml:space="preserve"><value>Không thể lưu quan hệ Codex vì thiếu thread cha hoặc thread con trong SQLite.</value></data>
+  <data name="Codex_EntryTooLarge" xml:space="preserve"><value>Một file Codex đã vượt giới hạn 512 MiB mỗi mục trong khi đọc hoặc giải nén.</value></data>
+  <data name="Codex_HomePathUnreadable" xml:space="preserve"><value>Không đọc được đường dẫn home hoặc backup của Codex.</value></data>
+  <data name="Codex_ImportLockFailed" xml:space="preserve"><value>Một lần import khác đang dùng thư mục Codex này hoặc không khóa được sandbox.</value></data>
+  <data name="Codex_ImportPathOutsideHome" xml:space="preserve"><value>Đường dẫn import Codex nằm ngoài home đã chọn hoặc đi qua một liên kết thư mục.</value></data>
+  <data name="Codex_ImportStoppedNotRolledBack" xml:space="preserve"><value>Import Codex dừng và chưa thể thu hồi mọi file. Dùng bản backup tại {0}.</value></data>
+  <data name="Codex_ImportStoppedRolledBack" xml:space="preserve"><value>Import Codex dừng khi ghi. Đã thu hồi các rollout vừa ghi. Backup: {0}</value></data>
+  <data name="Codex_LocalTargetName" xml:space="preserve"><value>Codex trên máy này</value></data>
+  <data name="Codex_LocalTargetOnly" xml:space="preserve"><value>Codex chỉ hỗ trợ đích local và chế độ xử lý xung đột hợp lệ.</value></data>
+  <data name="Codex_LocalThreadRolloutProblem" xml:space="preserve"><value>Thread Codex cục bộ {0} thiếu rollout hoặc có nhiều rollout. Không thể merge an toàn.</value></data>
+  <data name="Codex_MappingMustCoverProject" xml:space="preserve"><value>Cần mapping bao phủ đường dẫn project trong package Codex.</value></data>
+  <data name="Codex_MergeTooLarge" xml:space="preserve"><value>Dữ liệu merge Codex vượt 1 GiB trong một lượt. Hãy xuất và nhập theo từng nhóm thread.</value></data>
+  <data name="Codex_NeedAbsoluteMapping" xml:space="preserve"><value>Cần cung cấp mapping đường dẫn tuyệt đối cho project Codex.</value></data>
+  <data name="Codex_NoteKeepLocalTree" xml:space="preserve"><value>Giữ nguyên cây thread Codex cục bộ vì có dữ liệu rẽ nhánh.</value></data>
+  <data name="Codex_NoteTreeCopy" xml:space="preserve"><value>Bản sao cây thread Codex ({0}).</value></data>
+  <data name="Codex_PackageHashMismatch" xml:space="preserve"><value>Package Codex đã tạo có dữ liệu không khớp SHA-256.</value></data>
+  <data name="Codex_ParentNotFound" xml:space="preserve"><value>Không tìm thấy thread cha hợp lệ cho project Codex đã chọn.</value></data>
+  <data name="Codex_PathOutsideAgentData" xml:space="preserve"><value>Chọn đường dẫn xuất hoặc backup nằm ngoài thư mục dữ liệu agent và đường dẫn chuyển hướng.</value></data>
+  <data name="Codex_PickParentThread" xml:space="preserve"><value>Chọn thread cha thuộc project Codex. Thread con được xuất cùng thread cha.</value></data>
+  <data name="Codex_PkgDuplicateNames" xml:space="preserve"><value>Package Codex chứa tên file bị trùng.</value></data>
+  <data name="Codex_PkgDuplicateThreadId" xml:space="preserve"><value>Package Codex chứa ID thread {0} trùng lặp.</value></data>
+  <data name="Codex_PkgExtraFiles" xml:space="preserve"><value>Package Codex có file ngoài manifest.</value></data>
+  <data name="Codex_PkgFileMissing" xml:space="preserve"><value>Package Codex có file bị thiếu hoặc dùng sai đường dẫn cho thread {0}.</value></data>
+  <data name="Codex_PkgHashMismatch" xml:space="preserve"><value>SHA-256 không khớp cho {0} trong package Codex.</value></data>
+  <data name="Codex_PkgManifestBad" xml:space="preserve"><value>Manifest Codex thiếu dữ liệu hoặc dùng định dạng không được hỗ trợ.</value></data>
+  <data name="Codex_PkgMetadataInvalid" xml:space="preserve"><value>Metadata Codex của thread {0} không hợp lệ.</value></data>
+  <data name="Codex_PkgMissingFile" xml:space="preserve"><value>Package Codex thiếu file {0}.</value></data>
+  <data name="Codex_PkgNotCodex" xml:space="preserve"><value>Package này không phải của Codex.</value></data>
+  <data name="Codex_PkgRelationsBad" xml:space="preserve"><value>Quan hệ cha–con không đầy đủ hoặc có vòng lặp trong package Codex ({0}).</value></data>
+  <data name="Codex_PkgRolloutMetadataMismatch" xml:space="preserve"><value>Rollout Codex {0} và metadata không khớp.</value></data>
+  <data name="Codex_PkgThreadInvalid" xml:space="preserve"><value>Manifest Codex chứa mô tả thread không hợp lệ.</value></data>
+  <data name="Codex_PlanBlockingErrors" xml:space="preserve"><value>Kế hoạch import Codex còn lỗi chặn: {0}</value></data>
+  <data name="Codex_PlanNoLongerValid" xml:space="preserve"><value>Kế hoạch import Codex không còn hiệu lực. Hãy chạy dry-run lại.</value></data>
+  <data name="Codex_ProjectNotAbsolute" xml:space="preserve"><value>Project Codex phải là đường dẫn tuyệt đối.</value></data>
+  <data name="Codex_RolloutChangedAfterWrite" xml:space="preserve"><value>Rollout đã thay đổi sau khi Porter ghi.</value></data>
+  <data name="Codex_RolloutChangedBeforeMetadata" xml:space="preserve"><value>Rollout Codex {0} đã thay đổi trước khi lưu metadata.</value></data>
+  <data name="Codex_RolloutChangedDuringPlan" xml:space="preserve"><value>Rollout Codex {0} thay đổi trong lúc lập kế hoạch. Hãy thử lại.</value></data>
+  <data name="Codex_RolloutChangedSincePlan" xml:space="preserve"><value>Rollout Codex {0} đã thay đổi từ lúc lập kế hoạch.</value></data>
+  <data name="Codex_RolloutCompressFailed" xml:space="preserve"><value>Không nén được rollout Codex.</value></data>
+  <data name="Codex_RolloutDecompressFailed" xml:space="preserve"><value>Không giải nén được rollout Codex.</value></data>
+  <data name="Codex_RolloutJustAppeared" xml:space="preserve"><value>Vừa xuất hiện một rollout khác cho thread Codex {0}.</value></data>
+  <data name="Codex_RolloutJustChanged" xml:space="preserve"><value>Rollout Codex {0} vừa thay đổi, dừng để giữ dữ liệu cục bộ.</value></data>
+  <data name="Codex_RolloutMissingOrDuplicate" xml:space="preserve"><value>Có thread được chọn thiếu rollout hoặc có nhiều bản rollout. Kiểm tra dữ liệu trước khi xuất.</value></data>
+  <data name="Codex_RolloutNameInvalid" xml:space="preserve"><value>Tên rollout Codex không hợp lệ cho thread {0}.</value></data>
+  <data name="Codex_RolloutPartialTail" xml:space="preserve"><value>Rollout {0} có dòng cuối chưa kết thúc. Package giữ nguyên byte của file nguồn.</value></data>
+  <data name="Codex_RolloutSessionMetaBad" xml:space="preserve"><value>Rollout Codex {0} thiếu session_meta hợp lệ hoặc ID không khớp.</value></data>
+  <data name="Codex_RolloutSessionMetaUnreadable" xml:space="preserve"><value>Không đọc được session_meta của rollout Codex {0}.</value></data>
+  <data name="Codex_ScanMultipleParents" xml:space="preserve"><value>Dữ liệu Codex có nhiều thread cha cho cùng một thread con.</value></data>
+  <data name="Codex_ScanRelationLoop" xml:space="preserve"><value>Dữ liệu Codex có vòng lặp trong quan hệ cha–con.</value></data>
+  <data name="Codex_SkipProcessCheckRealSandbox" xml:space="preserve"><value>Chỉ được bỏ qua kiểm tra tiến trình với sandbox thật bên dưới thư mục TEMP.</value></data>
+  <data name="Codex_SkipProcessCheckSandboxOnly" xml:space="preserve"><value>Chỉ được bỏ qua kiểm tra tiến trình trong sandbox Codex bên dưới TEMP.</value></data>
+  <data name="Codex_SnapshotOutsideTemp" xml:space="preserve"><value>Thư mục snapshot SQLite của Codex nằm ngoài vùng tạm an toàn.</value></data>
+  <data name="Codex_SourcePartialTail" xml:space="preserve"><value>Rollout nguồn {0} có dòng cuối chưa kết thúc. Hãy đóng hoặc đợi Codex ghi xong rồi export lại.</value></data>
+  <data name="Codex_SqliteChangedBeforeBackup" xml:space="preserve"><value>SQLite Codex đã thay đổi trước khi backup. Hãy lập kế hoạch lại.</value></data>
+  <data name="Codex_SqliteChangedDuringBackup" xml:space="preserve"><value>SQLite Codex đã thay đổi trong lúc backup. Hãy lập kế hoạch lại.</value></data>
+  <data name="Codex_SqliteChangedDuringPlan" xml:space="preserve"><value>SQLite Codex thay đổi trong lúc lập kế hoạch. Hãy thử lại.</value></data>
+  <data name="Codex_SqliteChangedWhileReading" xml:space="preserve"><value>SQLite của Codex ({0}) thay đổi trong lúc đọc. Hãy thử lại.</value></data>
+  <data name="Codex_SqliteThreadIdBad" xml:space="preserve"><value>SQLite của Codex có thread thiếu ID hoặc trùng ID.</value></data>
+  <data name="Codex_SqliteUnreadable" xml:space="preserve"><value>Không đọc được SQLite của Codex ({0}).</value></data>
+  <data name="Codex_Step_Backup" xml:space="preserve"><value>Backup dữ liệu Codex</value></data>
+  <data name="Codex_Step_Compare" xml:space="preserve"><value>So sánh rollout và quan hệ cha–con</value></data>
+  <data name="Codex_Step_PackRollouts" xml:space="preserve"><value>Đóng gói rollout Codex</value></data>
+  <data name="Codex_Step_PackageVerified" xml:space="preserve"><value>Đã xác minh package Codex</value></data>
+  <data name="Codex_Step_Planned" xml:space="preserve"><value>Đã lập kế hoạch import Codex</value></data>
+  <data name="Codex_Step_ReadPackage" xml:space="preserve"><value>Đọc package và dữ liệu Codex</value></data>
+  <data name="Codex_Step_Verified" xml:space="preserve"><value>Đã kiểm tra dữ liệu sau import Codex</value></data>
+  <data name="Codex_Step_Verify" xml:space="preserve"><value>Kiểm tra dữ liệu sau import Codex</value></data>
+  <data name="Codex_Step_Write" xml:space="preserve"><value>Ghi rollout và metadata Codex</value></data>
+  <data name="Codex_TableSchemaUnsupported" xml:space="preserve"><value>Cấu trúc bảng {0} của Codex không được hỗ trợ.</value></data>
+  <data name="Codex_ThreadBadJsonNoCopy" xml:space="preserve"><value>Thread {0} có dòng JSON lỗi. Không thể đổi ID một cách đầy đủ khi sao chép xung đột.</value></data>
+  <data name="Codex_ThreadMalformedLines" xml:space="preserve"><value>Thread {0} có {1} dòng JSON lỗi được giữ nguyên byte.</value></data>
+  <data name="Codex_ThreadUnmappedPaths" xml:space="preserve"><value>Thread {0} có {1} đường dẫn workspace nằm ngoài mapping.</value></data>
+  <data name="Codex_ThreadWrittenAsRollout" xml:space="preserve"><value>Thread {0} được ghi dưới dạng rollout. Codex sẽ lập chỉ mục vì chưa có metadata của thread cha.</value></data>
+  <data name="Codex_Unknown" xml:space="preserve"><value>không xác định</value></data>
+  <data name="Codex_UnverifiedVersions" xml:space="preserve"><value>Phiên bản Codex chưa được xác minh: {0}</value></data>
+  <data name="Codex_UnverifiedVersionsHint" xml:space="preserve"><value>. Chỉ áp dụng khi đã kiểm tra và bật cho phép phiên bản chưa thử.</value></data>
+  <data name="Codex_VersionUnverifiedNote" xml:space="preserve"><value>Có phiên bản Codex chưa được xác minh. Kiểm tra cảnh báo trước khi áp dụng import.</value></data>
+  <data name="Codex_Version_CliUnknown" xml:space="preserve"><value>cli_version không xác định</value></data>
+  <data name="Codex_Version_SourceHistory" xml:space="preserve"><value>history SQLite nguồn {0}</value></data>
+  <data name="Codex_Version_SourceState" xml:space="preserve"><value>state SQLite nguồn {0}</value></data>
+  <data name="Codex_Version_TargetHistory" xml:space="preserve"><value>history SQLite đích {0}</value></data>
+  <data name="Codex_Version_TargetState" xml:space="preserve"><value>state SQLite đích {0}</value></data>
+  <data name="Codex_WrittenRolloutMismatch" xml:space="preserve"><value>Rollout Codex đã ghi không khớp nội dung được duyệt. Kiểm tra bản backup.</value></data>
+  <data name="Markdown_Attachment" xml:space="preserve"><value>đính kèm</value></data>
+  <data name="Markdown_ClaudeCwdMismatch" xml:space="preserve"><value>Transcript Claude không có cwd hoặc relocatedCwd khớp project đã chọn.</value></data>
+  <data name="Markdown_ClaudeDuplicateTranscript" xml:space="preserve"><value>Có nhiều transcript Claude cùng ID. Chọn đúng đường dẫn project gốc.</value></data>
+  <data name="Markdown_ClaudeRecordNoContent" xml:space="preserve"><value>Bản ghi {0} thiếu message.content dạng chuỗi hoặc mảng.</value></data>
+  <data name="Markdown_ClaudeSessionIdInvalid" xml:space="preserve"><value>ID session Claude không hợp lệ.</value></data>
+  <data name="Markdown_ClaudeTranscriptLink" xml:space="preserve"><value>Transcript Claude đi qua liên kết tệp hoặc thư mục.</value></data>
+  <data name="Markdown_ClaudeTranscriptNotFound" xml:space="preserve"><value>Không tìm thấy transcript cho session Claude {0}.</value></data>
+  <data name="Markdown_CodexNeedThreadAndProject" xml:space="preserve"><value>Cần ID thread Codex hợp lệ và đường dẫn project tuyệt đối.</value></data>
+  <data name="Markdown_CodexPathUnreadable" xml:space="preserve"><value>Không đọc được đường dẫn dữ liệu Codex.</value></data>
+  <data name="Markdown_CodexPickParentForSubagents" xml:space="preserve"><value>Hãy chọn thread cha và bật tùy chọn đưa subagent vào Markdown.</value></data>
+  <data name="Markdown_CodexRolloutProblem" xml:space="preserve"><value>Thread Codex thiếu rollout hoặc có nhiều rollout cùng ID.</value></data>
+  <data name="Markdown_CodexThreadNotFound" xml:space="preserve"><value>Không tìm thấy thread Codex trong project đã chọn.</value></data>
+  <data name="Markdown_Conversation" xml:space="preserve"><value>Hội thoại</value></data>
+  <data name="Markdown_ExportFailed" xml:space="preserve"><value>Không xuất được hội thoại Markdown. Kiểm tra transcript, thư mục đích hoặc file đã tồn tại.</value></data>
+  <data name="Markdown_FileExists" xml:space="preserve"><value>File Markdown đã tồn tại. Hãy chọn tên khác.</value></data>
+  <data name="Markdown_HeaderLayout" xml:space="preserve"><value># {0}
+
+{1}{2}
+## Hướng dẫn cho agent nhận ngữ cảnh
+
+{3}
+
+{4}## Hội thoại
+
+</value></data>
+  <data name="Markdown_ImagePlaceholder" xml:space="preserve"><value>[ảnh: {0}]</value></data>
+  <data name="Markdown_InstructionsCompact" xml:space="preserve"><value>Đọc hội thoại trước để tiếp tục công việc còn dở. Đường dẫn có thể thuộc máy khác.</value></data>
+  <data name="Markdown_InstructionsFull" xml:space="preserve"><value>Đây là bản ghi hội thoại trước đó giữa người dùng và {0}. Đọc để nắm bối cảnh, quyết định đã chốt và việc còn dở. Hãy tiếp tục phần việc còn dở và giữ nguyên các quyết định đã chốt. File và đường dẫn trong bản ghi có thể thuộc máy khác.</value></data>
+  <data name="Markdown_JsonLineError" xml:space="preserve"><value>{0}, dòng {1}: {2}</value></data>
+  <data name="Markdown_LimitsPositive" xml:space="preserve"><value>Giới hạn ký tự và số lượt phải lớn hơn 0.</value></data>
+  <data name="Markdown_MaxCharsTooLowHeader" xml:space="preserve"><value>--max-chars {0} quá thấp cho phần tiêu đề và hướng dẫn Markdown.</value></data>
+  <data name="Markdown_MaxCharsTooLowTurn" xml:space="preserve"><value>--max-chars {0} quá thấp để giữ một lượt Markdown.</value></data>
+  <data name="Markdown_NameTrailingDot" xml:space="preserve"><value>Tên file hoặc thư mục đích không được kết thúc bằng dấu cách hoặc dấu chấm.</value></data>
+  <data name="Markdown_NeedProjectAndSession" xml:space="preserve"><value>Cần đường dẫn project tuyệt đối và ID session.</value></data>
+  <data name="Markdown_NoRecognizedTurns" xml:space="preserve"><value>Transcript không chứa lượt hội thoại nhận diện được.</value></data>
+  <data name="Markdown_NoTranscript" xml:space="preserve"><value>Session đã chọn không có transcript để xuất.</value></data>
+  <data name="Markdown_NoTurnsInRange" xml:space="preserve"><value>Không có lượt hội thoại trong khoảng đã chọn.</value></data>
+  <data name="Markdown_NoteCompact" xml:space="preserve"><value>&gt; Xuất bởi Session Porter. **Có thể chứa secret.**
+</value></data>
+  <data name="Markdown_NoteFull" xml:space="preserve"><value>&gt; Xuất bởi Session Porter. **Có thể chứa secret đã dán trong chat — kiểm tra trước khi chia sẻ.**
+</value></data>
+  <data name="Markdown_OmissionNotice" xml:space="preserve"><value>&gt; Đã lược {0} lượt giữa để vừa giới hạn ký tự.
+
+</value></data>
+  <data name="Markdown_OutputMustBeMd" xml:space="preserve"><value>Chọn file đầu ra có đuôi .md.</value></data>
+  <data name="Markdown_OutputPathLink" xml:space="preserve"><value>Đường dẫn xuất Markdown không được đi qua liên kết tệp hoặc thư mục.</value></data>
+  <data name="Markdown_OutsideAgentData" xml:space="preserve"><value>Hãy xuất Markdown ra ngoài thư mục dữ liệu Claude và Codex.</value></data>
+  <data name="Markdown_RoleAssistant" xml:space="preserve"><value>Trợ lý</value></data>
+  <data name="Markdown_RoleUser" xml:space="preserve"><value>Người dùng</value></data>
+  <data name="Markdown_ShortenedHeading" xml:space="preserve"><value>### [{0}] {1} (rút gọn)
+
+</value></data>
+  <data name="Markdown_SourceCompact" xml:space="preserve"><value>&gt; Nguồn: {0} · {1} · {2} lượt
+</value></data>
+  <data name="Markdown_SourceFull" xml:space="preserve"><value>&gt; Nguồn: {0} · máy {1} · project {2} · {3} · model {4} · {5} lượt
+</value></data>
+  <data name="Markdown_Step_Exported" xml:space="preserve"><value>Đã xuất Markdown</value></data>
+  <data name="Markdown_Step_Find" xml:space="preserve"><value>Tìm hội thoại</value></data>
+  <data name="Markdown_Step_Read" xml:space="preserve"><value>Đọc hội thoại</value></data>
+  <data name="Markdown_SummaryChangedFiles" xml:space="preserve"><value>
+File đã sửa hoặc tạo (suy ra từ lời gọi công cụ)
+
+</value></data>
+  <data name="Markdown_SummaryHeading" xml:space="preserve"><value>## Tóm tắt nhanh
+
+</value></data>
+  <data name="Markdown_SummaryOmitted" xml:space="preserve"><value>## Tóm tắt nhanh
+
+Tóm tắt được lược để vừa giới hạn ký tự.
+
+</value></data>
+  <data name="Markdown_SummaryTurnPrefix" xml:space="preserve"><value>- Lượt {0}: </value></data>
+  <data name="Markdown_TempFileExists" xml:space="preserve"><value>File tạm Markdown đã tồn tại. Hãy chọn tên xuất khác.</value></data>
+  <data name="Markdown_TooLarge" xml:space="preserve"><value>Markdown quá lớn. Hãy giảm số lượt hoặc giới hạn ký tự.</value></data>
+  <data name="Markdown_ToolCallPrefix" xml:space="preserve"><value>- Công cụ: </value></data>
+  <data name="Markdown_ToolResultOpen" xml:space="preserve"><value>&lt;details&gt;&lt;summary&gt;Kết quả công cụ</value></data>
+  <data name="Markdown_ToolTurn" xml:space="preserve"><value>Lượt công cụ</value></data>
+  <data name="Markdown_Unknown" xml:space="preserve"><value>không rõ</value></data>
+  <data name="Markdown_WarnMalformed" xml:space="preserve"><value>Đã bỏ {0} dòng JSON hỏng.</value></data>
+  <data name="Markdown_WarnOmitted" xml:space="preserve"><value>Đã lược {0} lượt do giới hạn ký tự.</value></data>
+  <data name="Markdown_WarnPartialTails" xml:space="preserve"><value>Đã bỏ {0} dòng cuối chưa kết thúc.</value></data>
+  <data name="Markdown_WarnRedacted" xml:space="preserve"><value>Đã che mẫu khóa/token, giá trị sau nhãn thông dụng và đường dẫn home. Quy tắc theo mẫu có thể bỏ sót dữ liệu nhạy cảm.</value></data>
+  <data name="Markdown_WarnShortened" xml:space="preserve"><value>Một phần nội dung được rút gọn để vừa giới hạn ký tự.</value></data>
+</root>

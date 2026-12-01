@@ -7,6 +7,7 @@ using ClaudeSessionPorter.Core.Shared.Packaging;
 
 namespace ClaudeSessionPorter.Tests.Claude;
 
+[Collection("Language")]
 public class ClaudeExportTests : IDisposable
 {
     private readonly ClaudeFixture _fx = new();
